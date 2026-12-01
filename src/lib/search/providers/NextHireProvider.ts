@@ -78,7 +78,6 @@ export class NextHireProvider implements SearchProvider {
           skills: j.skills ? j.skills.split(",").map((s) => s.trim()).filter(Boolean) : [],
           postedDate: j.createdAt.toISOString().split("T")[0],
           remote: j.isRemote,
-          matchScore: 98,
           sourceType: "DIRECT",
         }));
       }

@@ -313,18 +313,6 @@ export async function GET(request: Request) {
       }
     }
 
-    // Local file fallback if document is inaccessible
-    if (!fileBuffer) {
-      try {
-        const fs = await import("fs/promises");
-        const path = await import("path");
-        const localPath = path.join(process.cwd(), "public", "resumes", "verified_candidate.pdf");
-        fileBuffer = await fs.readFile(localPath);
-      } catch (fsErr) {
-        console.warn("[Document Download] Local PDF fallback notice:", fsErr);
-      }
-    }
-
     if (fileBuffer) {
       return new Response(new Uint8Array(fileBuffer as any), {
         status: 200,

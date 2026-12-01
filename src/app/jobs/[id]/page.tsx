@@ -111,9 +111,11 @@ export default function JobDetailPage() {
                   <h1 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-on-surface">
                     {job.title}
                   </h1>
-                  <span className="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm rounded-full text-xs font-bold shadow-xs">
-                    {job.matchScore || 95}% Match
-                  </span>
+                  {typeof job.matchScore === "number" && (
+                    <span className="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm rounded-full text-xs font-bold shadow-xs">
+                      {job.matchScore}% Match
+                    </span>
+                  )}
                 </div>
                 <p className="text-on-surface-variant font-label-md text-sm">
                   <span className="font-semibold text-on-surface">{job.companyName}</span> •{" "}

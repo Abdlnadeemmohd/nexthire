@@ -179,7 +179,6 @@ export default function LandingPage() {
                   type={job.employmentType}
                   tags={job.tags}
                   description={job.description}
-                  aiMatchScore={95}
                 />
               ))}
             </div>

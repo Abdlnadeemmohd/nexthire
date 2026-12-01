@@ -101,8 +101,6 @@ function JobSearchContent() {
     const sorted = [...filteredJobs];
     if (sortBy === "salary") {
       sorted.sort((a, b) => b.salaryMax - a.salaryMax);
-    } else if (sortBy === "match") {
-      sorted.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0));
     }
     return sorted;
   }, [filteredJobs, sortBy]);
@@ -145,7 +143,6 @@ function JobSearchContent() {
                   aria-label="Sort jobs by"
                 >
                   <option value="newest">Newest First</option>
-                  <option value="match">Highest AI Match</option>
                   <option value="salary">Salary (High to Low)</option>
                 </select>
               </div>
@@ -343,7 +340,7 @@ function JobSearchContent() {
                         type={job.employmentType}
                         tags={job.tags}
                         description={job.description}
-                        aiMatchScore={job.matchScore || 95}
+                        aiMatchScore={job.matchScore}
                       />
                     ))}
                   </div>

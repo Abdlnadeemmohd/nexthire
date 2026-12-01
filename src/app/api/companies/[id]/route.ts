@@ -54,7 +54,6 @@ export async function GET(
       category: j.category,
       isRemote: j.isRemote,
       status: j.status,
-      matchScore: 90,
       tags: j.skills ? j.skills.split(",").map((s) => s.trim()) : [],
       description: j.description,
       responsibilities: j.responsibilities ? j.responsibilities.split("\n").filter(Boolean) : [],

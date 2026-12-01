@@ -176,16 +176,38 @@ export async function POST(request: Request) {
       );
     }
 
+    if (job.status !== "ACTIVE") {
+      return NextResponse.json(
+        { success: false, error: "This position is no longer accepting applications." },
+        { status: 409 }
+      );
+    }
+
     // Resolve candidate's verified resume reference
     let candidateProfileResume: string | null = null;
+    let candidateSkills: string[] = [];
     try {
       const profile = await (prisma as any).profile?.findUnique?.({
         where: { userId: authUser.id },
       });
       candidateProfileResume = profile?.resumeUrl || null;
+      candidateSkills = (profile?.skills || "")
+        .split(",")
+        .map((s: string) => s.trim().toLowerCase())
+        .filter(Boolean);
     } catch {}
 
-    const effectiveResumeUrl = resumeUrl || candidateProfileResume || "https://nexthire.cloud/resumes/verified_candidate.pdf";
+    const effectiveResumeUrl = resumeUrl || candidateProfileResume || null;
+
+    // Match score = share of the job's listed skills found in the candidate's profile skills.
+    const jobSkills = (job.skills || "")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    const matchedSkills = jobSkills.filter((js) =>
+      candidateSkills.some((cs) => cs.includes(js) || js.includes(cs))
+    );
+    const matchScore = jobSkills.length > 0 ? Math.round((matchedSkills.length / jobSkills.length) * 100) : 0;
 
     // Prevent duplicate active applications (allow re-application if previous is REJECTED or APPLICATION_CLOSED)
     const existingActiveApp = await prisma.application.findFirst({
@@ -216,7 +238,7 @@ export async function POST(request: Request) {
         jobId,
         applicantId: authUser.id,
         status: "SUBMITTED",
-        matchScore: 92,
+        matchScore,
         resumeUrl: effectiveResumeUrl,
         coverLetter: coverLetter || null,
         slaDeadline,

@@ -102,7 +102,6 @@ export default function PublicCompanyDetailPage({ params }: { params: { id: stri
                     type={job.employmentType}
                     tags={job.tags}
                     description={job.description}
-                    aiMatchScore={95}
                   />
                 ))}
               </div>

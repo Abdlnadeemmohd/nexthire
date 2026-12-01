@@ -99,7 +99,8 @@ export class SearchAggregator {
     }
 
     const deduplicatedResults = Array.from(deduplicatedMap.values());
-    deduplicatedResults.sort((a, b) => b.matchScore - a.matchScore);
+    // Direct NextHire jobs carry no relevance score and stay ahead of external results, as before.
+    deduplicatedResults.sort((a, b) => (b.matchScore ?? 100) - (a.matchScore ?? 100));
 
     return {
       total: deduplicatedResults.length,

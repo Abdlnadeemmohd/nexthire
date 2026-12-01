@@ -306,7 +306,7 @@ export default function RecruiterApplicantsPage() {
                                 {candidate.applicant?.name || "Candidate"}
                               </h3>
                               <span className="px-2 py-0.5 bg-primary/10 text-primary font-bold text-[10px] rounded-full">
-                                Match: {candidate.matchScore || 92}%
+                                Match: {candidate.matchScore}%
                               </span>
                             </div>
                             <p className="text-xs text-on-surface-variant pt-0.5">

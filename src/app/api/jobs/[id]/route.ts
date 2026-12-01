@@ -52,7 +52,6 @@ export async function GET(
         experienceLevel: dbJob.experienceLevel,
         category: dbJob.category,
         isRemote: dbJob.isRemote,
-        matchScore: 95,
         tags: dbJob.skills ? dbJob.skills.split(",").map((s) => s.trim()).filter(Boolean) : [],
         description: dbJob.description,
         responsibilities,
@@ -61,7 +60,7 @@ export async function GET(
         postedAt: dbJob.createdAt.toISOString().split("T")[0],
         companyDescription: dbJob.company?.description || "",
         companyWebsite: dbJob.company?.website || "",
-        companySize: "100-500 employees",
+        companySize: dbJob.company?.companySize || "",
       },
     });
   } catch (err: any) {

@@ -16,7 +16,7 @@ export interface SearchResult {
   skills: string[];
   postedDate: string;
   remote: boolean;
-  matchScore: number;
+  matchScore?: number;
   sourceType: "DIRECT" | "AGGREGATED" | "EXTERNAL_API" | "PARTNER";
   duplicateCount?: number;
 }

@@ -33,7 +33,7 @@ export function JobCard({
   type,
   tags,
   description,
-  aiMatchScore = 88,
+  aiMatchScore,
 }: JobCardProps) {
   const { isAuthenticated } = useAuth();
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
@@ -77,6 +77,7 @@ export function JobCard({
             </div>
 
             {/* AI Match Badge (Compact on narrow mobile) */}
+            {aiMatchScore !== undefined && (
             <div className="flex-shrink-0">
               <AIMatchBadge
                 score={aiMatchScore}
@@ -86,6 +87,7 @@ export function JobCard({
                 onClick={() => setShowAiBreakdown(!showAiBreakdown)}
               />
             </div>
+            )}
           </div>
 
           {/* Job Title: Full horizontal width priority (never squeezed) */}
@@ -98,29 +100,11 @@ export function JobCard({
           </div>
 
           {/* AI Match Breakdown Drawer */}
-          {showAiBreakdown && (
+          {showAiBreakdown && aiMatchScore !== undefined && (
             <div className="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 text-xs space-y-2 animate-fade-in">
-              <div className="flex justify-between items-center font-bold text-[11px] text-on-surface border-b border-outline-variant/20 pb-1.5">
-                <span>AI Match Score Breakdown</span>
-                <span className="text-primary font-mono">{aiMatchScore}% Overall</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-[10px]">
-                <div className="flex justify-between font-medium">
-                  <span className="text-outline">Technical Skills:</span>
-                  <span className="font-bold text-emerald-800">94%</span>
-                </div>
-                <div className="flex justify-between font-medium">
-                  <span className="text-outline">Experience Level:</span>
-                  <span className="font-bold text-primary">86%</span>
-                </div>
-                <div className="flex justify-between font-medium">
-                  <span className="text-outline">Education:</span>
-                  <span className="font-bold text-on-surface">90%</span>
-                </div>
-                <div className="flex justify-between font-medium">
-                  <span className="text-outline">Industry Domain:</span>
-                  <span className="font-bold text-emerald-800">89%</span>
-                </div>
+              <div className="flex justify-between items-center font-bold text-[11px] text-on-surface">
+                <span>Skill match with your profile</span>
+                <span className="text-primary font-mono">{aiMatchScore}%</span>
               </div>
             </div>
           )}

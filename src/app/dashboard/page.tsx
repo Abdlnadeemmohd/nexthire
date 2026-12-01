@@ -181,7 +181,6 @@ export default function SeekerDashboardPage() {
                       type={job.employmentType}
                       tags={job.tags}
                       description={job.description}
-                      aiMatchScore={95}
                     />
                   ))}
                 </div>
