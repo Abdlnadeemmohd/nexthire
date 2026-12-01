@@ -119,7 +119,7 @@ export function MobileSearchScreen({ isOpen, onClose }: MobileSearchScreenProps)
               <span className="p-2 bg-primary/10 text-primary rounded-xl material-symbols-outlined text-xl">work</span>
               <div>
                 <div className="font-bold text-xs text-on-surface">Browse Jobs</div>
-                <div className="text-[10px] text-outline">Explore 2,000+ roles</div>
+                <div className="text-[10px] text-outline">Explore open roles</div>
               </div>
             </button>
 

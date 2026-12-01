@@ -763,7 +763,7 @@ export default function RecruiterTeamPage() {
                                 <td className="p-3">{p.tasksCompleted}</td>
                                 <td className="p-3">{p.avgReviewTimeHours !== null ? `${p.avgReviewTimeHours}h` : "N/A"}</td>
                                 <td className="p-3 font-bold text-slate-900 dark:text-white">
-                                  {p.slaAdherenceRate !== null ? `${p.slaAdherenceRate}%` : "100%"}
+                                  {p.slaAdherenceRate !== null ? `${p.slaAdherenceRate}%` : "N/A"}
                                 </td>
                                 <td className="p-3">
                                   <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${

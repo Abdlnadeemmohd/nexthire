@@ -506,10 +506,12 @@ export default function ResumeStudioPage() {
                       ATS Readability & Keyword Match
                     </span>
                     <div className="text-4xl font-display font-bold text-primary">
-                      {atsResult ? `${atsResult.score}%` : "95%"}
+                      {atsResult ? `${atsResult.score}%` : "—"}
                     </div>
                     <p className="text-xs text-on-surface-variant leading-relaxed">
-                      Your resume is formatted with industry-standard semantic sections matching Greenhouse, Ashby, and Workday ATS parsers.
+                      {atsResult
+                        ? "Score based on section structure and keyword coverage of your resume content."
+                        : "Run the ATS check to score your resume."}
                     </p>
 
                     <button
