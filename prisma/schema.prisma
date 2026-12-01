@@ -1338,3 +1338,140 @@ model ExecutiveReport {
   @@index([companyId])
   @@index([generatedById])
 }
+
+// ---------------------------------------------------------------------------
+// AI copilots, Gmail and owner MFA. All in separate tables (no changes to existing ones).
+// ---------------------------------------------------------------------------
+
+enum AiProvider {
+  ANTHROPIC
+  OPENAI
+  GEMINI
+}
+
+enum AiMode {
+  NEXTHIRE
+  PERSONAL
+}
+
+// A user's own provider API key (encrypted). One row per user per provider.
+model AiConnection {
+  id              String     @id @default(uuid())
+  userId          String
+  provider        AiProvider
+  encryptedKey    String
+  keyHint         String
+  model           String?
+  status          String     @default("ACTIVE")
+  lastError       String?
+  lastValidatedAt DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@unique([userId, provider])
+}
+
+model AiSettings {
+  userId           String      @id
+  mode             AiMode      @default(NEXTHIRE)
+  personalProvider AiProvider?
+  storeHistory     Boolean     @default(true)
+  retentionDays    Int         @default(90)
+  updatedAt        DateTime    @updatedAt
+}
+
+// Owner-controlled switches for NextHire-managed AI.
+model AiPlatformSetting {
+  provider       AiProvider @id
+  enabled        Boolean    @default(true)
+  dailyUserLimit Int        @default(50)
+  updatedAt      DateTime   @updatedAt
+  updatedById    String?
+}
+
+model AiConversation {
+  id        String      @id @default(uuid())
+  userId    String
+  userRole  UserRole
+  title     String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  messages  AiMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model AiMessage {
+  id             String         @id @default(uuid())
+  conversationId String
+  conversation   AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  content        String
+  createdAt      DateTime       @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model AiUsage {
+  id                  String     @id @default(uuid())
+  userId              String
+  mode                AiMode
+  provider            AiProvider
+  model               String
+  inputTokens         Int        @default(0)
+  outputTokens        Int        @default(0)
+  estimatedCostMicros Int?
+  success             Boolean
+  errorCode           String?
+  createdAt           DateTime   @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+// Emails drafted by the user or the copilot. Sending always needs the user's explicit confirmation.
+model EmailDraft {
+  id             String    @id @default(uuid())
+  userId         String
+  to             String
+  subject        String
+  body           String
+  status         String    @default("DRAFT")
+  createdBy      String    @default("USER")
+  gmailMessageId String?
+  error          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  sentAt         DateTime?
+
+  @@index([userId, createdAt])
+}
+
+model GmailConnection {
+  userId                String    @id
+  email                 String
+  encryptedRefreshToken String
+  scopes                String
+  status                String    @default("ACTIVE")
+  lastError             String?
+  connectedAt           DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+// TOTP multi-factor authentication for platform owners/admins.
+model UserMfa {
+  userId          String    @id
+  encryptedSecret String
+  enabledAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+// Sessions that passed MFA (keyed by the session token hash).
+model MfaVerifiedSession {
+  tokenHash  String   @id
+  userId     String
+  verifiedAt DateTime @default(now())
+
+  @@index([userId])
+}
