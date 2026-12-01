@@ -12,13 +12,17 @@ import { CompanyLogo } from "@/components/ui/CompanyLogo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Job } from "@/lib/mockData";
 import { formatSalary } from "@/lib/utils";
+import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/components/ui/Toast";
 
 export default function JobDetailPage() {
   const params = useParams();
   const router = useRouter();
   const jobId = params?.id as string;
 
-  const [job, setJob] = useState<Job | null>(null);
+  const { user, isAuthenticated } = useAuth();
+  const { showToast } = useToast();
+  const [job, setJob] = useState<(Omit<Job, "status"> & { status?: string; isSaved?: boolean }) | null>(null);
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
   const [applyModalOpen, setApplyModalOpen] = useState(false);
@@ -33,6 +37,7 @@ export default function JobDetailPage() {
           const data = await res.json();
           if (data.success && data.data) {
             setJob(data.data);
+            setSaved(!!data.data.isSaved);
           }
         }
       } catch (err) {
@@ -44,6 +49,28 @@ export default function JobDetailPage() {
 
     loadJob();
   }, [jobId]);
+
+  async function toggleSaved() {
+    if (!isAuthenticated) {
+      router.push(`/login?role=seeker&redirect=${encodeURIComponent(`/jobs/${jobId}`)}`);
+      return;
+    }
+    if (user?.role !== "JOB_SEEKER") {
+      showToast("Only candidate accounts can save jobs.", "error");
+      return;
+    }
+    try {
+      const res = await fetch(`/api/jobs/${jobId}/save`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error);
+      setSaved(data.saved);
+      showToast(data.saved ? "Job saved" : "Job removed from saved list");
+    } catch {
+      showToast("Could not update saved jobs. Please try again.", "error");
+    }
+  }
+
+  const isAcceptingApplications = job?.status === "ACTIVE";
 
   if (loading) {
     return (
@@ -126,13 +153,15 @@ export default function JobDetailPage() {
 
             <div className="flex items-center gap-3 w-full md:w-auto">
               <button
-                onClick={() => setSaved(!saved)}
+                onClick={toggleSaved}
                 className={`p-3 rounded-full border transition-all touch-target ${
                   saved
                     ? "bg-primary-container/20 border-primary text-primary"
                     : "border-outline-variant/40 text-on-surface-variant hover:bg-surface-container"
                 }`}
                 title={saved ? "Saved" : "Save Job"}
+                aria-label={saved ? "Remove from saved jobs" : "Save job"}
+                aria-pressed={saved}
               >
                 <span className="material-symbols-outlined text-xl">
                   {saved ? "bookmark" : "bookmark_border"}
@@ -141,12 +170,18 @@ export default function JobDetailPage() {
 
               <NativeShareButton title={`${job.title} at ${job.companyName}`} />
 
-              <button
-                onClick={() => setApplyModalOpen(true)}
-                className="flex-1 md:flex-initial px-8 py-3.5 bg-primary text-on-primary rounded-full font-label-md font-bold text-sm hover:bg-primary-container transition-all shadow-md active:scale-95 touch-target"
-              >
-                Apply Now
-              </button>
+              {isAcceptingApplications ? (
+                <button
+                  onClick={() => setApplyModalOpen(true)}
+                  className="flex-1 md:flex-initial px-8 py-3.5 bg-primary text-on-primary rounded-full font-label-md font-bold text-sm hover:bg-primary-container transition-all shadow-md active:scale-95 touch-target"
+                >
+                  Apply Now
+                </button>
+              ) : (
+                <span className="flex-1 md:flex-initial px-6 py-3.5 bg-surface-container-high text-on-surface-variant rounded-full font-label-md font-bold text-sm text-center">
+                  No longer accepting applications
+                </span>
+              )}
             </div>
           </div>
 
