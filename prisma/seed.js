@@ -12,7 +12,12 @@ function hashPassword(password) {
 async function main() {
   console.log("🌱 Starting NextHire Complete Database Seeding (QA & Live Fixtures)...");
 
-  const defaultPasswordHash = hashPassword("Password123!");
+  // Seed account password comes from the environment so it is never published in the repo.
+  const seedPassword = process.env.SEED_DEFAULT_PASSWORD;
+  if (!seedPassword || seedPassword.length < 12) {
+    throw new Error("Set SEED_DEFAULT_PASSWORD (12+ characters) before running the seed.");
+  }
+  const defaultPasswordHash = hashPassword(seedPassword);
 
   // =========================================================================
   // 1. COMPANIES

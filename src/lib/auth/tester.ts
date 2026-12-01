@@ -19,8 +19,6 @@ export const CANONICAL_LIVE_TEST_EMAILS = [
   "rcm@nexthire.cloud",
 ] as const;
 
-export const QA_TEST_DEFAULT_PASSWORD = "Password123!";
-
 export type AccountType = "QA_TESTER" | "NORMAL";
 
 /**
