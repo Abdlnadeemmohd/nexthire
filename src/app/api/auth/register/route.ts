@@ -36,6 +36,21 @@ export async function POST(request: Request) {
       );
     }
 
+    // Only candidate and recruiter accounts can be self-registered; other roles are assigned by an admin.
+    if (role !== "JOB_SEEKER" && role !== "RECRUITER") {
+      return NextResponse.json(
+        { success: false, error: "Invalid account type", category: "INVALID_REQUEST" },
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (role === "RECRUITER" && (typeof companyName !== "string" || !companyName.trim())) {
+      return NextResponse.json(
+        { success: false, error: "Company name is required for recruiter accounts", category: "INVALID_REQUEST" },
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
     const normalizedEmail = email.toLowerCase().trim();
     const passwordHash = hashPassword(password);
 
