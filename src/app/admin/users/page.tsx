@@ -258,7 +258,7 @@ export default function AdminUsersPage() {
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-3">
                               <img
-                                src={user.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+                                src={user.avatar || "/avatar-placeholder.svg"}
                                 alt={user.name}
                                 className="w-8 h-8 rounded-full object-cover border border-outline-variant/30 flex-shrink-0"
                               />

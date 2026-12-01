@@ -384,7 +384,7 @@ export function DesktopHeader({ isAuthenticated, user, isMounted }: DesktopHeade
                 }`}
               >
                 <img
-                  src={user.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"}
+                  src={user.avatar || "/avatar-placeholder.svg"}
                   alt={user.name}
                   className="w-8 h-8 rounded-full object-cover border border-outline-variant shadow-2xs flex-shrink-0"
                 />

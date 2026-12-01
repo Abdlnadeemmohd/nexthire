@@ -198,7 +198,7 @@ function MessagingCentreContent() {
                       }`}
                     >
                       <img
-                        src={contact.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+                        src={contact.avatar || "/avatar-placeholder.svg"}
                         alt={contact.name}
                         className="w-10 h-10 rounded-full object-cover border border-outline-variant/30"
                       />
@@ -244,7 +244,7 @@ function MessagingCentreContent() {
                         <span className="material-symbols-outlined text-xl">arrow_back</span>
                       </button>
                       <img
-                        src={activeContact.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+                        src={activeContact.avatar || "/avatar-placeholder.svg"}
                         alt={activeContact.name}
                         className="w-10 h-10 rounded-full object-cover border border-outline-variant/30"
                       />

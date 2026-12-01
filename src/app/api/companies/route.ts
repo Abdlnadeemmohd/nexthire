@@ -9,16 +9,20 @@ export async function GET(request: Request) {
     const q = (searchParams.get("q") || "").trim();
 
     const companies = await prisma.company.findMany({
-      where: q
-        ? {
-            OR: [
-              { name: { contains: q, mode: "insensitive" } },
-              { industry: { contains: q, mode: "insensitive" } },
-              { location: { contains: q, mode: "insensitive" } },
-              { website: { contains: q, mode: "insensitive" } },
-            ],
-          }
-        : undefined,
+      where: {
+        // Demo/QA companies stay out of the public directory.
+        users: { some: { isTester: false } },
+        ...(q
+          ? {
+              OR: [
+                { name: { contains: q, mode: "insensitive" } },
+                { industry: { contains: q, mode: "insensitive" } },
+                { location: { contains: q, mode: "insensitive" } },
+                { website: { contains: q, mode: "insensitive" } },
+              ],
+            }
+          : {}),
+      },
       include: {
         _count: {
           select: {

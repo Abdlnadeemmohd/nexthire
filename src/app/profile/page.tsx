@@ -463,7 +463,7 @@ export default function CandidateProfilePage() {
                   ) : (
                     <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 border-primary/20 shadow-md flex-shrink-0">
                       <img
-                        src={headerData.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"}
+                        src={headerData.avatar || "/avatar-placeholder.svg"}
                         alt={headerData.name}
                         className="w-full h-full object-cover"
                       />

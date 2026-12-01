@@ -389,7 +389,7 @@ export const PRECONFIGURED_USERS: AuthUser[] = [
     role: "JOB_SEEKER",
     isTester: true,
     accountType: "QA_TESTER",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
+    avatar: "/avatar-placeholder.svg",
     status: "VERIFIED",
     badgeStatus: "APPROVED",
     headline: "Senior Full-Stack Engineer",

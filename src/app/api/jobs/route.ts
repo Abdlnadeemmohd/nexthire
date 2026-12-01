@@ -16,6 +16,7 @@ export async function GET(request: Request) {
     const dbJobs = await prisma.job.findMany({
       where: {
         status: "ACTIVE",
+        recruiter: { isTester: false }, // demo/QA jobs stay out of public listings
         AND: [
           q
             ? {

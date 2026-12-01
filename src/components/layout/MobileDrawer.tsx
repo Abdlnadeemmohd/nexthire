@@ -216,7 +216,7 @@ export function MobileDrawer({ isOpen, onClose, isAuthenticated, user }: MobileD
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={user?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"}
+                    src={user?.avatar || "/avatar-placeholder.svg"}
                     alt={user?.name || "User Avatar"}
                     className="w-9 h-9 rounded-full object-cover border border-outline-variant flex-shrink-0"
                   />

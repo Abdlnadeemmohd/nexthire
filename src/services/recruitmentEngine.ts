@@ -278,7 +278,7 @@ class RecruitmentEngineService {
       companyLogo: job.companyLogo,
       candidateName: candidate.name,
       candidateEmail: candidate.email,
-      candidateAvatar: candidate.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      candidateAvatar: candidate.avatar || "/avatar-placeholder.svg",
       appliedDate: new Date().toISOString().split("T")[0],
       lastUpdated: "Just now",
       stage: "APPLIED",

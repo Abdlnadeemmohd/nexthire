@@ -161,9 +161,7 @@ export async function POST(request: Request) {
             name: candidateName,
             email: normalizedEmail,
             role: "JOB_SEEKER",
-            avatar:
-              decodedToken.picture ||
-              "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
+            avatar: decodedToken.picture || null,
             headline: "Technical Professional • NextHire Candidate",
           },
           include: { company: true, profile: true },
@@ -228,7 +226,7 @@ export async function POST(request: Request) {
       avatar:
         dbUser.avatar ||
         decodedToken.picture ||
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
+        "/avatar-placeholder.svg",
       status: "VERIFIED" as const,
       companyId: dbUser.companyId || dbUser.company?.id || undefined,
       companyName: dbUser.company?.name,

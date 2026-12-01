@@ -37,7 +37,7 @@ export function ProfileDropdown({ isOpen: externalIsOpen, onClose }: ProfileDrop
         {/* User Header */}
         <div className="p-3 flex items-center gap-3 bg-surface-container-low/50 rounded-2xl">
           <img
-            src={user?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+            src={user?.avatar || "/avatar-placeholder.svg"}
             alt={user?.name || "User Avatar"}
             className="w-11 h-11 rounded-2xl object-cover border border-outline-variant/40 flex-shrink-0"
           />

@@ -294,7 +294,7 @@ export default function RecruiterApplicantsPage() {
                             <img
                               src={
                                 candidate.applicant?.avatar ||
-                                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"
+                                "/avatar-placeholder.svg"
                               }
                               alt={candidate.applicant?.name || "Applicant"}
                               className="w-full h-full object-cover"

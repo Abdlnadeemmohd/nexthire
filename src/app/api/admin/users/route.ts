@@ -71,7 +71,7 @@ export async function GET(request: Request) {
         role: u.role,
         status: verificationStatus,
         verificationStatus: verificationStatus,
-        avatar: u.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
+        avatar: u.avatar || "/avatar-placeholder.svg",
         headline: u.headline || "",
         companyName: u.company?.name || "",
         companyId: u.companyId || null,

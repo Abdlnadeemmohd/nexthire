@@ -90,7 +90,7 @@ export function MobileHeader({ isAuthenticated, user }: MobileHeaderProps) {
               aria-label="View Profile"
             >
               <img
-                src={user?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"}
+                src={user?.avatar || "/avatar-placeholder.svg"}
                 alt={user?.name || "Profile"}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-outline-variant flex-shrink-0"
               />

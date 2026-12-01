@@ -146,7 +146,7 @@ export async function getAuthenticatedUser(requestOrToken?: string | Request): P
       accountType,
       avatar:
         u.avatar ||
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
+        "/avatar-placeholder.svg",
       status: isVerified ? "VERIFIED" : "PENDING",
       verificationStatus,
       isVerified,

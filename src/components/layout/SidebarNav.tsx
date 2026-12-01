@@ -198,7 +198,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
         <div className={`p-3.5 bg-surface-container-lowest border ${tierStyle.cardBorder} rounded-2xl space-y-3 shadow-xs transition-colors duration-150`}>
           <div className="flex items-center gap-3">
             <img
-              src={user?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+              src={user?.avatar || "/avatar-placeholder.svg"}
               alt={user?.name || "User Avatar"}
               className={`w-10 h-10 rounded-xl object-cover border border-outline-variant/40 ring-2 ${tierStyle.ringColor} flex-shrink-0 transition-all duration-150`}
             />

@@ -367,7 +367,7 @@ export default function RecruiterProfilePage() {
                   ) : (
                     <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 border-primary/20 shadow-md flex-shrink-0">
                       <img
-                        src={profileData.avatar || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80"}
+                        src={profileData.avatar || "/avatar-placeholder.svg"}
                         alt={profileData.name}
                         className="w-full h-full object-cover"
                       />

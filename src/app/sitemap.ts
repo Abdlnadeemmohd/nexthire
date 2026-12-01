@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const activeJobs = await prisma.job.findMany({
-      where: { status: "ACTIVE" },
+      where: { status: "ACTIVE", recruiter: { isTester: false } },
       select: { id: true, updatedAt: true },
       take: 100,
     });

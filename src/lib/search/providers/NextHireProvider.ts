@@ -31,6 +31,7 @@ export class NextHireProvider implements SearchProvider {
       const dbJobs = await prisma.job.findMany({
         where: {
           status: "ACTIVE",
+          recruiter: { isTester: false },
           AND: [
             q
               ? {

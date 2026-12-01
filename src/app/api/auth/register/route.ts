@@ -147,7 +147,7 @@ export async function POST(request: Request) {
       email: normalizedEmail,
       role: userRole,
       avatar:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
+        "/avatar-placeholder.svg",
       status: "VERIFIED" as const,
       companyName: companyName || undefined,
       companyId: newUser.companyId || undefined,

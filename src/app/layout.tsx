@@ -58,6 +58,7 @@ export const metadata: Metadata = {
 };
 
 import { AICopilotDrawer } from "@/components/ui/AICopilotDrawer";
+import { DemoAccountBadge } from "@/components/ui/DemoAccountBadge";
 
 export default function RootLayout({
   children,
@@ -79,6 +80,7 @@ export default function RootLayout({
           <ToastProvider>
             {children}
             <AICopilotDrawer />
+            <DemoAccountBadge />
           </ToastProvider>
         </AuthProvider>
       </body>

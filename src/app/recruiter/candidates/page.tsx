@@ -422,7 +422,7 @@ export default function CandidateSearchPage() {
                     <div className="space-y-3">
                       <div className="flex items-start gap-4">
                         <img
-                          src={cand.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+                          src={cand.avatar || "/avatar-placeholder.svg"}
                           alt={cand.name}
                           className="w-14 h-14 rounded-2xl object-cover border-2 border-primary/20 flex-shrink-0"
                         />
@@ -560,7 +560,7 @@ export default function CandidateSearchPage() {
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <img
-                  src={selectedCandidate.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+                  src={selectedCandidate.avatar || "/avatar-placeholder.svg"}
                   alt={selectedCandidate.name}
                   className="w-12 sm:w-16 h-12 sm:h-16 rounded-2xl object-cover border-2 border-primary/20 flex-shrink-0"
                 />

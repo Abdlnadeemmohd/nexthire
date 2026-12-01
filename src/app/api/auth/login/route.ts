@@ -91,7 +91,7 @@ export async function POST(request: Request) {
         accountType: getAccountType(user),
         avatar:
           user.avatar ||
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60",
+          "/avatar-placeholder.svg",
         status: "VERIFIED" as const,
         companyName: user.company?.name,
         headline: user.headline || undefined,

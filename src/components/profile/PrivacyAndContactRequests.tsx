@@ -227,7 +227,7 @@ export function PrivacyAndContactRequests() {
               >
                 <div className="flex items-start gap-3">
                   <img
-                    src={req.recruiter.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60"}
+                    src={req.recruiter.avatar || "/avatar-placeholder.svg"}
                     alt={req.recruiter.name}
                     className="w-10 h-10 rounded-xl object-cover border border-outline-variant/30"
                   />
