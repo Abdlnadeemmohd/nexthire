@@ -1,17 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { TopAppBar } from "@/components/layout/TopAppBar";
 import { SidebarNav } from "@/components/layout/SidebarNav";
 import { Footer } from "@/components/layout/Footer";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
-import { Modal } from "@/components/ui/Modal";
+import Link from "next/link";
 import { MobileScrollableChips } from "@/components/ui/MobileInteractionUtils";
 import { useAuth } from "@/context/AuthContext";
 import { exportToCSV } from "@/lib/utils";
 
 export default function AccountSettingsPage() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<"security" | "notifications" | "danger">("security");
 
   // Security Form
@@ -20,26 +20,72 @@ export default function AccountSettingsPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordMsg, setPasswordMsg] = useState("");
 
-  // Notification Preferences
-  const [emailAlerts, setEmailAlerts] = useState(true);
-  const [marketingAlerts, setMarketingAlerts] = useState(false);
-  const [recruiterAlerts, setRecruiterAlerts] = useState(true);
+  const [passwordOk, setPasswordOk] = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
 
-  // Deletion Modal
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [deleteConfirmPassword, setDeleteConfirmPassword] = useState("");
-  const [deleteError, setDeleteError] = useState("");
+  // Notification preferences (stored via /api/notifications/preferences)
+  const [emailEnabled, setEmailEnabled] = useState<boolean | null>(null);
+  const [digestFrequency, setDigestFrequency] = useState("WEEKLY");
+  const [prefsMsg, setPrefsMsg] = useState("");
 
-  const handlePasswordChange = (e: React.FormEvent) => {
+  useEffect(() => {
+    fetch("/api/notifications/preferences", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.preferences) {
+          setEmailEnabled(!!data.preferences.emailEnabled);
+          setDigestFrequency(data.preferences.digestFrequency || "WEEKLY");
+        } else {
+          setPrefsMsg("Could not load your notification settings.");
+        }
+      })
+      .catch(() => setPrefsMsg("Could not load your notification settings."));
+  }, []);
+
+  const savePreferences = async (update: { emailEnabled?: boolean; digestFrequency?: string }) => {
+    setPrefsMsg("");
+    try {
+      const res = await fetch("/api/notifications/preferences", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(update),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error);
+      setEmailEnabled(!!data.preferences.emailEnabled);
+      setDigestFrequency(data.preferences.digestFrequency);
+      setPrefsMsg("Saved.");
+    } catch {
+      setPrefsMsg("Could not save. Please try again.");
+    }
+  };
+
+  const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
+    setPasswordOk(false);
     if (newPassword !== confirmPassword) {
       setPasswordMsg("New passwords do not match.");
       return;
     }
-    setPasswordMsg("Password updated successfully!");
-    setCurrentPassword("");
-    setNewPassword("");
-    setConfirmPassword("");
+    setSavingPassword(true);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.error || "Could not update your password.");
+      setPasswordOk(true);
+      setPasswordMsg(data.message);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (err: any) {
+      setPasswordMsg(err.message);
+    } finally {
+      setSavingPassword(false);
+    }
   };
 
   const handleExportData = () => {
@@ -55,16 +101,6 @@ export default function AccountSettingsPage() {
       },
     ];
     exportToCSV(accountData, `NextHire_Account_Data_${user?.email}`);
-  };
-
-  const handlePermanentDelete = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!deleteConfirmPassword) {
-      setDeleteError("Password confirmation is required.");
-      return;
-    }
-    setIsDeleteModalOpen(false);
-    await logout();
   };
 
   return (
@@ -110,7 +146,7 @@ export default function AccountSettingsPage() {
 
               {passwordMsg && (
                 <div className={`p-3 rounded-xl text-xs font-bold ${
-                  passwordMsg.includes("successfully")
+                  passwordOk
                     ? "bg-tertiary-container/30 text-tertiary"
                     : "bg-error-container/40 text-error"
                 }`}>
@@ -155,9 +191,10 @@ export default function AccountSettingsPage() {
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-primary text-on-primary font-label-md font-bold rounded-full text-xs hover:bg-primary-container shadow-md"
+                  disabled={savingPassword}
+                  className="px-6 py-2.5 bg-primary text-on-primary font-label-md font-bold rounded-full text-xs hover:bg-primary-container shadow-md disabled:opacity-60"
                 >
-                  Update Password
+                  {savingPassword ? "Updating…" : "Update Password"}
                 </button>
               </form>
             </div>
@@ -171,44 +208,38 @@ export default function AccountSettingsPage() {
               </h3>
 
               <div className="space-y-4 text-xs font-body-sm">
-                <div className="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant/20">
-                  <div>
-                    <h4 className="font-bold text-on-surface text-sm">Application Status Alerts</h4>
-                    <p className="text-on-surface-variant text-xs">Receive email when recruiters update your application pipeline status.</p>
-                  </div>
+                <label className="flex items-center justify-between gap-4 p-4 bg-surface rounded-xl border border-outline-variant/20">
+                  <span>
+                    <span className="block font-bold text-on-surface text-sm">Email notifications</span>
+                    <span className="block text-on-surface-variant text-xs">Application updates, recruiter messages and other activity by email. Security emails are always sent.</span>
+                  </span>
                   <input
                     type="checkbox"
-                    checked={emailAlerts}
-                    onChange={(e) => setEmailAlerts(e.target.checked)}
+                    checked={!!emailEnabled}
+                    disabled={emailEnabled === null}
+                    onChange={(e) => savePreferences({ emailEnabled: e.target.checked })}
                     className="w-5 h-5 text-primary rounded border-outline-variant cursor-pointer"
                   />
-                </div>
+                </label>
 
-                <div className="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant/20">
-                  <div>
-                    <h4 className="font-bold text-on-surface text-sm">Direct Recruiter Messages</h4>
-                    <p className="text-on-surface-variant text-xs">Notify me when a recruiter sends an interview invitation or message.</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={recruiterAlerts}
-                    onChange={(e) => setRecruiterAlerts(e.target.checked)}
-                    className="w-5 h-5 text-primary rounded border-outline-variant cursor-pointer"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant/20">
-                  <div>
-                    <h4 className="font-bold text-on-surface text-sm">Platform Updates & Newsletter</h4>
-                    <p className="text-on-surface-variant text-xs">Occasional feature announcements and career growth insights.</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={marketingAlerts}
-                    onChange={(e) => setMarketingAlerts(e.target.checked)}
-                    className="w-5 h-5 text-primary rounded border-outline-variant cursor-pointer"
-                  />
-                </div>
+                <label className="flex items-center justify-between gap-4 p-4 bg-surface rounded-xl border border-outline-variant/20">
+                  <span>
+                    <span className="block font-bold text-on-surface text-sm">Digest frequency</span>
+                    <span className="block text-on-surface-variant text-xs">How often to receive a summary email.</span>
+                  </span>
+                  <select
+                    value={digestFrequency}
+                    disabled={emailEnabled === null}
+                    onChange={(e) => savePreferences({ digestFrequency: e.target.value })}
+                    className="p-2 bg-surface border border-outline-variant/40 rounded-lg text-xs"
+                  >
+                    <option value="INSTANT">Instant</option>
+                    <option value="DAILY">Daily</option>
+                    <option value="WEEKLY">Weekly</option>
+                    <option value="NONE">Never</option>
+                  </select>
+                </label>
+                {prefsMsg && <p role="status" className="text-xs text-on-surface-variant">{prefsMsg}</p>}
               </div>
             </div>
           )}
@@ -241,15 +272,15 @@ export default function AccountSettingsPage() {
 
               <div className="p-4 bg-error-container/30 rounded-xl border border-error/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h4 className="font-bold text-error text-xs">Permanently Delete Account</h4>
-                  <p className="text-[11px] text-on-surface-variant">Once deleted, your profile, resume, and application history cannot be recovered.</p>
+                  <h4 className="font-bold text-error text-xs">Delete Account</h4>
+                  <p className="text-[11px] text-on-surface-variant">Account deletion is handled by our support team. Once deleted, your profile, resume and application history cannot be recovered.</p>
                 </div>
-                <button
-                  onClick={() => setIsDeleteModalOpen(true)}
+                <Link
+                  href="/contact?category=ACCOUNT"
                   className="px-5 py-2 bg-error text-on-error font-label-md font-bold text-xs rounded-full hover:opacity-90 shadow-md"
                 >
-                  Delete Account
-                </button>
+                  Request account deletion
+                </Link>
               </div>
             </div>
           )}
@@ -258,48 +289,6 @@ export default function AccountSettingsPage() {
         </div>
       </div>
 
-      {/* Delete Confirmation Modal */}
-      <Modal
-        isOpen={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-        title="Confirm Permanent Account Deletion"
-      >
-        <form onSubmit={handlePermanentDelete} className="space-y-4 text-xs font-body-sm">
-          <div className="p-3 bg-error-container/40 border border-error/40 text-error rounded-xl space-y-1">
-            <strong>Warning:</strong> This action is permanent and irreversible. All personal candidate records, resumes, and active applications will be wiped.
-          </div>
-
-          {deleteError && <div className="text-error font-bold">{deleteError}</div>}
-
-          <div className="space-y-1">
-            <label className="block text-outline font-label-md font-semibold">Enter Password to Confirm</label>
-            <input
-              type="password"
-              required
-              placeholder="Your password"
-              value={deleteConfirmPassword}
-              onChange={(e) => setDeleteConfirmPassword(e.target.value)}
-              className="w-full p-3 bg-surface border border-outline-variant/30 rounded-xl"
-            />
-          </div>
-
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={() => setIsDeleteModalOpen(false)}
-              className="px-4 py-2 font-label-md text-on-surface-variant hover:bg-surface-container rounded-full"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-6 py-2 bg-error text-on-error font-label-md font-bold rounded-full hover:opacity-90 shadow-md"
-            >
-              Permanently Erase My Account
-            </button>
-          </div>
-        </form>
-      </Modal>
     </ProtectedRoute>
   );
 }
