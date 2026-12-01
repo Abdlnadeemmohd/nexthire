@@ -53,7 +53,7 @@ export async function POST(
     }
 
     const companyId = interview.application.job.companyId;
-    if (authUser.companyId && companyId !== authUser.companyId && authUser.role !== "PLATFORM_ADMIN") {
+    if (companyId !== authUser.companyId && authUser.role !== "PLATFORM_ADMIN") {
       return NextResponse.json({ success: false, error: "Unauthorized: Company access denied" }, { status: 403 });
     }
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthenticatedUser } from "@/lib/auth/session";
-import { assertCompanyAccess } from "@/lib/auth/multiTenant";
+import { assertCompanyAccess, CompanyAccessError } from "@/lib/auth/multiTenant";
 import { logAuditEvent } from "@/lib/audit/auditLogger";
 
 export const dynamic = "force-dynamic";
@@ -146,6 +146,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true, data: newJob }, { status: 201 });
   } catch (err: any) {
+    if (err instanceof CompanyAccessError) {
+      return NextResponse.json({ success: false, error: err.message }, { status: 403 });
+    }
     return NextResponse.json(
       { success: false, error: err.message || "Failed to create recruiter job" },
       { status: 500 }
@@ -255,6 +258,9 @@ export async function PATCH(request: Request) {
 
     return NextResponse.json({ success: true, data: updatedJob });
   } catch (err: any) {
+    if (err instanceof CompanyAccessError) {
+      return NextResponse.json({ success: false, error: err.message }, { status: 403 });
+    }
     return NextResponse.json(
       { success: false, error: err.message || "Failed to update job" },
       { status: 500 }
@@ -299,6 +305,9 @@ export async function DELETE(request: Request) {
 
     return NextResponse.json({ success: true, message: "Job deleted successfully" });
   } catch (err: any) {
+    if (err instanceof CompanyAccessError) {
+      return NextResponse.json({ success: false, error: err.message }, { status: 403 });
+    }
     return NextResponse.json(
       { success: false, error: err.message || "Failed to delete job" },
       { status: 500 }

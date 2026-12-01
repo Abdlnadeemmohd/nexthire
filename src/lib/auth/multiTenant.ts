@@ -22,16 +22,9 @@ export function assertCompanyAccess(
   // Platform Admins retain cross-tenant administrative access
   if (authUser.role === "PLATFORM_ADMIN") return;
 
-  if (authUser.role === "RECRUITER") {
-    if (!targetCompanyId) return; // Unassigned resource
-
-    const userCompanyId = authUser.companyId;
-
-    // Strict UUID multi-tenant verification
-    if (userCompanyId && targetCompanyId !== userCompanyId) {
-      throw new CompanyAccessError(
-        `Forbidden: Recruiter with company ID '${userCompanyId}' cannot access company '${targetCompanyId}' resources.`
-      );
-    }
+  // Everyone else must belong to the company that owns the resource.
+  // (Previously only the RECRUITER role was checked, and a recruiter without a company passed.)
+  if (!authUser.companyId || !targetCompanyId || authUser.companyId !== targetCompanyId) {
+    throw new CompanyAccessError();
   }
 }

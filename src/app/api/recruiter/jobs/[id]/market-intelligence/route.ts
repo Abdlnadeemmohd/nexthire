@@ -16,6 +16,11 @@ export async function GET(
     return NextResponse.json({ success: false, error: "Job ID required" }, { status: 400 });
   }
 
+  // A recruiter without a company must not fall through to the unscoped (admin) lookup.
+  if (authUser.role !== "PLATFORM_ADMIN" && !authUser.companyId) {
+    return NextResponse.json({ success: false, error: "Unauthorized access to company requisition" }, { status: 403 });
+  }
+
   try {
     const intelligence = await getJobMarketIntelligence(
       jobId,

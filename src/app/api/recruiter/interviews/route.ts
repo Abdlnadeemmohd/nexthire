@@ -201,7 +201,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "Application not found" }, { status: 404 });
     }
 
-    if (authUser.companyId && application.job.companyId !== authUser.companyId && authUser.role !== "PLATFORM_ADMIN") {
+    if (application.job.companyId !== authUser.companyId && authUser.role !== "PLATFORM_ADMIN") {
       return NextResponse.json({ success: false, error: "Unauthorized: Multi-tenant company mismatch" }, { status: 403 });
     }
 

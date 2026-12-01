@@ -53,7 +53,7 @@ export async function GET(
       return NextResponse.json({ success: false, error: "Interview not found" }, { status: 404 });
     }
 
-    if (authUser.companyId && interview.application.job.companyId !== authUser.companyId && authUser.role !== "PLATFORM_ADMIN") {
+    if (interview.application.job.companyId !== authUser.companyId && authUser.role !== "PLATFORM_ADMIN") {
       return NextResponse.json({ success: false, error: "Unauthorized: Company access denied" }, { status: 403 });
     }
 

@@ -113,11 +113,9 @@ export function hasPermission(
   const allowedPermissions = ROLE_PERMISSIONS[user.role] || [];
   if (!allowedPermissions.includes(permission)) return false;
 
-  // Multi-tenant company UUID check for recruiters
-  if (user.role === "RECRUITER" && resourceCompanyId) {
-    if (user.companyId && user.companyId !== resourceCompanyId) {
-      return false;
-    }
+  // Multi-tenant company UUID check: non-admins may only act on their own company's resources
+  if (resourceCompanyId && user.companyId !== resourceCompanyId) {
+    return false;
   }
 
   return true;
