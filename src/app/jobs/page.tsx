@@ -23,6 +23,7 @@ function JobSearchContent() {
   const queryType = searchParams.get("type") || "ALL";
 
   const [dbJobs, setDbJobs] = useState<Job[]>([]);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [keyword, setKeyword] = useState(queryQ);
   const [location, setLocation] = useState(queryLoc);
@@ -39,14 +40,15 @@ function JobSearchContent() {
       try {
         setLoading(true);
         const res = await fetch("/api/jobs");
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && Array.isArray(data.data)) {
-            setDbJobs(data.data);
-          }
+        const data = res.ok ? await res.json() : null;
+        if (data?.success && Array.isArray(data.data)) {
+          setDbJobs(data.data);
+        } else {
+          setLoadFailed(true);
         }
       } catch (err) {
         console.error("Failed to load jobs:", err);
+        setLoadFailed(true);
       } finally {
         setLoading(false);
       }
@@ -344,6 +346,20 @@ function JobSearchContent() {
                       />
                     ))}
                   </div>
+                ) : loadFailed ? (
+                  <EmptyState
+                    title="Jobs couldn't be loaded"
+                    description="Something went wrong on our side. Please refresh the page in a moment."
+                    icon="cloud_off"
+                    actionLabel="Refresh"
+                    onAction={() => window.location.reload()}
+                  />
+                ) : dbJobs.length === 0 ? (
+                  <EmptyState
+                    title="No jobs available yet"
+                    description="New roles from verified employers will appear here as soon as they're posted."
+                    icon="work_outline"
+                  />
                 ) : (
                   <EmptyState
                     title="No jobs found matching your criteria"
