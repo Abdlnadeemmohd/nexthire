@@ -94,7 +94,7 @@ export function DraftCard({ draft: initial, gmailEmail, isDemo }: { draft: Email
         <div className="space-y-1 text-on-surface">
           <p><span className="text-on-surface-variant">To:</span> {draft.to || <em>no recipient yet</em>}</p>
           <p><span className="text-on-surface-variant">Subject:</span> {draft.subject}</p>
-          <p className="whitespace-pre-wrap bg-surface rounded-lg p-3 border border-outline-variant/20 max-h-64 overflow-y-auto">{draft.body}</p>
+          <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] bg-surface rounded-lg p-3 border border-outline-variant/20 max-h-64 overflow-y-auto">{draft.body}</p>
         </div>
       )}
 

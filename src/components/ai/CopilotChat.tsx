@@ -229,7 +229,7 @@ export function CopilotChat({ variant = "full" }: { variant?: "full" | "drawer" 
         )}
         {messages.map((m, i) => (
           <div key={i} className={`flex flex-col gap-2 ${m.role === "user" ? "items-end" : "items-start"}`}>
-            <div className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "bg-primary text-on-primary rounded-br-none" : "bg-surface-container-low border border-outline-variant/20 text-on-surface rounded-bl-none"}`}>
+            <div className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] min-w-0 ${m.role === "user" ? "bg-primary text-on-primary rounded-br-none" : "bg-surface-container-low border border-outline-variant/20 text-on-surface rounded-bl-none"}`}>
               {m.content}
             </div>
             {m.draftIds?.map((id) => drafts[id] && (
