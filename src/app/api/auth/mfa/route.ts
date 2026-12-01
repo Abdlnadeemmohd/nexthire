@@ -11,12 +11,20 @@ export const dynamic = "force-dynamic";
 function sessionTokenHash(request: Request): string | null {
   const raw = (request.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE_NAME}=([^;]*)`))?.[1];
   if (!raw) return null;
-  try {
-    const parsed = JSON.parse(decodeURIComponent(raw));
-    return parsed?.token ? hashToken(parsed.token) : null;
-  } catch {
-    return hashToken(raw);
+  // The cookie value is URL-encoded JSON, possibly encoded twice (once by us, once when set). Decode until it parses.
+  let value = raw;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const parsed = JSON.parse(value);
+      return parsed?.token ? hashToken(parsed.token) : null;
+    } catch {}
+    try {
+      value = decodeURIComponent(value);
+    } catch {
+      break;
+    }
   }
+  return hashToken(raw);
 }
 
 // 5 wrong codes per 15 minutes per account (per server instance).

@@ -231,3 +231,38 @@ test("state-changing requests from another site are rejected", () => {
   assert.equal(isSameOrigin(req(null)), false);
   assert.equal(isSameOrigin(req(null, "GET")), true);
 });
+
+// ---------------- Session cookie parsing (regression) ----------------
+
+test("a browser-style (double-encoded) session cookie authenticates via the Request header path", async () => {
+  const { getAuthenticatedUser, hashToken, formatSessionCookie, SESSION_COOKIE_NAME } = require("../src/lib/auth/session") as typeof import("../src/lib/auth/session");
+  const token = "tok-123";
+  db.session = {
+    findUnique: async (args: any) =>
+      args.where.tokenHash === hashToken(token)
+        ? { id: "s1", isRevoked: false, expiresAt: new Date(Date.now() + 60_000), user: { id: "u1", email: "u@x.co", name: "U", role: "JOB_SEEKER", isTester: false } }
+        : null,
+    update: async () => ({}),
+  };
+  // Next.js encodes the already-encoded value again when setting the cookie.
+  const headerValue = encodeURIComponent(formatSessionCookie({ token, userId: "u1", email: "u@x.co", role: "JOB_SEEKER" } as any));
+  const req = new Request("http://localhost/api/x", { headers: { cookie: `${SESSION_COOKIE_NAME}=${headerValue}` } });
+  const user = await getAuthenticatedUser(req);
+  assert.equal(user?.id, "u1");
+});
+
+test("an admin session without MFA verification is refused unless explicitly allowed", async () => {
+  const { getAuthenticatedUser, hashToken } = require("../src/lib/auth/session") as typeof import("../src/lib/auth/session");
+  db.session = {
+    findUnique: async () => ({ id: "s2", isRevoked: false, expiresAt: new Date(Date.now() + 60_000), user: { id: "a1", email: "a@x.co", name: "A", role: "PLATFORM_ADMIN", isTester: false } }),
+    update: async () => ({}),
+  };
+  db.mfaVerifiedSession = { findUnique: async () => null };
+  assert.equal(await getAuthenticatedUser("admin-token"), null);
+  const pending = await getAuthenticatedUser("admin-token", { allowMfaPending: true });
+  assert.equal(pending?.mfaPending, true);
+  db.mfaVerifiedSession = { findUnique: async (a: any) => (a.where.tokenHash === hashToken("admin-token") ? { userId: "a1" } : null) };
+  const verified = await getAuthenticatedUser("admin-token");
+  assert.equal(verified?.id, "a1");
+  assert.equal(verified?.mfaPending, undefined);
+});

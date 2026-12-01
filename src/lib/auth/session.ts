@@ -61,7 +61,14 @@ export async function getAuthenticatedUser(
   } else if (requestOrToken && typeof requestOrToken === "object" && "headers" in requestOrToken) {
     const rawCookie = (requestOrToken as Request).headers.get("cookie") || "";
     const match = rawCookie.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE_NAME}=([^;]*)`));
-    cookieVal = match ? match[1] : undefined;
+    // Decode once, exactly as next/headers cookies() does, so both paths see the same value.
+    if (match) {
+      try {
+        cookieVal = decodeURIComponent(match[1]);
+      } catch {
+        cookieVal = match[1];
+      }
+    }
   }
 
   if (!cookieVal) {
