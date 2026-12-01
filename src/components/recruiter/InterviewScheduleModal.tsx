@@ -96,16 +96,16 @@ export function InterviewScheduleModal({
         <div className="p-3 bg-surface-container-low rounded-2xl border border-outline-variant/30 flex items-center justify-between">
           <div>
             <span className="font-bold text-on-surface text-sm">{candidateName}</span>
-            <p className="text-on-surface-variant text-[11px]">{jobTitle}</p>
+            <p className="text-on-surface-variant text-xs">{jobTitle}</p>
           </div>
-          <span className="px-3 py-1 bg-primary/10 text-primary font-bold rounded-full uppercase text-[10px]">
+          <span className="px-3 py-1 bg-primary/10 text-primary font-bold rounded-full uppercase text-[11px]">
             {interviewType.replace("_", " ")}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Interview Round *
             </label>
             <select
@@ -121,7 +121,7 @@ export function InterviewScheduleModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Meeting Platform *
             </label>
             <select
@@ -139,7 +139,7 @@ export function InterviewScheduleModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">Date *</label>
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">Date *</label>
             <input
               type="date"
               value={date}
@@ -150,7 +150,7 @@ export function InterviewScheduleModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">Time *</label>
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">Time *</label>
             <input
               type="time"
               value={time}
@@ -161,7 +161,7 @@ export function InterviewScheduleModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">Timezone</label>
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">Timezone</label>
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
@@ -177,7 +177,7 @@ export function InterviewScheduleModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Interviewer Name *
             </label>
             <input
@@ -190,7 +190,7 @@ export function InterviewScheduleModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Interviewer Email
             </label>
             <input
@@ -203,7 +203,7 @@ export function InterviewScheduleModal({
         </div>
 
         <div>
-          <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+          <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
             Agenda & Preparatory Notes for Candidate
           </label>
           <textarea

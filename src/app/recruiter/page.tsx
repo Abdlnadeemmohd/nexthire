@@ -158,7 +158,7 @@ export default function RecruiterDashboardPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Header Banner */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant/20 pb-6">
@@ -234,7 +234,7 @@ export default function RecruiterDashboardPage() {
 
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-[11px] font-bold border border-blue-500/30 flex items-center gap-1">
+                    <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold border border-blue-500/30 flex items-center gap-1">
                       <span className="material-symbols-outlined text-xs">manage_accounts</span>
                       Recruiter Manager Workspace
                     </span>
@@ -264,7 +264,7 @@ export default function RecruiterDashboardPage() {
                   <span className="material-symbols-outlined text-primary text-xl">groups</span>
                 </div>
                 <div className="font-display text-2xl sm:text-3xl font-bold text-on-surface">{totalApplicants}</div>
-                <p className="text-[11px] text-on-surface-variant font-label-sm">Live candidate applications</p>
+                <p className="text-xs text-on-surface-variant font-label-sm">Live candidate applications</p>
               </div>
 
               <div className="glass-card rounded-2xl p-5 border border-outline-variant/20 space-y-1.5 shadow-2xs">
@@ -273,7 +273,7 @@ export default function RecruiterDashboardPage() {
                   <span className="material-symbols-outlined text-primary text-xl">work</span>
                 </div>
                 <div className="font-display text-2xl sm:text-3xl font-bold text-on-surface">{activeJobsCount}</div>
-                <p className="text-[11px] text-primary font-label-sm">Published openings</p>
+                <p className="text-xs text-primary font-label-sm">Published openings</p>
               </div>
 
               {/* Radar: Matching Talent */}
@@ -283,14 +283,14 @@ export default function RecruiterDashboardPage() {
                     <span className="material-symbols-outlined text-sm">radar</span>
                     Matching Talent
                   </span>
-                  <Link href="/recruiter/talent-radar" className="text-[10px] underline font-bold">
+                  <Link href="/recruiter/talent-radar" className="text-[11px] underline font-bold">
                     View
                   </Link>
                 </div>
                 <div className="font-display text-2xl sm:text-3xl font-bold text-primary">
                   {radarSummary?.totalMatchingCandidates || 0}
                 </div>
-                <p className="text-[11px] text-primary font-label-sm">
+                <p className="text-xs text-primary font-label-sm">
                   {radarSummary?.strongMatches || 0} strong skill matches
                 </p>
               </div>
@@ -304,7 +304,7 @@ export default function RecruiterDashboardPage() {
                 <div className="font-display text-2xl sm:text-3xl font-bold text-tertiary">
                   {radarSummary?.newMatchesThisWeek || 0}
                 </div>
-                <p className="text-[11px] text-on-surface-variant font-label-sm">Candidates matching your jobs</p>
+                <p className="text-xs text-on-surface-variant font-label-sm">Candidates matching your jobs</p>
               </div>
             </div>
 
@@ -501,7 +501,7 @@ export default function RecruiterDashboardPage() {
                         <span className="material-symbols-outlined text-amber-600 text-lg">insights</span>
                         <div>
                           <p className="font-bold text-xs text-on-surface">Funnel Intelligence</p>
-                          <p className="text-[11px] text-on-surface-variant">Conversion & pipeline velocity</p>
+                          <p className="text-xs text-on-surface-variant">Conversion & pipeline velocity</p>
                         </div>
                       </div>
                       <span className="material-symbols-outlined text-sm text-outline">chevron_right</span>
@@ -515,7 +515,7 @@ export default function RecruiterDashboardPage() {
                         <span className="material-symbols-outlined text-indigo-600 text-lg">travel_explore</span>
                         <div>
                           <p className="font-bold text-xs text-on-surface">Market Intelligence</p>
-                          <p className="text-[11px] text-on-surface-variant">Compensation & talent supply</p>
+                          <p className="text-xs text-on-surface-variant">Compensation & talent supply</p>
                         </div>
                       </div>
                       <span className="material-symbols-outlined text-sm text-outline">chevron_right</span>
@@ -529,7 +529,7 @@ export default function RecruiterDashboardPage() {
                         <span className="material-symbols-outlined text-emerald-600 text-lg">video_camera_front</span>
                         <div>
                           <p className="font-bold text-xs text-on-surface">Interview Intelligence</p>
-                          <p className="text-[11px] text-on-surface-variant">Scorecards & decision support</p>
+                          <p className="text-xs text-on-surface-variant">Scorecards & decision support</p>
                         </div>
                       </div>
                       <span className="material-symbols-outlined text-sm text-outline">chevron_right</span>
@@ -543,7 +543,7 @@ export default function RecruiterDashboardPage() {
                         <span className="material-symbols-outlined text-blue-600 text-lg">groups</span>
                         <div>
                           <p className="font-bold text-xs text-on-surface">Recruiting Team</p>
-                          <p className="text-[11px] text-on-surface-variant">Team capacity & allocation</p>
+                          <p className="text-xs text-on-surface-variant">Team capacity & allocation</p>
                         </div>
                       </div>
                       <span className="material-symbols-outlined text-sm text-outline">chevron_right</span>

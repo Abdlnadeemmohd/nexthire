@@ -33,7 +33,7 @@ export const ExecutiveOverviewCards: React.FC<OverviewProps> = ({ metrics }) => 
         <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">{card.label}</span>
-            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${card.badgeColor}`}>{card.badge}</span>
+            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${card.badgeColor}`}>{card.badge}</span>
           </div>
           <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{card.value}</div>
         </div>

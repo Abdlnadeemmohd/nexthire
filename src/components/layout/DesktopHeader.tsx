@@ -346,7 +346,7 @@ export function DesktopHeader({ isAuthenticated, user, isMounted }: DesktopHeade
                         : "Search jobs, skills..."}
                     </span>
                   </div>
-                  <kbd className="hidden xl:flex px-2 py-0.5 bg-surface-container-lowest text-[10px] font-mono text-outline rounded-md border border-outline-variant/40 shadow-2xs flex-shrink-0">
+                  <kbd className="hidden xl:flex px-2 py-0.5 bg-surface-container-lowest text-[11px] font-mono text-outline rounded-md border border-outline-variant/40 shadow-2xs flex-shrink-0">
                     ⌘K
                   </kbd>
                 </button>

@@ -79,7 +79,7 @@ export default function PostJobPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl w-full mx-auto space-y-8 pb-16">
             <div className="glass-card rounded-2xl p-6 sm:p-8 border border-outline-variant/20 space-y-6 shadow-sm">
               <div>

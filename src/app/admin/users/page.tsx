@@ -159,7 +159,7 @@ export default function AdminUsersPage() {
       <div className="flex pt-16 min-h-screen bg-surface">
         <SidebarNav portal="admin" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full space-y-6 pb-20 sm:pb-24">
             <Breadcrumbs items={[{ label: "Home", href: "/admin" }, { label: "User Directory" }]} />
 
@@ -189,27 +189,27 @@ export default function AdminUsersPage() {
             {/* User Directory Statistics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">Total Accounts</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">Total Accounts</span>
                 <div className="text-2xl font-bold text-on-surface font-display">{totalCount}</div>
-                <p className="text-[10px] text-primary font-medium">Authoritative Database</p>
+                <p className="text-[11px] text-primary font-medium">Authoritative Database</p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">Job Seekers</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">Job Seekers</span>
                 <div className="text-2xl font-bold text-primary font-display">{seekersCount}</div>
-                <p className="text-[10px] text-tertiary font-medium">Candidate accounts</p>
+                <p className="text-[11px] text-tertiary font-medium">Candidate accounts</p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">Recruiters</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">Recruiters</span>
                 <div className="text-2xl font-bold text-amber-700 font-display">{recruitersCount}</div>
-                <p className="text-[10px] text-amber-700 font-medium">Employer accounts</p>
+                <p className="text-[11px] text-amber-700 font-medium">Employer accounts</p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">Administrators</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">Administrators</span>
                 <div className="text-2xl font-bold text-emerald-700 font-display">{adminCount}</div>
-                <p className="text-[10px] text-emerald-700 font-medium">Platform control</p>
+                <p className="text-[11px] text-emerald-700 font-medium">Platform control</p>
               </div>
             </div>
 
@@ -226,7 +226,7 @@ export default function AdminUsersPage() {
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-md ${activeFilter === tab.key ? "bg-white/20 text-white" : "bg-surface text-outline"}`}>
+                  <span className={`text-[11px] px-1.5 py-0.2 rounded-md ${activeFilter === tab.key ? "bg-white/20 text-white" : "bg-surface text-outline"}`}>
                     {tab.count}
                   </span>
                 </button>
@@ -264,7 +264,7 @@ export default function AdminUsersPage() {
                               />
                               <div>
                                 <p className="font-bold text-on-surface">{user.name || "NextHire User"}</p>
-                                <p className="text-on-surface-variant text-[11px] font-mono">{user.email}</p>
+                                <p className="text-on-surface-variant text-xs font-mono">{user.email}</p>
                               </div>
                             </div>
                           </td>
@@ -285,7 +285,7 @@ export default function AdminUsersPage() {
                           </td>
                           <td className="py-3.5 px-4">
                             <span
-                              className={`px-2.5 py-1 rounded-full text-[10px] font-bold inline-flex items-center gap-1 ${
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1 ${
                                 user.status === "VERIFIED"
                                   ? "bg-emerald-500/10 text-emerald-700 border border-emerald-500/30"
                                   : user.status === "REJECTED"
@@ -306,14 +306,14 @@ export default function AdminUsersPage() {
                                 {user.status !== "VERIFIED" ? (
                                   <button
                                     onClick={() => setActionConfirm({ user, action: "VERIFIED" })}
-                                    className="px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700 text-[11px] font-bold rounded-lg transition-colors shadow-2xs touch-target"
+                                    className="px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold rounded-lg transition-colors shadow-2xs touch-target"
                                   >
                                     Approve
                                   </button>
                                 ) : (
                                   <button
                                     onClick={() => setActionConfirm({ user, action: "SUSPENDED" })}
-                                    className="px-2 py-1 border border-outline-variant text-on-surface-variant hover:bg-surface-container text-[11px] font-medium rounded-lg transition-colors touch-target"
+                                    className="px-2 py-1 border border-outline-variant text-on-surface-variant hover:bg-surface-container text-xs font-medium rounded-lg transition-colors touch-target"
                                   >
                                     Suspend
                                   </button>
@@ -322,7 +322,7 @@ export default function AdminUsersPage() {
                                 {user.status !== "REJECTED" && (
                                   <button
                                     onClick={() => setActionConfirm({ user, action: "REJECTED" })}
-                                    className="px-2 py-1 border border-error/30 text-error hover:bg-error/10 text-[11px] font-medium rounded-lg transition-colors touch-target"
+                                    className="px-2 py-1 border border-error/30 text-error hover:bg-error/10 text-xs font-medium rounded-lg transition-colors touch-target"
                                   >
                                     Reject
                                   </button>
@@ -367,7 +367,7 @@ export default function AdminUsersPage() {
               </strong>
               ?
             </p>
-            <p className="text-on-surface-variant text-[11px]">
+            <p className="text-on-surface-variant text-xs">
               This will update the user&apos;s access permissions on NextHire and send an automated in-app notification to the account.
             </p>
 

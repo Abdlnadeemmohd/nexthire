@@ -80,19 +80,19 @@ export function StructuredRejectionModal({
         <div className="p-3 bg-error-container/20 border border-error-container/40 rounded-2xl flex items-center justify-between">
           <div>
             <span className="font-bold text-on-surface text-sm">{candidateName}</span>
-            <p className="text-on-surface-variant text-[11px]">{jobTitle}</p>
+            <p className="text-on-surface-variant text-xs">{jobTitle}</p>
           </div>
-          <span className="px-3 py-1 bg-error-container text-on-error-container font-bold rounded-full uppercase text-[10px]">
+          <span className="px-3 py-1 bg-error-container text-on-error-container font-bold rounded-full uppercase text-[11px]">
             Rejection Workflow
           </span>
         </div>
 
-        <p className="text-on-surface-variant leading-relaxed text-[11px]">
+        <p className="text-on-surface-variant leading-relaxed text-xs">
           Please select a rejection reason and provide constructive feedback for the candidate.
         </p>
 
         <div>
-          <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+          <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
             Rejection Reason *
           </label>
           <select
@@ -113,7 +113,7 @@ export function StructuredRejectionModal({
         </div>
 
         <div>
-          <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+          <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
             Recruiter Feedback Comments *
           </label>
           <textarea
@@ -128,7 +128,7 @@ export function StructuredRejectionModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Missing Skills (Comma-separated)
             </label>
             <input
@@ -141,7 +141,7 @@ export function StructuredRejectionModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Recommended Certifications / Courses
             </label>
             <input
@@ -155,7 +155,7 @@ export function StructuredRejectionModal({
         </div>
 
         <div>
-          <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+          <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
             Additional Improvement Advice (Optional)
           </label>
           <textarea

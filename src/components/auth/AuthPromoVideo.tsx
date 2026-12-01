@@ -58,12 +58,12 @@ export function AuthPromoVideo({
 
       {/* Top Bar: Brand Badge & Coming Soon Pill */}
       <div className="relative z-10 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold text-white tracking-wider">
           <div className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
           <span>{badgeLabel}</span>
         </div>
 
-        <span className="text-[10px] uppercase font-mono tracking-widest text-primary-container bg-primary/20 px-2.5 py-1 rounded-lg backdrop-blur-xs border border-primary/30 font-semibold">
+        <span className="text-[11px] uppercase font-mono tracking-widest text-primary-container bg-primary/20 px-2.5 py-1 rounded-lg backdrop-blur-xs border border-primary/30 font-semibold">
           Coming Soon
         </span>
       </div>
@@ -96,20 +96,20 @@ export function AuthPromoVideo({
         <h3 className="text-xs sm:text-sm font-bold text-white tracking-tight">
           {title}
         </h3>
-        <p className="mt-1 text-[11px] text-slate-300/90 max-w-xs leading-snug font-body-sm">
+        <p className="mt-1 text-xs text-slate-300/90 max-w-xs leading-snug font-body-sm">
           An interactive walkthrough of NextHire&apos;s skill-first matching and verified recruitment workflow.
         </p>
       </div>
 
       {/* Bottom Bar: Aspect Ratio & Experience Indicator */}
-      <div className="relative z-10 flex items-center justify-between text-[11px] text-slate-400 border-t border-white/10 pt-2.5">
+      <div className="relative z-10 flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-2.5">
         <span className="flex items-center gap-1.5 font-medium text-slate-300">
           <span className="material-symbols-outlined text-sm text-primary" aria-hidden="true">
             videocam
           </span>
           High-Definition Video Tour
         </span>
-        <span className="font-mono text-[10px] text-slate-400">16:9 HD</span>
+        <span className="font-mono text-[11px] text-slate-400">16:9 HD</span>
       </div>
     </div>
   );

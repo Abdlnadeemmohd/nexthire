@@ -85,7 +85,7 @@ export default function RecoverEmailPage() {
                   />
                 </div>
 
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
+                <p className="text-xs text-on-surface-variant leading-relaxed">
                   🔒 For privacy protection, account details are verified manually to prevent unauthorized access.
                 </p>
 

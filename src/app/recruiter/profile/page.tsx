@@ -340,7 +340,7 @@ export default function RecruiterProfilePage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8 pb-16">
             {/* 1. Recruiter Completeness Gauge */}
             <div id="section-completeness">
@@ -452,7 +452,7 @@ export default function RecruiterProfilePage() {
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Full Name *</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Full Name *</label>
                       <input
                         type="text"
                         required
@@ -463,7 +463,7 @@ export default function RecruiterProfilePage() {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Hiring Availability Status *</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Hiring Availability Status *</label>
                       <select
                         value={profileData.recruiterData?.status || "ACTIVELY_HIRING"}
                         onChange={(e) =>
@@ -488,7 +488,7 @@ export default function RecruiterProfilePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Recruiter Headline / Title *</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Recruiter Headline / Title *</label>
                       <input
                         type="text"
                         required
@@ -500,7 +500,7 @@ export default function RecruiterProfilePage() {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Location</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Location</label>
                       <input
                         type="text"
                         value={profileData.location}
@@ -511,7 +511,7 @@ export default function RecruiterProfilePage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Phone</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Phone</label>
                     <input
                       type="text"
                       value={profileData.phone}
@@ -521,7 +521,7 @@ export default function RecruiterProfilePage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">About / Recruiter Philosophy</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">About / Recruiter Philosophy</label>
                     <textarea
                       rows={3}
                       placeholder="Share your hiring philosophy, the engineering teams you support, and how you partner with candidates..."
@@ -581,7 +581,7 @@ export default function RecruiterProfilePage() {
                 <div className="space-y-5">
                   <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <span className="text-[10px] font-bold text-outline uppercase tracking-wider block">Current Hiring Status</span>
+                      <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">Current Hiring Status</span>
                       <span className={`inline-block mt-1 px-3 py-1 font-bold text-xs rounded-full border ${hiringBadge.color}`}>
                         {hiringBadge.label}
                       </span>
@@ -594,52 +594,52 @@ export default function RecruiterProfilePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs items-stretch">
                     <div className="flex flex-col justify-between h-full min-h-[140px] p-5 bg-surface-container-lowest/80 rounded-2xl border border-outline-variant/20 space-y-3">
-                      <div className="flex items-center gap-2 text-outline uppercase font-bold text-[10px] pb-1 border-b border-outline-variant/10">
+                      <div className="flex items-center gap-2 text-outline uppercase font-bold text-[11px] pb-1 border-b border-outline-variant/10">
                         <span className="material-symbols-outlined text-sm text-primary">person_search</span>
                         <span>Target Roles</span>
                       </div>
                       <div className="flex-1 flex flex-wrap gap-1.5 content-start pt-1">
                         {(profileData.recruiterData.targetRoles || []).map((r, idx) => (
-                          <span key={idx} className="px-2.5 py-1 bg-surface-container-high rounded-lg text-on-surface font-semibold text-[11px] border border-outline-variant/20">
+                          <span key={idx} className="px-2.5 py-1 bg-surface-container-high rounded-lg text-on-surface font-semibold text-xs border border-outline-variant/20">
                             {r}
                           </span>
                         ))}
                         {(!profileData.recruiterData.targetRoles || profileData.recruiterData.targetRoles.length === 0) && (
-                          <span className="text-[11px] text-outline italic">No target roles specified</span>
+                          <span className="text-xs text-outline italic">No target roles specified</span>
                         )}
                       </div>
                     </div>
 
                     <div className="flex flex-col justify-between h-full min-h-[140px] p-5 bg-surface-container-lowest/80 rounded-2xl border border-outline-variant/20 space-y-3">
-                      <div className="flex items-center gap-2 text-outline uppercase font-bold text-[10px] pb-1 border-b border-outline-variant/10">
+                      <div className="flex items-center gap-2 text-outline uppercase font-bold text-[11px] pb-1 border-b border-outline-variant/10">
                         <span className="material-symbols-outlined text-sm text-primary">corporate_fare</span>
                         <span>Departments</span>
                       </div>
                       <div className="flex-1 flex flex-wrap gap-1.5 content-start pt-1">
                         {(profileData.recruiterData.departments || []).map((d, idx) => (
-                          <span key={idx} className="px-2.5 py-1 bg-primary/10 rounded-lg text-primary font-semibold text-[11px] border border-primary/20">
+                          <span key={idx} className="px-2.5 py-1 bg-primary/10 rounded-lg text-primary font-semibold text-xs border border-primary/20">
                             {d}
                           </span>
                         ))}
                         {(!profileData.recruiterData.departments || profileData.recruiterData.departments.length === 0) && (
-                          <span className="text-[11px] text-outline italic">No departments specified</span>
+                          <span className="text-xs text-outline italic">No departments specified</span>
                         )}
                       </div>
                     </div>
 
                     <div className="flex flex-col justify-between h-full min-h-[140px] p-5 bg-surface-container-lowest/80 rounded-2xl border border-outline-variant/20 space-y-3">
-                      <div className="flex items-center gap-2 text-outline uppercase font-bold text-[10px] pb-1 border-b border-outline-variant/10">
+                      <div className="flex items-center gap-2 text-outline uppercase font-bold text-[11px] pb-1 border-b border-outline-variant/10">
                         <span className="material-symbols-outlined text-sm text-primary">trending_up</span>
                         <span>Seniority Levels</span>
                       </div>
                       <div className="flex-1 flex flex-wrap gap-1.5 content-start pt-1">
                         {(profileData.recruiterData.seniorityLevels || []).map((s, idx) => (
-                          <span key={idx} className="px-2.5 py-1 bg-surface-container-high rounded-lg text-on-surface font-semibold text-[11px] border border-outline-variant/20">
+                          <span key={idx} className="px-2.5 py-1 bg-surface-container-high rounded-lg text-on-surface font-semibold text-xs border border-outline-variant/20">
                             {s}
                           </span>
                         ))}
                         {(!profileData.recruiterData.seniorityLevels || profileData.recruiterData.seniorityLevels.length === 0) && (
-                          <span className="text-[11px] text-outline italic">No seniority levels specified</span>
+                          <span className="text-xs text-outline italic">No seniority levels specified</span>
                         )}
                       </div>
                     </div>
@@ -655,7 +655,7 @@ export default function RecruiterProfilePage() {
                   className="space-y-4 text-xs font-body-md"
                 >
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Hiring Status *</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Hiring Status *</label>
                     <select
                       value={profileData.recruiterData.status}
                       onChange={(e) =>
@@ -677,7 +677,7 @@ export default function RecruiterProfilePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Target Roles (Comma-separated)</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Target Roles (Comma-separated)</label>
                       <input
                         type="text"
                         value={profileData.recruiterData.targetRoles?.join(", ") || ""}
@@ -695,7 +695,7 @@ export default function RecruiterProfilePage() {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Departments (Comma-separated)</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Departments (Comma-separated)</label>
                       <input
                         type="text"
                         value={profileData.recruiterData.departments?.join(", ") || ""}
@@ -798,13 +798,13 @@ export default function RecruiterProfilePage() {
                             <VerifiedBadge role="COMPANY" size="sm" customLabel="Verified" />
                           )}
                           {assoc.isCurrent && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 bg-emerald-500/10 text-emerald-700 rounded-full border border-emerald-500/20">
+                            <span className="text-[11px] font-bold px-2 py-0.5 bg-emerald-500/10 text-emerald-700 rounded-full border border-emerald-500/20">
                               Primary Employer
                             </span>
                           )}
                         </div>
                         <p className="text-xs text-on-surface-variant font-medium">{assoc.role}</p>
-                        <p className="text-[10px] text-outline">
+                        <p className="text-[11px] text-outline">
                           {assoc.relationship.replace(/_/g, " ")} • Since {assoc.startDate || "2023"}
                         </p>
                       </div>
@@ -851,7 +851,7 @@ export default function RecruiterProfilePage() {
               {!isEditingExpertise ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                   <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-2">
-                    <span className="text-[10px] font-bold text-outline uppercase">Industry Focus</span>
+                    <span className="text-[11px] font-bold text-outline uppercase">Industry Focus</span>
                     <div className="flex flex-wrap gap-1">
                       {(profileData.recruiterData.industryFocus || []).map((i, idx) => (
                         <span key={idx} className="px-2.5 py-1 bg-surface-container-high text-on-surface font-semibold rounded-lg text-xs">
@@ -862,7 +862,7 @@ export default function RecruiterProfilePage() {
                   </div>
 
                   <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-2">
-                    <span className="text-[10px] font-bold text-outline uppercase">Specialties</span>
+                    <span className="text-[11px] font-bold text-outline uppercase">Specialties</span>
                     <div className="flex flex-wrap gap-1">
                       {(profileData.recruiterData.recruitingSpecialties || []).map((s, idx) => (
                         <span key={idx} className="px-2.5 py-1 bg-primary/10 text-primary font-semibold rounded-lg text-xs">
@@ -873,7 +873,7 @@ export default function RecruiterProfilePage() {
                   </div>
 
                   <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-2">
-                    <span className="text-[10px] font-bold text-outline uppercase">Recruiting Skills</span>
+                    <span className="text-[11px] font-bold text-outline uppercase">Recruiting Skills</span>
                     <div className="flex flex-wrap gap-1">
                       {(profileData.recruiterData.recruitingSkills || []).map((sk, idx) => (
                         <span key={idx} className="px-2.5 py-1 bg-surface-container-high text-on-surface font-semibold rounded-lg text-xs">
@@ -893,7 +893,7 @@ export default function RecruiterProfilePage() {
                   className="space-y-4 text-xs font-body-md"
                 >
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Industry Focus (Comma-separated)</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Industry Focus (Comma-separated)</label>
                     <input
                       type="text"
                       value={profileData.recruiterData.industryFocus?.join(", ") || ""}
@@ -911,7 +911,7 @@ export default function RecruiterProfilePage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Recruiting Specialties (Comma-separated)</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Recruiting Specialties (Comma-separated)</label>
                     <input
                       type="text"
                       value={profileData.recruiterData.recruitingSpecialties?.join(", ") || ""}
@@ -929,7 +929,7 @@ export default function RecruiterProfilePage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Recruiting Skills (Comma-separated)</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Recruiting Skills (Comma-separated)</label>
                     <input
                       type="text"
                       value={profileData.recruiterData.recruitingSkills?.join(", ") || ""}
@@ -979,7 +979,7 @@ export default function RecruiterProfilePage() {
         >
           <form onSubmit={handleSaveAssociation} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Company Name * (Search directory or canonical company knowledge)
               </label>
               <div className="relative">
@@ -1019,10 +1019,10 @@ export default function RecruiterProfilePage() {
                           )}
                           <div className="min-w-0">
                             <p className="font-bold text-on-surface text-xs truncate">{comp.name}</p>
-                            <p className="text-[10px] text-outline truncate">{comp.website || comp.location || comp.industry}</p>
+                            <p className="text-[11px] text-outline truncate">{comp.website || comp.location || comp.industry}</p>
                           </div>
                         </div>
-                        <span className="text-[9px] font-semibold uppercase px-2 py-0.5 rounded-full bg-surface-container text-outline border border-outline-variant/20 flex-shrink-0">
+                        <span className="text-[11px] font-semibold uppercase px-2 py-0.5 rounded-full bg-surface-container text-outline border border-outline-variant/20 flex-shrink-0">
                           {comp.industry || "Company"}
                         </span>
                       </div>
@@ -1046,15 +1046,15 @@ export default function RecruiterProfilePage() {
                     )}
                     <div>
                       <p className="font-bold text-on-surface text-xs">{selectedEnrichedDetails.name}</p>
-                      <p className="text-[10px] text-primary">{selectedEnrichedDetails.website}</p>
+                      <p className="text-[11px] text-primary">{selectedEnrichedDetails.website}</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
                     {selectedEnrichedDetails.industry}
                   </span>
                 </div>
                 {selectedEnrichedDetails.description && (
-                  <p className="text-[11px] text-on-surface-variant line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
                     {selectedEnrichedDetails.description}
                   </p>
                 )}
@@ -1062,7 +1062,7 @@ export default function RecruiterProfilePage() {
             )}
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Relationship Type *
               </label>
               <select
@@ -1079,7 +1079,7 @@ export default function RecruiterProfilePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Your Role at Company
                 </label>
                 <input
@@ -1092,7 +1092,7 @@ export default function RecruiterProfilePage() {
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Start Year
                 </label>
                 <input

@@ -102,7 +102,7 @@ export function JobCard({
           {/* AI Match Breakdown Drawer */}
           {showAiBreakdown && aiMatchScore !== undefined && (
             <div className="p-3 bg-surface-container-low rounded-xl border border-outline-variant/40 text-xs space-y-2 animate-fade-in">
-              <div className="flex justify-between items-center font-bold text-[11px] text-on-surface">
+              <div className="flex justify-between items-center font-bold text-xs text-on-surface">
                 <span>Skill match with your profile</span>
                 <span className="text-primary font-mono">{aiMatchScore}%</span>
               </div>
@@ -111,11 +111,11 @@ export function JobCard({
 
           {/* Location & Job Type Badges */}
           <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-on-surface-variant font-label-md flex-wrap">
-            <span className="inline-flex items-center gap-1 bg-surface-container-low px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant text-[11px] sm:text-xs">
+            <span className="inline-flex items-center gap-1 bg-surface-container-low px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant text-xs sm:text-xs">
               <span className="material-symbols-outlined text-xs sm:text-sm text-outline" aria-hidden="true">location_on</span>
               {location}
             </span>
-            <span className="inline-flex items-center gap-1 bg-surface-container-low px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant text-[11px] sm:text-xs">
+            <span className="inline-flex items-center gap-1 bg-surface-container-low px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg border border-outline-variant/30 text-on-surface-variant text-xs sm:text-xs">
               <span className="material-symbols-outlined text-xs sm:text-sm text-outline" aria-hidden="true">work</span>
               {type}
             </span>
@@ -131,13 +131,13 @@ export function JobCard({
             {visibleTags.map((tag, idx) => (
               <span
                 key={idx}
-                className="px-2 sm:px-2.5 py-0.5 bg-surface-container text-on-surface-variant text-[10px] sm:text-[11px] font-label-md font-medium rounded-md border border-outline-variant/20"
+                className="px-2 sm:px-2.5 py-0.5 bg-surface-container text-on-surface-variant text-[11px] sm:text-xs font-label-md font-medium rounded-md border border-outline-variant/20"
               >
                 {tag}
               </span>
             ))}
             {hiddenTagCount > 0 && (
-              <span className="px-1.5 sm:px-2 py-0.5 bg-surface-container-low text-outline text-[10px] sm:text-[11px] font-label-md font-medium rounded-md border border-outline-variant/30">
+              <span className="px-1.5 sm:px-2 py-0.5 bg-surface-container-low text-outline text-[11px] sm:text-xs font-label-md font-medium rounded-md border border-outline-variant/30">
                 +{hiddenTagCount} More
               </span>
             )}
@@ -147,7 +147,7 @@ export function JobCard({
         {/* Card Footer: Non-wrapping Salary + Anchored Action Buttons */}
         <div className="mt-3.5 sm:mt-5 pt-3 border-t border-outline-variant/20 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 flex-shrink-0">
           <div className="min-w-0">
-            <span className="text-[10px] text-outline font-label-md font-bold uppercase tracking-wider block">
+            <span className="text-[11px] text-outline font-label-md font-bold uppercase tracking-wider block">
               Salary Range
             </span>
             <span className="font-headline-sm text-xs sm:text-sm font-bold text-primary whitespace-nowrap block truncate">

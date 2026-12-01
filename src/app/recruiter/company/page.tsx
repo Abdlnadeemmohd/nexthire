@@ -257,7 +257,7 @@ export default function RecruiterCompanyProfilePage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8 pb-16">
             {/* 1. Completeness Score Gauge */}
             <ProfileCompletenessWidget
@@ -371,7 +371,7 @@ export default function RecruiterCompanyProfilePage() {
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block font-bold text-outline uppercase text-[10px] pb-1">Company Name *</label>
+                        <label className="block font-bold text-outline uppercase text-[11px] pb-1">Company Name *</label>
                         <input
                           type="text"
                           required
@@ -382,7 +382,7 @@ export default function RecruiterCompanyProfilePage() {
                       </div>
 
                       <div>
-                        <label className="block font-bold text-outline uppercase text-[10px] pb-1">Tagline / Headline</label>
+                        <label className="block font-bold text-outline uppercase text-[11px] pb-1">Tagline / Headline</label>
                         <input
                           type="text"
                           placeholder="e.g. Next-generation AI infrastructure for enterprises"
@@ -395,7 +395,7 @@ export default function RecruiterCompanyProfilePage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                       <div>
-                        <label className="block font-bold text-outline uppercase text-[10px] pb-1">Industry *</label>
+                        <label className="block font-bold text-outline uppercase text-[11px] pb-1">Industry *</label>
                         <input
                           type="text"
                           required
@@ -406,7 +406,7 @@ export default function RecruiterCompanyProfilePage() {
                       </div>
 
                       <div>
-                        <label className="block font-bold text-outline uppercase text-[10px] pb-1">Company Size</label>
+                        <label className="block font-bold text-outline uppercase text-[11px] pb-1">Company Size</label>
                         <select
                           value={company.companySize}
                           onChange={(e) => setCompany({ ...company, companySize: e.target.value })}
@@ -421,7 +421,7 @@ export default function RecruiterCompanyProfilePage() {
                       </div>
 
                       <div>
-                        <label className="block font-bold text-outline uppercase text-[10px] pb-1">Remote Policy</label>
+                        <label className="block font-bold text-outline uppercase text-[11px] pb-1">Remote Policy</label>
                         <select
                           value={company.remotePolicy}
                           onChange={(e) => setCompany({ ...company, remotePolicy: e.target.value })}
@@ -434,13 +434,13 @@ export default function RecruiterCompanyProfilePage() {
                       </div>
 
                       <div>
-                        <label className="block font-bold text-outline uppercase text-[10px] pb-1">Website URL</label>
+                        <label className="block font-bold text-outline uppercase text-[11px] pb-1">Website URL</label>
                         <input
                           type="url"
                           placeholder="https://acme.com"
                           value={company.website}
                           onChange={(e) => setCompany({ ...company, website: e.target.value })}
-                          className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-[11px]"
+                          className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
                         />
                       </div>
                     </div>
@@ -529,14 +529,14 @@ export default function RecruiterCompanyProfilePage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                     {company.mission && (
                       <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-1">
-                        <span className="text-[10px] font-bold text-primary uppercase tracking-wider block">Our Mission</span>
+                        <span className="text-[11px] font-bold text-primary uppercase tracking-wider block">Our Mission</span>
                         <p className="text-xs text-on-surface-variant leading-relaxed">{company.mission}</p>
                       </div>
                     )}
 
                     {company.culture && (
                       <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-1">
-                        <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Engineering Culture</span>
+                        <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">Engineering Culture</span>
                         <p className="text-xs text-on-surface-variant leading-relaxed">{company.culture}</p>
                       </div>
                     )}
@@ -552,7 +552,7 @@ export default function RecruiterCompanyProfilePage() {
                   className="space-y-4 text-xs font-body-md"
                 >
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">About Company *</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">About Company *</label>
                     <textarea
                       rows={4}
                       required
@@ -564,7 +564,7 @@ export default function RecruiterCompanyProfilePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Mission Statement</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Mission Statement</label>
                       <textarea
                         rows={3}
                         placeholder="Why does your organization exist?"
@@ -575,7 +575,7 @@ export default function RecruiterCompanyProfilePage() {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Engineering Culture</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Engineering Culture</label>
                       <textarea
                         rows={3}
                         placeholder="Describe your engineering values, mentorship, and autonomy..."
@@ -680,7 +680,7 @@ export default function RecruiterCompanyProfilePage() {
                   >
                     <div className="flex items-center justify-between">
                       <h4 className="font-bold text-xs text-on-surface">{b.title}</h4>
-                      <span className="px-2 py-0.5 bg-primary/10 text-primary font-bold text-[10px] rounded-md">
+                      <span className="px-2 py-0.5 bg-primary/10 text-primary font-bold text-[11px] rounded-md">
                         {b.category}
                       </span>
                     </div>
@@ -759,43 +759,43 @@ export default function RecruiterCompanyProfilePage() {
                           {enrichSuggestions.name}
                         </span>
                       </div>
-                      <span className="text-[10px] text-primary font-medium">Verified Corporate Profile</span>
+                      <span className="text-[11px] text-primary font-medium">Verified Corporate Profile</span>
                     </div>
                   </div>
-                  <span className="text-[10px] text-outline font-mono bg-surface px-2 py-0.5 rounded border border-outline-variant/20">
+                  <span className="text-[11px] text-outline font-mono bg-surface px-2 py-0.5 rounded border border-outline-variant/20">
                     Source: {enrichSuggestions.source}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <span className="text-[10px] font-bold text-outline uppercase block">Industry & HQ</span>
+                    <span className="text-[11px] font-bold text-outline uppercase block">Industry & HQ</span>
                     <p className="text-on-surface font-medium pt-0.5">{enrichSuggestions.industry} • {enrichSuggestions.headquarters}</p>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-outline uppercase block">Website</span>
-                    <a href={enrichSuggestions.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-mono text-[11px] pt-0.5 block truncate">
+                    <span className="text-[11px] font-bold text-outline uppercase block">Website</span>
+                    <a href={enrichSuggestions.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-mono text-xs pt-0.5 block truncate">
                       {enrichSuggestions.website}
                     </a>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold text-outline uppercase block">Tagline</span>
+                  <span className="text-[11px] font-bold text-outline uppercase block">Tagline</span>
                   <p className="text-on-surface-variant italic pt-0.5">"{enrichSuggestions.tagline || "N/A"}"</p>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold text-outline uppercase block">Description</span>
+                  <span className="text-[11px] font-bold text-outline uppercase block">Description</span>
                   <p className="text-on-surface leading-relaxed text-xs pt-0.5 line-clamp-3">{enrichSuggestions.description}</p>
                 </div>
 
                 {enrichSuggestions.techStack && enrichSuggestions.techStack.length > 0 && (
                   <div>
-                    <span className="text-[10px] font-bold text-outline uppercase block pb-1">Tech Stack</span>
+                    <span className="text-[11px] font-bold text-outline uppercase block pb-1">Tech Stack</span>
                     <div className="flex flex-wrap gap-1">
                       {enrichSuggestions.techStack.map((tech: string, i: number) => (
-                        <span key={i} className="px-2 py-0.5 bg-surface text-primary border border-outline-variant/20 rounded-md text-[10px] font-mono">
+                        <span key={i} className="px-2 py-0.5 bg-surface text-primary border border-outline-variant/20 rounded-md text-[11px] font-mono">
                           {tech}
                         </span>
                       ))}

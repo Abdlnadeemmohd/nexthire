@@ -45,7 +45,7 @@ export function ProfileDropdown({ isOpen: externalIsOpen, onClose }: ProfileDrop
             <h4 className="font-headline-sm text-xs font-bold text-on-surface truncate">
               {user?.name || "User"}
             </h4>
-            <p className="text-[10px] text-on-surface-variant truncate">
+            <p className="text-[11px] text-on-surface-variant truncate">
               {user?.email || "user@nexthire.cloud"}
             </p>
             <div>

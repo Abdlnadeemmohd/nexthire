@@ -189,7 +189,7 @@ function LoginFormContent() {
               </label>
               <Link
                 href="/forgot-password"
-                className="text-primary hover:underline text-[11px] font-bold"
+                className="text-primary hover:underline text-xs font-bold"
               >
                 Forgot Password?
               </Link>
@@ -249,7 +249,7 @@ function LoginFormContent() {
         <div className="space-y-4 pt-2">
           <div className="relative flex items-center justify-center">
             <div className="border-t border-outline-variant/20 w-full" />
-            <span className="bg-surface px-3 text-[10px] text-outline font-bold uppercase tracking-wider absolute">
+            <span className="bg-surface px-3 text-[11px] text-outline font-bold uppercase tracking-wider absolute">
               Or Sign In With
             </span>
           </div>
@@ -287,7 +287,7 @@ function LoginFormContent() {
           <span className="material-symbols-outlined text-primary text-base" aria-hidden="true">help</span>
           Having trouble signing in?
         </h4>
-        <ul className="space-y-2 text-[11px] text-on-surface-variant list-disc list-inside">
+        <ul className="space-y-2 text-xs text-on-surface-variant list-disc list-inside">
           <li className="leading-relaxed">
             <Link href="/forgot-password" className="text-primary hover:underline font-semibold focus:outline-none focus:ring-1 focus:ring-primary rounded">
               Forgot your password?

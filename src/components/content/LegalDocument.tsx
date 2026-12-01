@@ -25,7 +25,7 @@ export function LegalDocument({ sections }: { sections: LegalSection[] }) {
         <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm list-decimal list-inside">
           {sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="text-primary hover:underline">{s.title}</a>
+              <a href={`#${s.id}`} className="inline-block py-1 text-primary hover:underline">{s.title}</a>
             </li>
           ))}
         </ol>

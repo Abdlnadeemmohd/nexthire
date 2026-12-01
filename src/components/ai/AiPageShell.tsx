@@ -26,7 +26,7 @@ export function AiPageShell({
       <TopAppBar />
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal={portal} />
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 md:p-10 space-y-6 max-w-[1400px] w-full">
             <div>
               <div className="flex items-center gap-2">

@@ -64,8 +64,8 @@ export function RecruiterFeedbackModal({
     <Modal isOpen={isOpen} onClose={onClose} title={`Structured Feedback for ${candidateName}`}>
       <form onSubmit={handleSubmit} className="space-y-4 text-xs font-body-sm">
         <div className="p-3 bg-surface-container rounded-xl border border-outline-variant/20 space-y-1">
-          <span className="text-[10px] font-label-sm font-bold uppercase text-outline">Candidate Feedback Guidance</span>
-          <p className="text-on-surface-variant text-[11px]">
+          <span className="text-[11px] font-label-sm font-bold uppercase text-outline">Candidate Feedback Guidance</span>
+          <p className="text-on-surface-variant text-xs">
             Providing constructive feedback helps candidates improve their skills and maintains a positive employer brand image for <span className="font-bold text-on-surface">{jobTitle}</span>.
           </p>
         </div>
@@ -174,7 +174,7 @@ export function RecruiterFeedbackModal({
         </div>
 
         <div className="flex justify-between items-center pt-2 border-t border-outline-variant/10">
-          <span className="text-[10px] text-error font-bold flex items-center gap-1">
+          <span className="text-[11px] text-error font-bold flex items-center gap-1">
             <span className="material-symbols-outlined text-xs">info</span>
             Mandatory feedback required per platform SLA
           </span>

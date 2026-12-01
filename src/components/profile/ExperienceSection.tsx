@@ -149,12 +149,12 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
                       {exp.role}
                     </h3>
                     {exp.workModel && (
-                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-bold text-[10px] rounded-md">
+                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-bold text-[11px] rounded-md">
                         {exp.workModel}
                       </span>
                     )}
                     {exp.employmentType && (
-                      <span className="px-2 py-0.5 bg-primary/10 text-primary font-bold text-[10px] rounded-md">
+                      <span className="px-2 py-0.5 bg-primary/10 text-primary font-bold text-[11px] rounded-md">
                         {exp.employmentType}
                       </span>
                     )}
@@ -165,7 +165,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
                     {exp.location ? ` • 📍 ${exp.location}` : ""}
                   </p>
 
-                  <p className="text-[11px] text-outline font-mono">
+                  <p className="text-xs text-outline font-mono">
                     {exp.startDate} – {exp.isCurrent || exp.endDate === "Present" ? "Present" : exp.endDate || "Present"}
                   </p>
 
@@ -190,7 +190,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
                       {exp.skills.map((s, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 bg-surface-container-high text-on-surface text-[10px] font-semibold rounded-md"
+                          className="px-2 py-0.5 bg-surface-container-high text-on-surface text-[11px] font-semibold rounded-md"
                         >
                           {s}
                         </span>
@@ -232,7 +232,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
           <form onSubmit={handleSave} className="space-y-4 text-xs font-body-md">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Job Title *
                 </label>
                 <input
@@ -246,7 +246,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Company Name *
                 </label>
                 <input
@@ -262,7 +262,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Employment Type
                 </label>
                 <select
@@ -279,7 +279,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Work Model
                 </label>
                 <select
@@ -294,7 +294,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Location
                 </label>
                 <input
@@ -309,7 +309,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Start Date *
                 </label>
                 <input
@@ -323,7 +323,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   End Date
                 </label>
                 <input
@@ -353,7 +353,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Summary & Key Impact
               </label>
               <textarea
@@ -366,7 +366,7 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Responsibilities / Bullet Points (One per line)
               </label>
               <textarea
@@ -374,12 +374,12 @@ export function ExperienceSection({ experiences, onChange }: ExperienceSectionPr
                 placeholder="Led frontend architecture migration to Next.js&#10;Mentored 4 junior engineers"
                 value={respInput}
                 onChange={(e) => setRespInput(e.target.value)}
-                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-[11px]"
+                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Technologies / Skills Used (Comma-separated)
               </label>
               <input

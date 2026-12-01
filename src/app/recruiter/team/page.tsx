@@ -215,7 +215,7 @@ export default function RecruiterTeamPage() {
         <TopAppBar />
         <div className="flex bg-surface min-h-screen pt-16">
           <SidebarNav portal="recruiter" />
-          <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+          <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
             <main className="flex-1 p-6 lg:p-12 max-w-4xl mx-auto w-full flex items-center justify-center">
               <div className="bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-sm max-w-lg">
                 <div className="w-16 h-16 bg-amber-500/10 text-amber-600 rounded-2xl flex items-center justify-center mx-auto">
@@ -252,7 +252,7 @@ export default function RecruiterTeamPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -766,7 +766,7 @@ export default function RecruiterTeamPage() {
                                   {p.slaAdherenceRate !== null ? `${p.slaAdherenceRate}%` : "N/A"}
                                 </td>
                                 <td className="p-3">
-                                  <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                                  <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
                                     p.isSufficientData
                                       ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                                       : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"

@@ -55,13 +55,12 @@ export default function SeekerDashboardPage() {
   }, []);
 
   const totalAppsCount = activeApplications.length;
-  const inReviewCount = activeApplications.filter(
-    (a) => a.status === "SUBMITTED" || a.status === "APPLIED" || a.status === "REVIEW" || a.status === "SCREENING"
-  ).length;
+  // Statuses as stored by the application pipeline (ApplicationStatus enum).
+  const inReviewCount = activeApplications.filter((a) => a.status === "SUBMITTED" || a.status === "UNDER_REVIEW").length;
   const interviewCount = activeApplications.filter(
-    (a) => a.status === "INTERVIEW" || a.status === "TECHNICAL" || a.status === "HR"
+    (a) => String(a.status).startsWith("INTERVIEW") || a.status === "FINAL_DECISION"
   ).length;
-  const offersCount = activeApplications.filter((a) => a.status === "OFFER" || a.status === "HIRED").length;
+  const offersCount = activeApplications.filter((a) => a.status === "OFFER_EXTENDED").length;
 
   return (
     <ProtectedRoute requiredPortal="seeker">
@@ -70,14 +69,14 @@ export default function SeekerDashboardPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="seeker" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-[1600px] w-full">
             <Breadcrumbs items={[{ label: "Home", href: "/dashboard" }, { label: "Candidate Dashboard" }]} />
 
             {/* Header Greeting Banner */}
             <div className="glass-card rounded-2xl p-5 sm:p-6 border border-outline-variant/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gradient-to-r from-surface-container-lowest to-secondary-container/20">
               <div className="space-y-1">
-                <span className="px-2.5 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm font-bold text-[11px] rounded-full inline-block">
+                <span className="px-2.5 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm font-bold text-xs rounded-full inline-block">
                   ✨ Stage 1 Live Workspace
                 </span>
                 <h1 className="font-display text-xl sm:text-2xl font-bold text-on-surface">
@@ -101,24 +100,24 @@ export default function SeekerDashboardPage() {
             {/* Key Metric Summary Cards (Live Database Counts) */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               <div className="glass-card rounded-2xl p-4 border border-outline-variant/20 space-y-1">
-                <span className="text-[10px] font-label-md uppercase font-semibold text-outline">Applications</span>
+                <span className="text-[11px] font-label-md uppercase font-semibold text-outline">Applications</span>
                 <div className="font-display text-2xl font-bold text-on-surface">{totalAppsCount}</div>
-                <span className="text-[10px] text-tertiary font-label-sm font-bold">{inReviewCount} in Review</span>
+                <span className="text-[11px] text-tertiary font-label-sm font-bold">{inReviewCount} in Review</span>
               </div>
               <div className="glass-card rounded-2xl p-4 border border-outline-variant/20 space-y-1">
-                <span className="text-[10px] font-label-md uppercase font-semibold text-outline">Interviews</span>
+                <span className="text-[11px] font-label-md uppercase font-semibold text-outline">Interviews</span>
                 <div className="font-display text-2xl font-bold text-primary">{interviewCount}</div>
-                <span className="text-[10px] text-primary font-label-sm font-bold">{interviewCount > 0 ? "Active pipeline" : "0 scheduled"}</span>
+                <span className="text-[11px] text-primary font-label-sm font-bold">{interviewCount > 0 ? "Active pipeline" : "0 scheduled"}</span>
               </div>
               <div className="glass-card rounded-2xl p-4 border border-outline-variant/20 space-y-1">
-                <span className="text-[10px] font-label-md uppercase font-semibold text-outline">Offers</span>
+                <span className="text-[11px] font-label-md uppercase font-semibold text-outline">Offers</span>
                 <div className="font-display text-2xl font-bold text-on-surface">{offersCount}</div>
-                <span className="text-[10px] text-outline font-label-sm font-bold">{offersCount > 0 ? "Received" : "0 pending"}</span>
+                <span className="text-[11px] text-outline font-label-sm font-bold">{offersCount > 0 ? "Received" : "0 pending"}</span>
               </div>
               <div className="glass-card rounded-2xl p-4 border border-outline-variant/20 space-y-1">
-                <span className="text-[10px] font-label-md uppercase font-semibold text-outline">Available Jobs</span>
+                <span className="text-[11px] font-label-md uppercase font-semibold text-outline">Available Jobs</span>
                 <div className="font-display text-2xl font-bold text-tertiary">{recommendedJobs.length}</div>
-                <span className="text-[10px] text-tertiary font-label-sm font-bold">Live positions</span>
+                <span className="text-[11px] text-tertiary font-label-sm font-bold">Live positions</span>
               </div>
             </div>
 
@@ -218,7 +217,7 @@ export default function SeekerDashboardPage() {
                           />
                           <div>
                             <h4 className="font-bold text-xs text-on-surface">{app.jobTitle}</h4>
-                            <span className="text-[11px] text-on-surface-variant">
+                            <span className="text-xs text-on-surface-variant">
                               {app.companyName} • Applied {app.appliedAt}
                             </span>
                           </div>
@@ -250,7 +249,7 @@ export default function SeekerDashboardPage() {
 
                 <div className="p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/30 space-y-3">
                   <div>
-                    <span className="text-[11px] text-primary font-bold block">Stage 1 Verified Profile</span>
+                    <span className="text-xs text-primary font-bold block">Stage 1 Verified Profile</span>
                     <h4 className="font-bold text-sm text-on-surface">{user?.email || "Candidate"}</h4>
                     <span className="text-xs text-on-surface-variant">Authenticated via Neon PostgreSQL</span>
                   </div>

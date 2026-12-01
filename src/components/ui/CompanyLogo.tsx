@@ -100,7 +100,7 @@ export function CompanyLogo({
       />
       {isLoading && (
         <div className="absolute inset-0 bg-surface-container animate-pulse flex items-center justify-center">
-          <span className="text-[10px] font-bold text-outline uppercase">{getInitials(name)}</span>
+          <span className="text-[11px] font-bold text-outline uppercase">{getInitials(name)}</span>
         </div>
       )}
     </div>

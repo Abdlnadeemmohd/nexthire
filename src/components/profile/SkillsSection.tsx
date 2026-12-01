@@ -146,7 +146,7 @@ export function SkillsSection({ skills, skillsList = [], onChange }: SkillsSecti
                 Add
               </button>
             </div>
-            <p className="text-[11px] text-outline">
+            <p className="text-xs text-outline">
               ⭐ Tip: Click the star icon next to a skill to highlight it as a primary skill on your profile card.
             </p>
           </form>
@@ -160,7 +160,7 @@ export function SkillsSection({ skills, skillsList = [], onChange }: SkillsSecti
 
             return (
               <div key={cat} className="space-y-2">
-                <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">
+                <span className="text-xs font-bold text-outline uppercase tracking-wider block">
                   {cat === "Technical" ? "Core Technical Stack" : cat === "Tools" ? "Tools & Frameworks" : cat === "Business" ? "Leadership & Business" : "Domain Expertise"}
                 </span>
 
@@ -191,7 +191,7 @@ export function SkillsSection({ skills, skillsList = [], onChange }: SkillsSecti
                         <span>{skill.name}</span>
 
                         {skill.level && (
-                          <span className="text-[10px] text-outline font-normal">
+                          <span className="text-[11px] text-outline font-normal">
                             ({skill.level})
                           </span>
                         )}

@@ -140,7 +140,7 @@ export default function CandidateAssessmentsPage() {
         <TopAppBar />
         <div className="flex flex-1 pt-16">
           <SidebarNav portal="seeker" />
-          <main className="flex-1 lg:pl-[270px] p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
+          <main className="flex-1 min-w-0 lg:pl-[270px] p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
             
             {/* Header Banner */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20">
@@ -223,7 +223,7 @@ export default function CandidateAssessmentsPage() {
                             placeholder="Provide your comprehensive reasoning, trade-offs, and technical implementation details..."
                             className="w-full p-3.5 bg-surface-container-low border border-outline-variant/40 rounded-xl text-sm text-on-surface focus:outline-none focus:border-primary font-sans leading-relaxed"
                           />
-                          <p className="text-[11px] text-on-surface-variant mt-1">
+                          <p className="text-xs text-on-surface-variant mt-1">
                             Tip: Discuss concrete production considerations, architecture trade-offs, and edge cases.
                           </p>
                         </div>

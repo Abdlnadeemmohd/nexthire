@@ -239,7 +239,7 @@ export default function CandidateSearchPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Header & Entitlements Meter */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant/20 pb-6">
@@ -267,7 +267,7 @@ export default function CandidateSearchPage() {
                             {entitlements.trialSearchesUsed} / {entitlements.trialSearchesLimit} searches used
                           </span>
                         </div>
-                        <p className="text-[11px] text-on-surface-variant">
+                        <p className="text-xs text-on-surface-variant">
                           {Math.max(0, entitlements.trialSearchesLimit - entitlements.trialSearchesUsed)} searches remaining
                         </p>
                       </div>
@@ -279,7 +279,7 @@ export default function CandidateSearchPage() {
                             {entitlements.candidateUnlocksRemainingToday} daily unlocks left
                           </span>
                         </div>
-                        <p className="text-[11px] text-on-surface-variant">
+                        <p className="text-xs text-on-surface-variant">
                           {entitlements.resumeUnlocksRemainingToday} resume downloads remaining today
                         </p>
                       </div>
@@ -288,7 +288,7 @@ export default function CandidateSearchPage() {
                   {entitlements.isTrial && (
                     <Link
                       href="/recruiter/billing"
-                      className="ml-2 px-3 py-1 bg-primary text-on-primary font-bold text-[11px] rounded-xl hover:bg-primary-container transition-all"
+                      className="ml-2 px-3 py-1 bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-primary-container transition-all"
                     >
                       Upgrade
                     </Link>
@@ -339,7 +339,7 @@ export default function CandidateSearchPage() {
               {showFilters && (
                 <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Skills (e.g. React, AWS)</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Skills (e.g. React, AWS)</label>
                     <input
                       type="text"
                       placeholder="React, TypeScript, AWS..."
@@ -350,7 +350,7 @@ export default function CandidateSearchPage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Job Title / Role</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Job Title / Role</label>
                     <input
                       type="text"
                       placeholder="e.g. Senior Software Engineer"
@@ -361,7 +361,7 @@ export default function CandidateSearchPage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Previous Company</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Previous Company</label>
                     <input
                       type="text"
                       placeholder="e.g. Amazon, Google, Stripe..."
@@ -372,7 +372,7 @@ export default function CandidateSearchPage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Employment Status</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Employment Status</label>
                     <select
                       value={filterStatus}
                       onChange={(e) => setFilterStatus(e.target.value)}
@@ -434,11 +434,11 @@ export default function CandidateSearchPage() {
                           <p className="text-xs text-primary font-bold truncate">
                             {cand.headline || "Technical Professional"}
                           </p>
-                          <div className="flex items-center gap-2 flex-wrap text-[11px]">
+                          <div className="flex items-center gap-2 flex-wrap text-xs">
                             <span className="text-on-surface-variant truncate">
                               📍 {cand.location || "Location not specified"}
                             </span>
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
                               {cand.employmentStatus}
                             </span>
                           </div>
@@ -451,7 +451,7 @@ export default function CandidateSearchPage() {
                           {cand.matchedReasons.map((reason: string, rIdx: number) => (
                             <span
                               key={rIdx}
-                              className="px-2 py-0.5 bg-primary/10 text-primary rounded-md text-[10px] font-semibold border border-primary/20"
+                              className="px-2 py-0.5 bg-primary/10 text-primary rounded-md text-[11px] font-semibold border border-primary/20"
                             >
                               ✓ {reason}
                             </span>
@@ -471,13 +471,13 @@ export default function CandidateSearchPage() {
                           {cand.skills.slice(0, 5).map((skill: string, sIdx: number) => (
                             <span
                               key={sIdx}
-                              className="px-2 py-0.5 bg-surface-container-high text-on-surface rounded text-[10px] font-semibold border border-outline-variant/20"
+                              className="px-2 py-0.5 bg-surface-container-high text-on-surface rounded text-[11px] font-semibold border border-outline-variant/20"
                             >
                               {skill}
                             </span>
                           ))}
                           {cand.skills.length > 5 && (
-                            <span className="px-1.5 py-0.5 text-[10px] text-outline font-bold">
+                            <span className="px-1.5 py-0.5 text-[11px] text-outline font-bold">
                               +{cand.skills.length - 5}
                             </span>
                           )}
@@ -485,7 +485,7 @@ export default function CandidateSearchPage() {
                       )}
 
                       {/* Contact Preview (Masked or Unlocked) */}
-                      <div className="p-2.5 bg-surface-container-low rounded-xl text-[11px] space-y-1">
+                      <div className="p-2.5 bg-surface-container-low rounded-xl text-xs space-y-1">
                         <div className="flex items-center justify-between text-on-surface-variant">
                           <span>Email:</span>
                           <span className="font-mono text-on-surface font-semibold">{cand.email}</span>
@@ -569,13 +569,13 @@ export default function CandidateSearchPage() {
                     <h3 className="font-bold text-base sm:text-lg text-on-surface truncate">{selectedCandidate.name}</h3>
                     {selectedCandidate.isVerified && <VerifiedBadge role="JOB_SEEKER" size="sm" />}
                     {selectedCandidate.employmentStatus && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
                         {selectedCandidate.employmentStatus}
                       </span>
                     )}
                   </div>
                   <p className="text-xs text-primary font-bold truncate">{selectedCandidate.headline || "Technical Professional"}</p>
-                  <p className="text-[11px] text-on-surface-variant truncate">📍 {selectedCandidate.location || "Location not specified"}</p>
+                  <p className="text-xs text-on-surface-variant truncate">📍 {selectedCandidate.location || "Location not specified"}</p>
                 </div>
               </div>
 
@@ -606,7 +606,7 @@ export default function CandidateSearchPage() {
                 <span className="font-mono text-on-surface font-bold">{selectedCandidate.phone || "Protected"}</span>
               </div>
               {!selectedCandidate.isUnlocked && (
-                <p className="text-[10px] text-primary pt-1">
+                <p className="text-[11px] text-primary pt-1">
                   🔒 Contact information is masked. Unlock profile to view full contact details.
                 </p>
               )}

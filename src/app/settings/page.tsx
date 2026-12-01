@@ -110,7 +110,7 @@ export default function AccountSettingsPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal={user?.role === "PLATFORM_ADMIN" ? "admin" : user?.role === "RECRUITER" ? "recruiter" : "seeker"} />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-6 md:p-10 space-y-8 max-w-[1600px] w-full">
             {/* Header */}
             <div>
@@ -259,7 +259,7 @@ export default function AccountSettingsPage() {
               <div className="p-4 bg-surface rounded-xl border border-outline-variant/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                   <h4 className="font-bold text-on-surface text-xs">Export Account Data</h4>
-                  <p className="text-[11px] text-on-surface-variant">Download a CSV/JSON file of all your applications, resume profile info, and settings.</p>
+                  <p className="text-xs text-on-surface-variant">Download a CSV/JSON file of all your applications, resume profile info, and settings.</p>
                 </div>
                 <button
                   onClick={handleExportData}
@@ -273,7 +273,7 @@ export default function AccountSettingsPage() {
               <div className="p-4 bg-error-container/30 rounded-xl border border-error/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                   <h4 className="font-bold text-error text-xs">Delete Account</h4>
-                  <p className="text-[11px] text-on-surface-variant">Account deletion is handled by our support team. Once deleted, your profile, resume and application history cannot be recovered.</p>
+                  <p className="text-xs text-on-surface-variant">Account deletion is handled by our support team. Once deleted, your profile, resume and application history cannot be recovered.</p>
                 </div>
                 <Link
                   href="/contact?category=ACCOUNT"

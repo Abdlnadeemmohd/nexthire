@@ -84,7 +84,7 @@ export default function LandingPage() {
         {/* 1. Hero Section & Global Search Bar */}
         <section className="relative flex flex-col items-center justify-center bg-mesh px-4 sm:px-6 lg:px-8 py-6 sm:py-14 text-center border-b border-outline-variant/20">
           <div className="relative z-10 max-w-4xl mx-auto space-y-4 sm:space-y-6 flex flex-col items-center justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm uppercase tracking-wider text-[11px] sm:text-xs font-bold shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm uppercase tracking-wider text-xs sm:text-xs font-bold shadow-xs">
               <span className="material-symbols-outlined text-sm text-primary">auto_awesome</span>
               AI-Powered Skill-First Global Recruitment
             </span>

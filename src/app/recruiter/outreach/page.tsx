@@ -402,7 +402,7 @@ export default function OutreachPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Header Title + Action */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant/20 pb-6">
@@ -532,7 +532,7 @@ export default function OutreachPage() {
                     <h4 className="text-sm font-bold text-on-surface">
                       Outreach Conflict Alert: {outreachConflicts.length} Candidate(s) Targeted by Multiple Recruiters
                     </h4>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold">
                       Team Coordination Required
                     </span>
                   </div>
@@ -543,7 +543,7 @@ export default function OutreachPage() {
                     {outreachConflicts.map((c) => (
                       <span key={c.candidateId} className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-high border border-outline-variant/30 rounded-lg text-xs font-medium text-on-surface">
                         <span className="font-semibold text-primary">{c.candidateName}</span>
-                        <span className="text-[10px] text-on-surface-variant">({c.recruiters.join(", ")})</span>
+                        <span className="text-[11px] text-on-surface-variant">({c.recruiters.join(", ")})</span>
                       </span>
                     ))}
                   </div>
@@ -703,13 +703,13 @@ export default function OutreachPage() {
                                 <div key={step.id} className="bg-surface-container-low border border-outline-variant/20 p-3.5 rounded-xl space-y-2">
                                   <div className="flex items-center justify-between text-xs">
                                     <span className="font-bold text-primary">Step {step.stepOrder}</span>
-                                    <span className="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[11px]">
+                                    <span className="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-xs">
                                       Day {step.delayDays}
                                     </span>
                                   </div>
                                   <p className="text-xs font-semibold text-on-surface truncate">{step.subjectTemplate}</p>
-                                  <p className="text-[11px] text-on-surface-variant line-clamp-2">{step.bodyTemplate}</p>
-                                  <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20 text-[11px] text-outline">
+                                  <p className="text-xs text-on-surface-variant line-clamp-2">{step.bodyTemplate}</p>
+                                  <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20 text-xs text-outline">
                                     <span>{step.messageType.replace(/_/g, " ")}</span>
                                     <span>{step.isEnabled ? "🟢 Active" : "⚪ Disabled"}</span>
                                   </div>
@@ -736,7 +736,7 @@ export default function OutreachPage() {
                                       <div className="flex items-center gap-2">
                                         <p className="text-sm font-bold text-on-surface">{recipient.candidate.name}</p>
                                         <span
-                                          className={`text-[11px] px-2 py-0.5 rounded font-semibold border ${
+                                          className={`text-xs px-2 py-0.5 rounded font-semibold border ${
                                             isPositive
                                               ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20"
                                               : isOptOut
@@ -751,7 +751,7 @@ export default function OutreachPage() {
                                           {recipient.status}
                                         </span>
                                         {recipient.engagementIntent && (
-                                          <span className="text-[10px] text-on-surface-variant bg-surface-container-high px-1.5 py-0.5 rounded">
+                                          <span className="text-[11px] text-on-surface-variant bg-surface-container-high px-1.5 py-0.5 rounded">
                                             {recipient.engagementIntent}
                                           </span>
                                         )}
@@ -769,7 +769,7 @@ export default function OutreachPage() {
                                           {isPositive && (
                                             <Link
                                               href={`/messages?contactId=${recipient.candidateId}`}
-                                              className="px-2.5 py-1 rounded bg-primary hover:bg-primary-container text-on-primary font-medium transition text-[11px] shrink-0"
+                                              className="px-2.5 py-1 rounded bg-primary hover:bg-primary-container text-on-primary font-medium transition text-xs shrink-0"
                                             >
                                               Chat & Schedule
                                             </Link>
@@ -873,7 +873,7 @@ export default function OutreachPage() {
                     <label className="block text-xs font-medium text-on-surface-variant">
                       Select Candidates ({selectedCandidates.length} selected) *
                     </label>
-                    <span className="text-[11px] text-primary font-medium">Zero-Fabrication Guard Enabled</span>
+                    <span className="text-xs text-primary font-medium">Zero-Fabrication Guard Enabled</span>
                   </div>
 
                   <div className="max-h-48 overflow-y-auto bg-surface-container-low border border-outline-variant/30 rounded-xl p-2 divide-y divide-outline-variant/20">
@@ -893,7 +893,7 @@ export default function OutreachPage() {
                         >
                           <div>
                             <p className="text-xs font-bold text-on-surface">{cand.name}</p>
-                            <p className="text-[11px] text-on-surface-variant truncate">{cand.headline || cand.skills.join(", ")}</p>
+                            <p className="text-xs text-on-surface-variant truncate">{cand.headline || cand.skills.join(", ")}</p>
                           </div>
                           <span
                             className={`material-symbols-outlined text-base ${
@@ -983,15 +983,15 @@ export default function OutreachPage() {
                             {idx + 1}
                           </span>
                           <span className="text-xs font-bold text-on-surface">{recipient.candidate.name}</span>
-                          <span className="text-[11px] text-on-surface-variant">({recipient.candidate.headline || "Candidate"})</span>
+                          <span className="text-xs text-on-surface-variant">({recipient.candidate.headline || "Candidate"})</span>
                         </div>
-                        <span className="text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                        <span className="text-[11px] text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                           Step 1 Draft
                         </span>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-medium text-on-surface-variant mb-1">Subject</label>
+                        <label className="block text-xs font-medium text-on-surface-variant mb-1">Subject</label>
                         <input
                           type="text"
                           value={draft.subject}
@@ -1006,7 +1006,7 @@ export default function OutreachPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-medium text-on-surface-variant mb-1">Message Body</label>
+                        <label className="block text-xs font-medium text-on-surface-variant mb-1">Message Body</label>
                         <textarea
                           rows={4}
                           value={draft.body}

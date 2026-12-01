@@ -129,7 +129,7 @@ export default function RecruiterBillingPage() {
       <div className="flex pt-16 min-h-screen bg-surface">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8 pb-16">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant/20 pb-6">
@@ -262,7 +262,7 @@ export default function RecruiterBillingPage() {
                         }`}
                       >
                         {isPopular && !isCurrent && (
-                          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-amber-600 text-white text-[10px] font-bold rounded-full shadow-sm uppercase tracking-wider">
+                          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-amber-600 text-white text-[11px] font-bold rounded-full shadow-sm uppercase tracking-wider">
                             Recommended
                           </div>
                         )}
@@ -270,7 +270,7 @@ export default function RecruiterBillingPage() {
                         <div className="space-y-4">
                           <div className="flex items-center justify-between">
                             <h3 className="font-bold text-base text-on-surface">{plan.name}</h3>
-                            <span className={`text-[10px] font-mono font-bold ${isCurrent ? planTierStyle.badgeText : "text-outline"}`}>{plan.tier}</span>
+                            <span className={`text-[11px] font-mono font-bold ${isCurrent ? planTierStyle.badgeText : "text-outline"}`}>{plan.tier}</span>
                           </div>
 
                           <div>
@@ -282,7 +282,7 @@ export default function RecruiterBillingPage() {
                                 {plan.price === 0 ? "one-time" : `/${plan.durationDays}d`}
                               </span>
                             </div>
-                            <p className="text-[11px] text-on-surface-variant mt-1">{plan.description}</p>
+                            <p className="text-xs text-on-surface-variant mt-1">{plan.description}</p>
                           </div>
 
                           <div className="space-y-2 pt-2 border-t border-outline-variant/20">
@@ -291,7 +291,7 @@ export default function RecruiterBillingPage() {
                                 <span className="material-symbols-outlined text-xs text-emerald-600 flex-shrink-0 mt-0.5">
                                   check_circle
                                 </span>
-                                <span className="text-[11px]">{feat}</span>
+                                <span className="text-xs">{feat}</span>
                               </div>
                             ))}
                           </div>

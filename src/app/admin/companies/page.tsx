@@ -85,7 +85,7 @@ export default function AdminCompanyModerationPage() {
       <div className="flex pt-16 min-h-screen bg-surface">
         <SidebarNav portal="admin" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full space-y-6 pb-20 sm:pb-24">
             <Breadcrumbs items={[{ label: "Home", href: "/admin" }, { label: "Company Moderation" }]} />
 
@@ -134,11 +134,11 @@ export default function AdminCompanyModerationPage() {
                         <div>
                           <h3 className="font-bold text-base text-on-surface">{comp.name}</h3>
                           <p className="text-xs text-on-surface-variant">{comp.industry}</p>
-                          <p className="text-[11px] text-outline">{comp.location}</p>
+                          <p className="text-xs text-outline">{comp.location}</p>
                         </div>
 
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                             comp.isVerified
                               ? "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"
                               : "bg-amber-500/15 text-amber-700 border border-amber-500/30"

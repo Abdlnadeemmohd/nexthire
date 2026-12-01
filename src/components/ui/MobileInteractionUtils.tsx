@@ -123,7 +123,7 @@ export function OfflineStatusBanner() {
             showToast("Still offline. Check your mobile data or Wi-Fi.", "info");
           }
         }}
-        className="px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg text-[11px] font-bold transition-colors"
+        className="px-3 py-1 bg-white/20 hover:bg-white/30 rounded-lg text-xs font-bold transition-colors"
       >
         Retry
       </button>
@@ -183,7 +183,7 @@ export function MobileScrollableChips({
             <span>{tab.label}</span>
             {tab.count !== undefined && (
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
+                className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${
                   isActive ? "bg-white/20 text-white" : "bg-surface-container-low text-on-surface-variant"
                 }`}
               >

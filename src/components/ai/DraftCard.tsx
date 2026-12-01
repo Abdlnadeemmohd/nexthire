@@ -73,7 +73,7 @@ export function DraftCard({ draft: initial, gmailEmail, isDemo }: { draft: Email
           <span className="material-symbols-outlined text-base text-primary" aria-hidden="true">mail</span>
           Email draft
         </span>
-        <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${sent ? "bg-emerald-100 text-emerald-800" : draft.status === "FAILED" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>
+        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${sent ? "bg-emerald-100 text-emerald-800" : draft.status === "FAILED" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>
           {sent ? "Sent" : draft.status === "FAILED" ? "Not sent" : "Not sent · needs your review"}
         </span>
       </div>

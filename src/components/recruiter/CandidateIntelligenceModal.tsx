@@ -263,7 +263,7 @@ export function CandidateIntelligenceModal({
                             <td className="px-4 py-3 text-on-surface-variant">{row.resumeClaim}</td>
                             <td className="px-4 py-3">
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                                className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                                   row.assessmentEvidence === "STRONGLY_DEMONSTRATED"
                                     ? "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20"
                                     : row.assessmentEvidence === "DEMONSTRATED"
@@ -276,7 +276,7 @@ export function CandidateIntelligenceModal({
                                 {row.assessmentEvidence.replace("_", " ")}
                               </span>
                               {row.gapSnippet && (
-                                <div className="text-[10px] text-amber-600 mt-1">{row.gapSnippet}</div>
+                                <div className="text-[11px] text-amber-600 mt-1">{row.gapSnippet}</div>
                               )}
                             </td>
                             <td className="px-4 py-3 font-semibold text-on-surface-variant">{row.confidence}</td>
@@ -301,12 +301,12 @@ export function CandidateIntelligenceModal({
                           className="p-3.5 rounded-xl bg-primary/5 border border-primary/20 space-y-1.5 relative group"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-primary uppercase">
+                            <span className="text-xs font-bold text-primary uppercase">
                               Target Skill: {q.skill}
                             </span>
                             <button
                               onClick={() => handleCopyQuestion(q.question, idx)}
-                              className="px-2 py-0.5 text-[10px] font-bold text-primary bg-primary/10 hover:bg-primary hover:text-on-primary rounded transition-all flex items-center gap-1"
+                              className="px-2 py-0.5 text-[11px] font-bold text-primary bg-primary/10 hover:bg-primary hover:text-on-primary rounded transition-all flex items-center gap-1"
                             >
                               <span className="material-symbols-outlined text-[12px]">
                                 {copiedQuestionIdx === idx ? "check" : "content_copy"}
@@ -315,7 +315,7 @@ export function CandidateIntelligenceModal({
                             </button>
                           </div>
                           <p className="text-xs font-semibold text-on-surface leading-relaxed">{q.question}</p>
-                          <p className="text-[11px] text-on-surface-variant italic">Rationale: {q.rationale}</p>
+                          <p className="text-xs text-on-surface-variant italic">Rationale: {q.rationale}</p>
                         </div>
                       ))}
                     </div>

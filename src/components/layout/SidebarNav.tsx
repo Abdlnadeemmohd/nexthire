@@ -160,7 +160,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
     <aside className="w-[270px] bg-surface-container-lowest border-r border-outline-variant/20 hidden lg:flex flex-col fixed left-0 top-16 bottom-0 z-30 transition-all duration-200">
       <div className="p-5 space-y-5 flex-1 overflow-y-auto">
         <div className="space-y-1">
-          <span className="text-[10px] font-label-sm font-bold text-outline uppercase tracking-wider">
+          <span className="text-[11px] font-label-sm font-bold text-outline uppercase tracking-wider">
             Active Portal
           </span>
           <h3 className="font-headline-sm text-xs font-bold text-on-surface capitalize flex items-center gap-2">
@@ -172,7 +172,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
         <nav className="space-y-5">
           {menuGroups.map((group, idx) => (
             <div key={idx} className="space-y-1.5">
-              <h4 className="text-[10px] font-label-sm font-bold text-outline uppercase tracking-wider px-3 select-none">
+              <h4 className="text-[11px] font-label-sm font-bold text-outline uppercase tracking-wider px-3 select-none">
                 {group.title}
               </h4>
               <div className="space-y-0.5">
@@ -210,7 +210,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
             />
             <div className="min-w-0 flex-1">
               <h4 className="font-bold text-xs text-on-surface truncate">{user?.name || "User"}</h4>
-              <p className="text-[10px] text-on-surface-variant truncate">{user?.email || "user@nexthire.cloud"}</p>
+              <p className="text-[11px] text-on-surface-variant truncate">{user?.email || "user@nexthire.cloud"}</p>
             </div>
           </div>
 
@@ -226,7 +226,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
 
             <button
               onClick={logout}
-              className="p-1.5 text-outline hover:text-error hover:bg-error-container/20 rounded-xl transition-colors flex items-center justify-center text-[11px] font-bold flex-shrink-0"
+              className="p-1.5 text-outline hover:text-error hover:bg-error-container/20 rounded-xl transition-colors flex items-center justify-center text-xs font-bold flex-shrink-0"
               title="Sign Out"
               aria-label="Sign Out"
             >

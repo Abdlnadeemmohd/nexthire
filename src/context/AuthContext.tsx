@@ -23,8 +23,10 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(() => authService.getCurrentSessionUser());
-  const [isLoading, setIsLoading] = useState(false);
+  // Start signed-out and loading on both server and client so the first render matches (no hydration
+  // mismatch); the stored session is read right after hydration in the effect below.
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const isLoggingOutRef = useRef(false);
 
   // Owner/admin sessions must pass two-step verification before using the app.
@@ -38,6 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // 1. Synchronize initial state from storage
     const sessionUser = authService.getCurrentSessionUser();
     setUser(sessionUser);
+    setIsLoading(false);
 
     // 2. Validate session against server-side /api/auth/me
     fetch("/api/auth/me", { cache: "no-store" })

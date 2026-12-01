@@ -138,20 +138,20 @@ export function NotificationCenterPanel({
     switch (priority) {
       case "CRITICAL":
         return (
-          <span className="px-2 py-0.5 bg-error/15 text-error text-[10px] font-bold uppercase tracking-wider rounded-md border border-error/30 flex items-center gap-1">
+          <span className="px-2 py-0.5 bg-error/15 text-error text-[11px] font-bold uppercase tracking-wider rounded-md border border-error/30 flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-error animate-ping" />
             Critical
           </span>
         );
       case "IMPORTANT":
         return (
-          <span className="px-2 py-0.5 bg-amber-500/15 text-amber-600 text-[10px] font-bold uppercase tracking-wider rounded-md border border-amber-500/30">
+          <span className="px-2 py-0.5 bg-amber-500/15 text-amber-600 text-[11px] font-bold uppercase tracking-wider rounded-md border border-amber-500/30">
             Important
           </span>
         );
       case "INFORMATIONAL":
         return (
-          <span className="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant text-[10px] font-medium uppercase tracking-wider rounded-md">
+          <span className="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant text-[11px] font-medium uppercase tracking-wider rounded-md">
             Info
           </span>
         );
@@ -201,7 +201,7 @@ export function NotificationCenterPanel({
               Notification Centre
             </h3>
             {unreadCount > 0 && (
-              <span className="px-2 py-0.5 bg-primary text-on-primary text-[10px] font-bold rounded-full">
+              <span className="px-2 py-0.5 bg-primary text-on-primary text-[11px] font-bold rounded-full">
                 {unreadCount} New
               </span>
             )}
@@ -211,7 +211,7 @@ export function NotificationCenterPanel({
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="text-[11px] font-label-md font-bold text-primary hover:underline px-2 py-1"
+                className="text-xs font-label-md font-bold text-primary hover:underline px-2 py-1"
                 title="Mark all notifications as read"
               >
                 Mark Read
@@ -247,7 +247,7 @@ export function NotificationCenterPanel({
           </div>
 
           {/* Subfilter: Unread Toggle */}
-          <div className="flex items-center justify-between px-1 text-[11px] font-label-md text-on-surface-variant">
+          <div className="flex items-center justify-between px-1 text-xs font-label-md text-on-surface-variant">
             <span>
               Showing {filteredNotifications.length} notification{filteredNotifications.length === 1 ? "" : "s"}
             </span>
@@ -314,7 +314,7 @@ export function NotificationCenterPanel({
                       <h4 className="font-headline-sm text-xs font-bold text-on-surface truncate">
                         {notif.title}
                       </h4>
-                      <span className="text-[10px] text-outline flex-shrink-0 font-label-md">
+                      <span className="text-[11px] text-outline flex-shrink-0 font-label-md">
                         {notif.time}
                       </span>
                     </div>
@@ -326,7 +326,7 @@ export function NotificationCenterPanel({
                     <div className="flex items-center justify-between gap-2 pt-1 border-t border-outline-variant/10">
                       <div className="flex items-center gap-1.5">
                         {getPriorityBadge(notif.priority)}
-                        <span className="text-[10px] font-mono text-outline uppercase">
+                        <span className="text-[11px] font-mono text-outline uppercase">
                           {notif.category.replace("_", " ")}
                         </span>
                       </div>
@@ -340,7 +340,7 @@ export function NotificationCenterPanel({
                             markAsRead(notif.id);
                             handleClose();
                           }}
-                          className="px-2.5 py-1 bg-primary/10 hover:bg-primary text-primary hover:text-on-primary font-bold text-[11px] rounded-lg transition-all flex items-center gap-1"
+                          className="px-2.5 py-1 bg-primary/10 hover:bg-primary text-primary hover:text-on-primary font-bold text-xs rounded-lg transition-all flex items-center gap-1"
                         >
                           <span>{notif.ctaText || "View Details"}</span>
                           <span className="material-symbols-outlined text-xs">arrow_forward</span>
@@ -359,14 +359,14 @@ export function NotificationCenterPanel({
           <Link
             href="/settings"
             onClick={handleClose}
-            className="text-[11px] font-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1"
+            className="text-xs font-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1"
           >
             <span className="material-symbols-outlined text-sm">tune</span>
             Preferences
           </Link>
           <button
             onClick={clearAll}
-            className="text-[11px] font-label-md text-error hover:underline font-bold"
+            className="text-xs font-label-md text-error hover:underline font-bold"
           >
             Clear History
           </button>

@@ -111,7 +111,7 @@ export default function RecruiterHiringIntelligencePage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Header Title & Actions */}
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-outline-variant/20 pb-6">
@@ -488,7 +488,7 @@ export default function RecruiterHiringIntelligencePage() {
                                   <div className="flex items-center justify-between">
                                     <span className="text-xs font-mono text-primary font-bold">0{idx + 1}</span>
                                     {st.dropOffRate !== null && st.dropOffRate > 50 && (
-                                      <span className="text-[10px] bg-rose-500/10 text-rose-700 dark:text-rose-300 px-1.5 py-0.5 rounded font-mono font-bold border border-rose-500/20">
+                                      <span className="text-[11px] bg-rose-500/10 text-rose-700 dark:text-rose-300 px-1.5 py-0.5 rounded font-mono font-bold border border-rose-500/20">
                                         Drop {st.dropOffRate}%
                                       </span>
                                     )}
@@ -648,7 +648,7 @@ export default function RecruiterHiringIntelligencePage() {
                                   <td className="p-3">{getPriorityBadge(c.riskLevel)}</td>
                                   <td className="p-3">
                                     <div className="font-semibold text-on-surface">{c.candidateName}</div>
-                                    <div className="text-[10px] text-on-surface-variant">{c.candidateEmail}</div>
+                                    <div className="text-[11px] text-on-surface-variant">{c.candidateEmail}</div>
                                   </td>
                                   <td className="p-3 text-on-surface-variant">{c.jobTitle}</td>
                                   <td className="p-3 font-mono text-primary">{c.currentStage}</td>

@@ -149,12 +149,16 @@ export default function RecruiterApplicantsPage() {
     }
   };
 
-  const handleDownloadResume = (applicationId: string) => {
-    try {
-      window.open(`/api/documents/download?applicationId=${applicationId}`, "_blank");
-    } catch {
-      showToast("Unable to open resume. Please try again.", "error");
+  const handleDownloadResume = async (applicationId: string) => {
+    const url = `/api/documents/download?applicationId=${applicationId}`;
+    // Check first so a missing resume shows a message instead of a raw error page in a new tab.
+    const res = await fetch(url, { method: "GET", cache: "no-store" }).catch(() => null);
+    if (!res || !res.ok) {
+      const data = await res?.json().catch(() => null);
+      showToast(data?.error || "Unable to open resume. Please try again.", "error");
+      return;
     }
+    window.open(url, "_blank");
   };
 
   return (
@@ -164,7 +168,7 @@ export default function RecruiterApplicantsPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 md:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Header & Tabs */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant/20 pb-4">
@@ -194,7 +198,7 @@ export default function RecruiterApplicantsPage() {
                   <span className="material-symbols-outlined text-sm">view_kanban</span>
                   Active Pipeline
                   <span
-                    className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+                    className={`px-1.5 py-0.2 rounded-full text-[11px] ${
                       pipelineTab === "ACTIVE" ? "bg-white/20 text-white" : "bg-surface text-outline"
                     }`}
                   >
@@ -217,7 +221,7 @@ export default function RecruiterApplicantsPage() {
                   <span className="material-symbols-outlined text-sm">archive</span>
                   History & Archived
                   <span
-                    className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+                    className={`px-1.5 py-0.2 rounded-full text-[11px] ${
                       pipelineTab === "ARCHIVED" ? "bg-white/20 text-white" : "bg-surface text-outline"
                     }`}
                   >
@@ -230,7 +234,7 @@ export default function RecruiterApplicantsPage() {
             {/* Filter Bar */}
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div className="flex items-center gap-2 text-xs">
-                <span className="font-bold text-outline uppercase text-[10px]">Showing:</span>
+                <span className="font-bold text-outline uppercase text-[11px]">Showing:</span>
                 <span className="font-bold text-on-surface">
                   {pipelineTab === "ACTIVE" ? "Active Candidates Requiring Action" : "Terminal Records & Retained History"}
                 </span>
@@ -305,7 +309,7 @@ export default function RecruiterApplicantsPage() {
                               <h3 className="font-bold text-base text-on-surface">
                                 {candidate.applicant?.name || "Candidate"}
                               </h3>
-                              <span className="px-2 py-0.5 bg-primary/10 text-primary font-bold text-[10px] rounded-full">
+                              <span className="px-2 py-0.5 bg-primary/10 text-primary font-bold text-[11px] rounded-full">
                                 Match: {candidate.matchScore}%
                               </span>
                             </div>
@@ -340,7 +344,7 @@ export default function RecruiterApplicantsPage() {
                       {/* Stage Action Controls */}
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-outline-variant/10 text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold text-outline uppercase">Current:</span>
+                          <span className="text-xs font-bold text-outline uppercase">Current:</span>
                           <span className="font-bold text-xs text-primary bg-primary/10 px-2.5 py-0.5 rounded-md">
                             {STAGE_LABELS[candidate.status] || candidate.status}
                           </span>
@@ -357,13 +361,13 @@ export default function RecruiterApplicantsPage() {
                                 View Rejection Feedback
                               </button>
                             )}
-                            <span className="text-[11px] font-bold text-outline uppercase bg-surface-container px-3 py-1 rounded-lg">
+                            <span className="text-xs font-bold text-outline uppercase bg-surface-container px-3 py-1 rounded-lg">
                               Terminal Stage (No further actions)
                             </span>
                           </div>
                         ) : (
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[11px] font-bold text-outline uppercase">Next Actions:</span>
+                            <span className="text-xs font-bold text-outline uppercase">Next Actions:</span>
 
                             {forwardTransitions.map((nextSt) => (
                               <button
@@ -474,7 +478,7 @@ export default function RecruiterApplicantsPage() {
 
             {viewFeedbackCandidate.rejection?.closingMessage && (
               <div className="space-y-1">
-                <span className="font-bold text-outline uppercase tracking-wider text-[10px]">
+                <span className="font-bold text-outline uppercase tracking-wider text-[11px]">
                   Recruiter Feedback Notes:
                 </span>
                 <p className="text-on-surface bg-surface-container p-3 rounded-xl leading-relaxed">
@@ -485,7 +489,7 @@ export default function RecruiterApplicantsPage() {
 
             {viewFeedbackCandidate.rejection?.suggestions && viewFeedbackCandidate.rejection.suggestions.length > 0 && (
               <div className="space-y-1">
-                <span className="font-bold text-outline uppercase tracking-wider text-[10px]">
+                <span className="font-bold text-outline uppercase tracking-wider text-[11px]">
                   Improvement Suggestions:
                 </span>
                 <ul className="list-disc list-inside space-y-1 bg-surface-container p-3 rounded-xl text-on-surface-variant">

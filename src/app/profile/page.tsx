@@ -438,7 +438,7 @@ export default function CandidateProfilePage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="seeker" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full space-y-8 pb-20 sm:pb-24">
             {/* 1. Completeness Score Gauge & Recommendations */}
             <ProfileCompletenessWidget
@@ -486,7 +486,7 @@ export default function CandidateProfilePage() {
                       {headerData.isVerified ? (
                         <VerifiedBadge role="JOB_SEEKER" size="md" />
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-surface-container text-outline border border-outline-variant/30 select-none">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container text-outline border border-outline-variant/30 select-none">
                           <span className="material-symbols-outlined text-[13px]">pending</span>
                           Unverified
                         </span>
@@ -530,7 +530,7 @@ export default function CandidateProfilePage() {
                 <form onSubmit={handleSaveHeader} className="pt-4 border-t border-outline-variant/20 space-y-4 text-xs font-body-md">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Full Name *</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Full Name *</label>
                       <input
                         type="text"
                         required
@@ -541,7 +541,7 @@ export default function CandidateProfilePage() {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Employment / Availability Status *</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Employment / Availability Status *</label>
                       <select
                         value={headerData.employmentStatus}
                         onChange={(e) => setHeaderData({ ...headerData, employmentStatus: e.target.value })}
@@ -558,7 +558,7 @@ export default function CandidateProfilePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Professional Headline *</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Professional Headline *</label>
                       <input
                         type="text"
                         required
@@ -570,7 +570,7 @@ export default function CandidateProfilePage() {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-outline uppercase text-[10px] pb-1">Location (City, Country)</label>
+                      <label className="block font-bold text-outline uppercase text-[11px] pb-1">Location (City, Country)</label>
                       <input
                         type="text"
                         placeholder="e.g. San Francisco, CA, United States"
@@ -582,7 +582,7 @@ export default function CandidateProfilePage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">Direct Contact Phone</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">Direct Contact Phone</label>
                     <input
                       type="text"
                       placeholder="e.g. +1 (555) 019-2834"
@@ -593,7 +593,7 @@ export default function CandidateProfilePage() {
                   </div>
 
                   <div>
-                    <label className="block font-bold text-outline uppercase text-[10px] pb-1">About / Professional Bio</label>
+                    <label className="block font-bold text-outline uppercase text-[11px] pb-1">About / Professional Bio</label>
                     <textarea
                       rows={4}
                       placeholder="Write a concise professional summary highlighting your core expertise, key achievements, and passions..."
@@ -809,7 +809,7 @@ export default function CandidateProfilePage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-sm sm:text-base text-on-surface">Verified Primary Resume</h3>
-                  <p className="text-[11px] text-on-surface-variant font-mono">{resumeName}</p>
+                  <p className="text-xs text-on-surface-variant font-mono">{resumeName}</p>
                 </div>
               </div>
 

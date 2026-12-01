@@ -111,7 +111,7 @@ export default function PlatformAdminPage() {
       <div className="flex pt-16 min-h-screen bg-surface">
         <SidebarNav portal="admin" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full space-y-6 pb-20 sm:pb-24">
             <Breadcrumbs items={[{ label: "Home", href: "/admin" }, { label: "Operational Command Center" }]} />
 
@@ -119,7 +119,7 @@ export default function PlatformAdminPage() {
             <div className="bg-surface-container-low border border-outline-variant/30 rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative overflow-hidden shadow-xs">
               <div className="space-y-1 z-10 max-w-2xl">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2.5 py-0.5 bg-rose-500/15 text-rose-700 text-[11px] font-bold rounded-full border border-rose-500/30 flex items-center gap-1.5">
+                  <span className="px-2.5 py-0.5 bg-rose-500/15 text-rose-700 text-xs font-bold rounded-full border border-rose-500/30 flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-sm">shield_person</span>
                     Platform Owner Command Center
                   </span>
@@ -177,7 +177,7 @@ export default function PlatformAdminPage() {
                   <span className="material-symbols-outlined text-primary text-base">monitoring</span>
                   Real-time Subsystem Health
                 </h3>
-                <span className="text-[10px] font-mono text-outline">
+                <span className="text-[11px] font-mono text-outline">
                   Neon DB Latency: {stats?.systemHealth?.database?.latencyMs || 0}ms
                 </span>
               </div>
@@ -187,9 +187,9 @@ export default function PlatformAdminPage() {
                 <div className="p-3 bg-surface-container/60 rounded-xl border border-outline-variant/15 flex items-center justify-between">
                   <div className="space-y-0.5">
                     <div className="font-bold text-on-surface text-xs">Database</div>
-                    <div className="text-[10px] text-outline">Neon PostgreSQL</div>
+                    <div className="text-[11px] text-outline">Neon PostgreSQL</div>
                   </div>
-                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[10px] font-bold rounded-md">
+                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[11px] font-bold rounded-md">
                     {stats?.systemHealth?.database?.status || "HEALTHY"}
                   </span>
                 </div>
@@ -198,9 +198,9 @@ export default function PlatformAdminPage() {
                 <div className="p-3 bg-surface-container/60 rounded-xl border border-outline-variant/15 flex items-center justify-between">
                   <div className="space-y-0.5">
                     <div className="font-bold text-on-surface text-xs">Auth & RBAC</div>
-                    <div className="text-[10px] text-outline">Server-Enforced</div>
+                    <div className="text-[11px] text-outline">Server-Enforced</div>
                   </div>
-                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[10px] font-bold rounded-md">
+                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[11px] font-bold rounded-md">
                     ACTIVE
                   </span>
                 </div>
@@ -209,9 +209,9 @@ export default function PlatformAdminPage() {
                 <div className="p-3 bg-surface-container/60 rounded-xl border border-outline-variant/15 flex items-center justify-between">
                   <div className="space-y-0.5">
                     <div className="font-bold text-on-surface text-xs">Email Delivery</div>
-                    <div className="text-[10px] text-outline">Resend API</div>
+                    <div className="text-[11px] text-outline">Resend API</div>
                   </div>
-                  <span className="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded-md">
+                  <span className="px-2 py-0.5 bg-primary/10 text-primary text-[11px] font-bold rounded-md">
                     {stats?.systemHealth?.emailService?.status || "HEALTHY"}
                   </span>
                 </div>
@@ -220,9 +220,9 @@ export default function PlatformAdminPage() {
                 <div className="p-3 bg-surface-container/60 rounded-xl border border-outline-variant/15 flex items-center justify-between">
                   <div className="space-y-0.5">
                     <div className="font-bold text-on-surface text-xs">Cron Workers</div>
-                    <div className="text-[10px] text-outline">SLA / Digest</div>
+                    <div className="text-[11px] text-outline">SLA / Digest</div>
                   </div>
-                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[10px] font-bold rounded-md">
+                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[11px] font-bold rounded-md">
                     {stats?.systemHealth?.cronService?.status || "HEALTHY"}
                   </span>
                 </div>
@@ -231,9 +231,9 @@ export default function PlatformAdminPage() {
                 <div className="p-3 bg-surface-container/60 rounded-xl border border-outline-variant/15 flex items-center justify-between col-span-2 sm:col-span-1">
                   <div className="space-y-0.5">
                     <div className="font-bold text-on-surface text-xs">SaaS Billing</div>
-                    <div className="text-[10px] text-outline">Stripe Webhooks</div>
+                    <div className="text-[11px] text-outline">Stripe Webhooks</div>
                   </div>
-                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[10px] font-bold rounded-md">
+                  <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 text-[11px] font-bold rounded-md">
                     VERIFIED
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export default function PlatformAdminPage() {
                     <div className="p-4 bg-amber-500/5 border border-amber-500/30 rounded-2xl flex flex-col justify-between gap-3">
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="px-2 py-0.5 bg-amber-500/15 text-amber-700 text-[10px] font-bold uppercase rounded-md">
+                          <span className="px-2 py-0.5 bg-amber-500/15 text-amber-700 text-[11px] font-bold uppercase rounded-md">
                             Pending Queue
                           </span>
                           <span className="material-symbols-outlined text-amber-600 text-sm">business</span>
@@ -282,7 +282,7 @@ export default function PlatformAdminPage() {
                     <div className="p-4 bg-primary/5 border border-primary/25 rounded-2xl flex flex-col justify-between gap-3">
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="px-2 py-0.5 bg-primary-container/20 text-primary text-[10px] font-bold uppercase rounded-md">
+                          <span className="px-2 py-0.5 bg-primary-container/20 text-primary text-[11px] font-bold uppercase rounded-md">
                             Recruiter Review
                           </span>
                           <span className="material-symbols-outlined text-primary text-sm">badge</span>
@@ -308,7 +308,7 @@ export default function PlatformAdminPage() {
                     <div className="p-4 bg-error/5 border border-error/30 rounded-2xl flex flex-col justify-between gap-3">
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="px-2 py-0.5 bg-error/15 text-error text-[10px] font-bold uppercase rounded-md">
+                          <span className="px-2 py-0.5 bg-error/15 text-error text-[11px] font-bold uppercase rounded-md">
                             Moderation
                           </span>
                           <span className="material-symbols-outlined text-error text-sm">flag</span>
@@ -335,35 +335,35 @@ export default function PlatformAdminPage() {
             {/* Authoritative Live Database Metrics Grid */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1 shadow-xs">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">Total Registered Users</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">Total Registered Users</span>
                 <div className="text-2xl font-bold text-on-surface font-display">{stats?.totalUsers || 0}</div>
-                <p className="text-[10px] text-tertiary font-medium">
+                <p className="text-[11px] text-tertiary font-medium">
                   {stats?.jobSeekers || 0} Candidates • {stats?.recruiters || 0} Recruiters
                 </p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1 shadow-xs">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">Registered Companies</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">Registered Companies</span>
                 <div className="text-2xl font-bold text-primary font-display">{stats?.companies || 0}</div>
-                <p className="text-[10px] text-primary font-medium">
+                <p className="text-[11px] text-primary font-medium">
                   {(stats?.companies || 0) - (stats?.pendingCompanyVerifications || 0)} Verified Employers
                 </p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1 shadow-xs">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">Active Published Jobs</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">Active Published Jobs</span>
                 <div className="text-2xl font-bold text-emerald-700 font-display">{stats?.activeJobs || 0}</div>
-                <p className="text-[10px] text-emerald-700 font-medium">
+                <p className="text-[11px] text-emerald-700 font-medium">
                   {stats?.totalApplications || 0} Total Candidate Applications
                 </p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-1 shadow-xs">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider">SaaS Revenue Volume</span>
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider">SaaS Revenue Volume</span>
                 <div className="text-2xl font-bold text-emerald-700 font-display">
                   ${(stats?.totalRevenue || 0).toLocaleString()}
                 </div>
-                <p className="text-[10px] text-emerald-700 font-medium">
+                <p className="text-[11px] text-emerald-700 font-medium">
                   {stats?.activeSubscriptions || 0} Active Subscriptions
                 </p>
               </div>
@@ -387,7 +387,7 @@ export default function PlatformAdminPage() {
                       <span className="material-symbols-outlined text-xl">group</span>
                     </div>
                     <h4 className="font-bold text-xs sm:text-sm text-on-surface">User Directory & Roles</h4>
-                    <p className="text-[11px] text-on-surface-variant leading-relaxed">
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
                       Inspect user accounts, verify recruiter credentials, and manage role permissions.
                     </p>
                   </Link>
@@ -400,7 +400,7 @@ export default function PlatformAdminPage() {
                       <span className="material-symbols-outlined text-xl">verified_user</span>
                     </div>
                     <h4 className="font-bold text-xs sm:text-sm text-on-surface">Employer Verification</h4>
-                    <p className="text-[11px] text-on-surface-variant leading-relaxed">
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
                       Verify company documentation, grant hiring privileges, and moderate postings.
                     </p>
                   </Link>
@@ -413,7 +413,7 @@ export default function PlatformAdminPage() {
                       <span className="material-symbols-outlined text-xl">payments</span>
                     </div>
                     <h4 className="font-bold text-xs sm:text-sm text-on-surface">SaaS Subscriptions</h4>
-                    <p className="text-[11px] text-on-surface-variant leading-relaxed">
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
                       Track subscription tiers, payment records, unlock allowances, and billing history.
                     </p>
                   </Link>
@@ -423,7 +423,7 @@ export default function PlatformAdminPage() {
                       <span className="material-symbols-outlined text-xl">radar</span>
                     </div>
                     <h4 className="font-bold text-xs sm:text-sm text-on-surface">Talent Intelligence Telemetry</h4>
-                    <p className="text-[11px] text-on-surface-variant leading-relaxed">
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
                       Candidate match calculations, search intent trends, and SLA compliance monitoring.
                     </p>
                   </div>
@@ -437,7 +437,7 @@ export default function PlatformAdminPage() {
                     <span className="material-symbols-outlined text-outline text-lg">history</span>
                     System Audit Trail
                   </h3>
-                  <span className="text-[10px] font-mono text-outline">PostgreSQL Live</span>
+                  <span className="text-[11px] font-mono text-outline">PostgreSQL Live</span>
                 </div>
 
                 <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 space-y-2.5 max-h-[420px] overflow-y-auto">
@@ -452,14 +452,14 @@ export default function PlatformAdminPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1 mb-0.5">
-                            <span className="font-bold text-on-surface truncate font-mono text-[11px]">
+                            <span className="font-bold text-on-surface truncate font-mono text-xs">
                               {log.action}
                             </span>
-                            <span className="text-[10px] text-outline flex-shrink-0">
+                            <span className="text-[11px] text-outline flex-shrink-0">
                               {new Date(log.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                             </span>
                           </div>
-                          <p className="text-[11px] text-on-surface-variant truncate">
+                          <p className="text-xs text-on-surface-variant truncate">
                             {log.resourceType}: {log.resourceId || log.actorId}
                           </p>
                         </div>

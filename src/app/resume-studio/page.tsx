@@ -311,7 +311,7 @@ export default function ResumeStudioPage() {
       <div className="flex pt-16 min-h-screen bg-surface">
         <SidebarNav portal="seeker" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full space-y-8 pb-20 sm:pb-24">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant/20 pb-6">
@@ -362,7 +362,7 @@ export default function ResumeStudioPage() {
             {/* Template & Version Selection Bar */}
             <div className="glass-card rounded-2xl p-4 border border-outline-variant/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs">
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="font-bold text-outline uppercase tracking-wider text-[10px]">Resume Version:</span>
+                <span className="font-bold text-outline uppercase tracking-wider text-[11px]">Resume Version:</span>
                 <select
                   value={selectedVersion}
                   onChange={(e) => {
@@ -378,13 +378,13 @@ export default function ResumeStudioPage() {
               </div>
 
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="font-bold text-outline uppercase tracking-wider text-[10px]">Layout Template:</span>
+                <span className="font-bold text-outline uppercase tracking-wider text-[11px]">Layout Template:</span>
                 <div className="flex gap-1.5">
                   {(["modern", "classic", "minimal"] as const).map((tmpl) => (
                     <button
                       key={tmpl}
                       onClick={() => handleSelectTemplate(tmpl)}
-                      className={`px-3 py-1.5 rounded-xl font-bold uppercase text-[10px] transition-all ${
+                      className={`px-3 py-1.5 rounded-xl font-bold uppercase text-[11px] transition-all ${
                         selectedTemplate === tmpl
                           ? "bg-primary text-on-primary shadow-xs"
                           : "bg-surface-container text-on-surface-variant hover:text-on-surface"
@@ -421,7 +421,7 @@ export default function ResumeStudioPage() {
                     </h3>
                     <div className="space-y-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-outline uppercase mb-1">
+                        <label className="block text-xs font-bold text-outline uppercase mb-1">
                           Resume Document Name
                         </label>
                         <input
@@ -432,7 +432,7 @@ export default function ResumeStudioPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-outline uppercase mb-1">
+                        <label className="block text-xs font-bold text-outline uppercase mb-1">
                           Target Role / Headline
                         </label>
                         <input
@@ -443,7 +443,7 @@ export default function ResumeStudioPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-outline uppercase mb-1">
+                        <label className="block text-xs font-bold text-outline uppercase mb-1">
                           Professional Summary
                         </label>
                         <textarea
@@ -489,7 +489,8 @@ export default function ResumeStudioPage() {
                           <button
                             type="button"
                             onClick={() => handleRemoveSkill(skill)}
-                            className="text-outline hover:text-error text-sm font-bold"
+                            aria-label={`Remove ${skill}`}
+                            className="-my-1 -mr-2 w-7 h-7 inline-flex items-center justify-center rounded-full text-outline hover:text-error hover:bg-surface-container text-base font-bold"
                           >
                             ×
                           </button>
@@ -535,7 +536,7 @@ export default function ResumeStudioPage() {
                   selectedTemplate === "classic"
                     ? "font-serif"
                     : selectedTemplate === "minimal"
-                    ? "font-mono text-[11px]"
+                    ? "font-mono text-xs"
                     : "font-sans"
                 }`}
               >
@@ -595,7 +596,7 @@ export default function ResumeStudioPage() {
                           ? "text-primary text-xs border-b border-slate-200 pb-1"
                           : selectedTemplate === "classic"
                           ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                          : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                          : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                       }`}
                     >
                       Professional Summary
@@ -611,7 +612,7 @@ export default function ResumeStudioPage() {
                           ? "text-primary text-xs border-b border-slate-200 pb-1"
                           : selectedTemplate === "classic"
                           ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                          : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                          : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                       }`}
                     >
                       Experience
@@ -623,7 +624,7 @@ export default function ResumeStudioPage() {
                             <span>
                               {exp.role} — <span className="font-semibold text-slate-700">{exp.company}</span>
                             </span>
-                            <span className="text-[11px] text-slate-500 font-normal">
+                            <span className="text-xs text-slate-500 font-normal">
                               {exp.startDate || "2023"} – {exp.isCurrent ? "Present" : exp.endDate || "2026"}
                             </span>
                           </div>
@@ -643,7 +644,7 @@ export default function ResumeStudioPage() {
                           ? "text-primary text-xs border-b border-slate-200 pb-1"
                           : selectedTemplate === "classic"
                           ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                          : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                          : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                       }`}
                     >
                       Core Skills & Technologies
@@ -653,7 +654,7 @@ export default function ResumeStudioPage() {
                         {skills.map((s, i) => (
                           <span
                             key={i}
-                            className="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-[11px] font-medium border border-slate-200"
+                            className="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-medium border border-slate-200"
                           >
                             {s}
                           </span>
@@ -662,7 +663,7 @@ export default function ResumeStudioPage() {
                     ) : selectedTemplate === "classic" ? (
                       <p className="text-slate-700 text-xs">{skills.join(" • ")}</p>
                     ) : (
-                      <p className="text-slate-700 text-[11px] font-mono">{skills.join(", ")}</p>
+                      <p className="text-slate-700 text-xs font-mono">{skills.join(", ")}</p>
                     )}
                   </div>
 
@@ -675,7 +676,7 @@ export default function ResumeStudioPage() {
                             ? "text-primary text-xs border-b border-slate-200 pb-1"
                             : selectedTemplate === "classic"
                             ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                            : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                            : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                         }`}
                       >
                         Education
@@ -686,7 +687,7 @@ export default function ResumeStudioPage() {
                             <span className="font-semibold text-slate-800">
                               {edu.degree} in {edu.fieldOfStudy || "Engineering"} — {edu.institution}
                             </span>
-                            <span className="text-[11px] text-slate-500">{edu.graduationYear || "2021"}</span>
+                            <span className="text-xs text-slate-500">{edu.graduationYear || "2021"}</span>
                           </div>
                         ))}
                       </div>
@@ -708,15 +709,15 @@ export default function ResumeStudioPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-outline">Keyword Density</span>
+                    <span className="text-[11px] uppercase font-bold text-outline">Keyword Density</span>
                     <p className="text-xl font-bold text-primary">High (96%)</p>
                   </div>
                   <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-outline">Semantic Structure</span>
+                    <span className="text-[11px] uppercase font-bold text-outline">Semantic Structure</span>
                     <p className="text-xl font-bold text-emerald-600">Standardized</p>
                   </div>
                   <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-outline">Typography Score</span>
+                    <span className="text-[11px] uppercase font-bold text-outline">Typography Score</span>
                     <p className="text-xl font-bold text-primary">ATS Safe</p>
                   </div>
                 </div>
@@ -744,7 +745,7 @@ export default function ResumeStudioPage() {
           <p className="text-on-surface-variant">
             Copy your verified resume link to share directly with hiring managers, recruiters, or across professional networks.
           </p>
-          <div className="p-3 bg-surface-container rounded-xl border border-outline-variant/30 font-mono text-[11px] text-primary flex items-center justify-between gap-2">
+          <div className="p-3 bg-surface-container rounded-xl border border-outline-variant/30 font-mono text-xs text-primary flex items-center justify-between gap-2">
             <span className="truncate">{candidateShareUrl}</span>
             <button
               onClick={() => {
@@ -754,12 +755,12 @@ export default function ResumeStudioPage() {
                 showToast("Shareable resume link copied to clipboard!", "success");
                 setShowShareModal(false);
               }}
-              className="px-3 py-1.5 bg-primary text-on-primary font-bold rounded-lg text-[10px] hover:bg-primary-container flex-shrink-0"
+              className="px-3 py-1.5 bg-primary text-on-primary font-bold rounded-lg text-[11px] hover:bg-primary-container flex-shrink-0"
             >
               Copy Link
             </button>
           </div>
-          <p className="text-[10px] text-outline">
+          <p className="text-[11px] text-outline">
             Note: Recruiter discoverability is managed in your Profile Privacy & Preferences.
           </p>
         </div>

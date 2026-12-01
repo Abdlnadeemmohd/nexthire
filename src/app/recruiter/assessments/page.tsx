@@ -218,7 +218,7 @@ export default function RecruiterAssessmentsPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6 pb-16">
             
             {/* Header Banner */}
@@ -495,7 +495,7 @@ export default function RecruiterAssessmentsPage() {
                           </option>
                         ))}
                       </select>
-                      <p className="text-[11px] text-on-surface-variant">
+                      <p className="text-xs text-on-surface-variant">
                         Automatically generates 4-5 structured Knowledge, Debugging, and System Design questions with 0-5 scoring rubrics.
                       </p>
                     </div>

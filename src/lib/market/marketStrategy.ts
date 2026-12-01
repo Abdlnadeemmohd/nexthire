@@ -97,7 +97,7 @@ export async function generateJobSourcingRecommendations(
         confidence: "HIGH",
         expectedImpact: "Surfaces high-potential lateral candidates ready for rapid onboarding.",
         ctaText: "Search Adjacent Talent",
-        ctaUrl: `/recruiter/radar?skill=${encodeURIComponent(primaryScarce.adjacentSkills[0])}`,
+        ctaUrl: `/recruiter/talent-radar?skill=${encodeURIComponent(primaryScarce.adjacentSkills[0])}`,
         requiresConfirmation: false,
       });
     }
@@ -135,7 +135,7 @@ export async function generateJobSourcingRecommendations(
       confidence: "HIGH",
       expectedImpact: "Increases interview pass-through rate to >80%.",
       ctaText: "View Verified Talent Radar",
-      ctaUrl: `/recruiter/radar?jobId=${job.id}&verifiedOnly=true`,
+      ctaUrl: `/recruiter/talent-radar?jobId=${job.id}&verifiedOnly=true`,
       requiresConfirmation: false,
     });
   }
@@ -152,7 +152,7 @@ export async function generateJobSourcingRecommendations(
       confidence: "HIGH",
       expectedImpact: "Consistent pipeline velocity toward target hire date.",
       ctaText: "Open Talent Radar",
-      ctaUrl: `/recruiter/radar?jobId=${job.id}`,
+      ctaUrl: `/recruiter/talent-radar?jobId=${job.id}`,
       requiresConfirmation: false,
     });
   }

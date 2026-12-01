@@ -180,7 +180,7 @@ export function CopilotChat({ variant = "full" }: { variant?: "full" | "drawer" 
           <li key={c.id} className={`group flex items-center rounded-lg ${c.id === conversationId ? "bg-primary/10" : "hover:bg-surface-container"}`}>
             <button type="button" onClick={() => openConversation(c.id)} className="flex-1 text-left px-3 py-2 text-sm text-on-surface truncate">
               {c.title}
-              <span className="block text-[11px] text-on-surface-variant">{new Date(c.updatedAt).toLocaleDateString()}</span>
+              <span className="block text-xs text-on-surface-variant">{new Date(c.updatedAt).toLocaleDateString()}</span>
             </button>
             <button type="button" onClick={() => deleteConversation(c.id)} aria-label={`Delete conversation ${c.title}`} className="p-2 text-outline hover:text-red-600">
               <span className="material-symbols-outlined text-base" aria-hidden="true">delete</span>
@@ -282,7 +282,7 @@ export function CopilotChat({ variant = "full" }: { variant?: "full" | "drawer" 
             <span className="material-symbols-outlined text-base" aria-hidden="true">send</span>
           </button>
         </div>
-        <p className="text-[11px] text-on-surface-variant mt-1">AI can make mistakes. Check important details. Emails are only sent after you confirm.</p>
+        <p className="text-xs text-on-surface-variant mt-1">AI can make mistakes. Check important details. Emails are only sent after you confirm.</p>
       </form>
     </section>
   );

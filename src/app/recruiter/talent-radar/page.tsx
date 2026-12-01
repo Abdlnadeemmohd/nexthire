@@ -150,7 +150,7 @@ export default function RecruiterTalentRadarPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Header Title & Actions */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-outline-variant/20 pb-6">
@@ -212,7 +212,7 @@ export default function RecruiterTalentRadarPage() {
                       <div className="space-y-1">
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md ${
+                            className={`px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md ${
                               item.priority === "CRITICAL"
                                 ? "bg-error/15 text-error"
                                 : "bg-amber-500/15 text-amber-700"
@@ -271,7 +271,7 @@ export default function RecruiterTalentRadarPage() {
                   <div className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
                     {data?.overview.totalMatchingCandidates || 0}
                   </div>
-                  <p className="text-[11px] text-primary font-label-sm">
+                  <p className="text-xs text-primary font-label-sm">
                     Candidates match your {data?.overview.totalActiveJobs || 0} active roles
                   </p>
                 </div>
@@ -285,7 +285,7 @@ export default function RecruiterTalentRadarPage() {
                   <div className="font-display text-2xl sm:text-3xl font-bold text-emerald-700">
                     {data?.overview.strongMatches || 0}
                   </div>
-                  <p className="text-[11px] text-emerald-600 font-label-sm">
+                  <p className="text-xs text-emerald-600 font-label-sm">
                     ≥2 Verified skills & title alignment
                   </p>
                 </div>
@@ -299,7 +299,7 @@ export default function RecruiterTalentRadarPage() {
                   <div className="font-display text-2xl sm:text-3xl font-bold text-tertiary">
                     {data?.overview.newMatchesThisWeek || 0}
                   </div>
-                  <p className="text-[11px] text-tertiary font-label-sm">
+                  <p className="text-xs text-tertiary font-label-sm">
                     Joined / updated in past 7 days
                   </p>
                 </div>
@@ -313,7 +313,7 @@ export default function RecruiterTalentRadarPage() {
                   <div className="font-display text-2xl sm:text-3xl font-bold text-purple-700">
                     {data?.overview.recentlyActiveCandidates || 0}
                   </div>
-                  <p className="text-[11px] text-purple-600 font-label-sm">
+                  <p className="text-xs text-purple-600 font-label-sm">
                     Active in marketplace (past 14 days)
                   </p>
                 </div>
@@ -462,7 +462,7 @@ export default function RecruiterTalentRadarPage() {
                       <span className="material-symbols-outlined text-tertiary text-lg">insights</span>
                       Talent Supply Signals
                     </h4>
-                    <span className="text-[10px] font-mono text-outline">Week-over-Week</span>
+                    <span className="text-[11px] font-mono text-outline">Week-over-Week</span>
                   </div>
 
                   <div className="space-y-3">
@@ -475,7 +475,7 @@ export default function RecruiterTalentRadarPage() {
                           <span className="text-xs font-bold text-on-surface">{trend.category}</span>
                           {getTrendBadge(trend)}
                         </div>
-                        <p className="text-[11px] text-on-surface-variant font-body-sm leading-relaxed">
+                        <p className="text-xs text-on-surface-variant font-body-sm leading-relaxed">
                           {trend.description}
                         </p>
                       </div>
@@ -490,7 +490,7 @@ export default function RecruiterTalentRadarPage() {
                       <span className="material-symbols-outlined text-primary text-lg">code</span>
                       Top Available Skills
                     </h4>
-                    <span className="text-[10px] font-mono text-outline">Discoverable</span>
+                    <span className="text-[11px] font-mono text-outline">Discoverable</span>
                   </div>
 
                   {data?.topSkills && data.topSkills.length > 0 ? (
@@ -502,7 +502,7 @@ export default function RecruiterTalentRadarPage() {
                           className="px-3 py-1.5 bg-surface-container-high hover:bg-primary-container/20 text-on-surface hover:text-primary rounded-xl text-xs font-label-md font-semibold border border-outline-variant/20 transition-all flex items-center gap-1.5 group"
                         >
                           <span>{s.name}</span>
-                          <span className="px-1.5 py-0.2 bg-surface-container-lowest text-outline group-hover:text-primary text-[10px] font-bold rounded-md">
+                          <span className="px-1.5 py-0.2 bg-surface-container-lowest text-outline group-hover:text-primary text-[11px] font-bold rounded-md">
                             {s.count}
                           </span>
                         </Link>
@@ -519,7 +519,7 @@ export default function RecruiterTalentRadarPage() {
                     <span className="material-symbols-outlined text-base">psychology</span>
                     <span>Talent Intelligence Engine</span>
                   </div>
-                  <p className="text-[11px] text-on-surface-variant leading-relaxed">
+                  <p className="text-xs text-on-surface-variant leading-relaxed">
                     Matches are computed exclusively for candidates who have enabled public discoverability in their profile. Unlocking contact information utilizes your subscription allowance.
                   </p>
                 </div>

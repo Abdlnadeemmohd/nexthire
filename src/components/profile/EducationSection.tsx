@@ -124,7 +124,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
                       {edu.degree} {edu.fieldOfStudy ? `in ${edu.fieldOfStudy}` : ""}
                     </h3>
                     {edu.gradeGpa && (
-                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface font-bold text-[10px] rounded-md">
+                      <span className="px-2 py-0.5 bg-surface-container-high text-on-surface font-bold text-[11px] rounded-md">
                         GPA: {edu.gradeGpa}
                       </span>
                     )}
@@ -132,7 +132,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
 
                   <p className="text-xs font-bold text-primary">{edu.institution}</p>
 
-                  <p className="text-[11px] text-outline font-mono">
+                  <p className="text-xs text-outline font-mono">
                     {edu.startDate ? `${edu.startDate} – ` : ""}
                     {edu.isCurrent ? "In Progress" : edu.endDate || edu.graduationYear || "Completed"}
                   </p>
@@ -144,7 +144,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
                   )}
 
                   {edu.activities && (
-                    <p className="text-[11px] text-on-surface-variant pt-1 italic">
+                    <p className="text-xs text-on-surface-variant pt-1 italic">
                       Activities: {edu.activities}
                     </p>
                   )}
@@ -180,7 +180,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
         >
           <form onSubmit={handleSave} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Institution / University *
               </label>
               <input
@@ -195,7 +195,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Degree *
                 </label>
                 <input
@@ -209,7 +209,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Field of Study
                 </label>
                 <input
@@ -224,7 +224,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Start Year / Date
                 </label>
                 <input
@@ -237,7 +237,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Graduation Year / End Date
                 </label>
                 <input
@@ -253,7 +253,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Grade / GPA (Optional)
                 </label>
                 <input
@@ -280,7 +280,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Activities & Societies (Optional)
               </label>
               <input
@@ -293,7 +293,7 @@ export function EducationSection({ educations, onChange }: EducationSectionProps
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Description & Coursework (Optional)
               </label>
               <textarea

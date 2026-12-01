@@ -96,7 +96,7 @@ export function JobApplyModal({ jobId, jobTitle, companyName, isOpen, onClose }:
       <div className="bg-surface-container-lowest dark:bg-slate-900 border border-outline-variant/30 dark:border-slate-800 rounded-3xl p-4 sm:p-6 md:p-8 max-w-lg w-full max-h-[calc(100dvh-2rem)] flex flex-col shadow-2xl animate-scale-in">
         <div className="flex items-center justify-between border-b border-outline-variant/20 dark:border-slate-800 pb-3 sm:pb-4 flex-shrink-0">
           <div>
-            <span className="text-[10px] font-label-sm font-bold text-outline dark:text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-label-sm font-bold text-outline dark:text-slate-400 uppercase tracking-wider block">
               Quick Application
             </span>
             <h2 className="font-display text-lg sm:text-xl font-bold text-on-surface dark:text-slate-100">
@@ -124,7 +124,7 @@ export function JobApplyModal({ jobId, jobTitle, companyName, isOpen, onClose }:
                 <h4 className="text-xs font-bold text-on-surface dark:text-slate-100 truncate">
                   {profileResumeUrl || user?.resumeUrl ? "Primary Resume Attached" : "No Resume on Profile"}
                 </h4>
-                <p className="text-[11px] text-on-surface-variant dark:text-slate-400 font-mono truncate">
+                <p className="text-xs text-on-surface-variant dark:text-slate-400 font-mono truncate">
                   {resumeDisplayName}
                 </p>
               </div>

@@ -53,17 +53,17 @@ export const RecruiterCapacityWidget: React.FC<CapacityProps> = ({ capacity }) =
       <div className="grid grid-cols-3 gap-2 text-center text-xs">
         <div className="p-2.5 rounded bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
           <div className="font-bold text-lg">{capacity.overloadedRecruitersCount}</div>
-          <div className="text-[10px]">Overloaded</div>
+          <div className="text-[11px]">Overloaded</div>
         </div>
 
         <div className="p-2.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
           <div className="font-bold text-lg">{capacity.optimalRecruitersCount}</div>
-          <div className="text-[10px]">Optimal</div>
+          <div className="text-[11px]">Optimal</div>
         </div>
 
         <div className="p-2.5 rounded bg-blue-50 dark:bg-blue-950/30 text-blue-900 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
           <div className="font-bold text-lg">{capacity.underloadedRecruitersCount}</div>
-          <div className="text-[10px]">Underloaded</div>
+          <div className="text-[11px]">Underloaded</div>
         </div>
       </div>
     </div>

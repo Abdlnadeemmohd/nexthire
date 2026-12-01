@@ -153,7 +153,7 @@ function JobSearchContent() {
             {/* Active Filter Chips Bar */}
             {(keyword || location || selectedCategory !== "ALL" || selectedEmploymentType !== "ALL" || remoteOnly || minSalary > 0) && (
               <div className="flex items-center gap-2 flex-wrap text-xs bg-surface-container-low p-3 rounded-2xl border border-outline-variant/20">
-                <span className="font-bold text-outline text-[11px] uppercase tracking-wider">Active Filters:</span>
+                <span className="font-bold text-outline text-xs uppercase tracking-wider">Active Filters:</span>
 
                 {keyword && (
                   <span className="px-3 py-1 bg-surface text-primary font-bold rounded-full border border-primary/30 flex items-center gap-1.5">

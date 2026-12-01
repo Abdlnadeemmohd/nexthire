@@ -20,7 +20,7 @@ export const ExecutiveRecommendationsWidget: React.FC<RecProps> = ({ recommendat
         {recommendations.map((rec, idx) => (
           <div key={idx} className="p-4 rounded-lg border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/30 dark:bg-indigo-950/20">
             <div className="flex items-center gap-2 mb-1">
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${rec.priority === "CRITICAL" ? "bg-rose-100 text-rose-800" : "bg-indigo-100 text-indigo-800"}`}>
+              <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${rec.priority === "CRITICAL" ? "bg-rose-100 text-rose-800" : "bg-indigo-100 text-indigo-800"}`}>
                 {rec.priority}
               </span>
               <span className="text-sm font-bold text-slate-900 dark:text-white">{rec.action}</span>

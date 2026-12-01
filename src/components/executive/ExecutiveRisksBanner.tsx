@@ -68,7 +68,7 @@ export const ExecutiveRisksBanner: React.FC<RiskProps> = ({ risks }) => {
               </div>
 
               <div className="text-right shrink-0">
-                <span className="text-[10px] opacity-75">Confidence: {r.confidence}</span>
+                <span className="text-[11px] opacity-75">Confidence: {r.confidence}</span>
               </div>
             </div>
           </div>

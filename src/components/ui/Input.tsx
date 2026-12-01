@@ -40,7 +40,7 @@ export function FormField({
           <span>{error}</span>
         </p>
       ) : helperText ? (
-        <p className="text-[11px] text-outline mt-1">{helperText}</p>
+        <p className="text-xs text-outline mt-1">{helperText}</p>
       ) : null}
     </div>
   );

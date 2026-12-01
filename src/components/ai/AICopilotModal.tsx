@@ -107,7 +107,7 @@ export function AICopilotModal() {
               <span className="material-symbols-outlined text-lg">auto_awesome</span>
               <div>
                 <h4 className="font-bold text-xs">NextHire AI Copilot</h4>
-                <p className="text-[10px] opacity-80">Platform Intelligence Assistant</p>
+                <p className="text-[11px] opacity-80">Platform Intelligence Assistant</p>
               </div>
             </div>
             <button onClick={() => setIsOpen(false)} className="p-1 hover:bg-white/10 rounded-full touch-target">

@@ -51,7 +51,7 @@ export const HiringPlanStatusWidget: React.FC<PlanProps> = ({ plans }) => {
                 <span className="font-medium text-slate-900 dark:text-white text-sm">{plan.title}</span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 ml-2">({plan.department})</span>
               </div>
-              <span className={`text-[10px] font-semibold border px-2 py-0.5 rounded-full ${getStatusBadge(plan.status)}`}>
+              <span className={`text-[11px] font-semibold border px-2 py-0.5 rounded-full ${getStatusBadge(plan.status)}`}>
                 {plan.status.replace(/_/g, " ")}
               </span>
             </div>

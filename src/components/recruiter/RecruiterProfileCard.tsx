@@ -25,7 +25,7 @@ interface RecruiterProfileCardProps {
 export function RecruiterProfileCard({ recruiter }: RecruiterProfileCardProps) {
   return (
     <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-5 md:p-6 space-y-4 shadow-xs">
-      <span className="text-[10px] font-bold text-outline uppercase tracking-wider block">
+      <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">
         Hiring Recruiter Details
       </span>
 
@@ -45,7 +45,7 @@ export function RecruiterProfileCard({ recruiter }: RecruiterProfileCardProps) {
           </div>
 
           <p className="text-xs text-primary font-bold">{recruiter.title}</p>
-          <p className="text-[11px] text-on-surface-variant">{recruiter.company} • {recruiter.department}</p>
+          <p className="text-xs text-on-surface-variant">{recruiter.company} • {recruiter.department}</p>
         </div>
       </div>
 
@@ -55,17 +55,17 @@ export function RecruiterProfileCard({ recruiter }: RecruiterProfileCardProps) {
 
       <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
         <div className="bg-surface-container-lowest p-2 rounded-xl border border-outline-variant/20">
-          <span className="text-[10px] font-bold text-outline uppercase block">Active Jobs</span>
+          <span className="text-[11px] font-bold text-outline uppercase block">Active Jobs</span>
           <span className="font-bold text-on-surface font-mono">{recruiter.activeJobsCount} roles</span>
         </div>
 
         <div className="bg-surface-container-lowest p-2 rounded-xl border border-outline-variant/20">
-          <span className="text-[10px] font-bold text-outline uppercase block">Response Time</span>
+          <span className="text-[11px] font-bold text-outline uppercase block">Response Time</span>
           <span className="font-bold text-emerald-700 font-mono">{recruiter.avgResponseTime}</span>
         </div>
 
         <div className="bg-surface-container-lowest p-2 rounded-xl border border-outline-variant/20">
-          <span className="text-[10px] font-bold text-outline uppercase block">Candidate Rating</span>
+          <span className="text-[11px] font-bold text-outline uppercase block">Candidate Rating</span>
           <span className="font-bold text-amber-500 font-mono">★ {recruiter.rating}</span>
         </div>
       </div>

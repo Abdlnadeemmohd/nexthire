@@ -132,7 +132,7 @@ export function AICopilotDrawer() {
                   </div>
                   <div>
                     <h3 className="font-bold text-base text-on-surface">{info.title}</h3>
-                    <p className="text-[11px] text-on-surface-variant">NextHire AI assistant</p>
+                    <p className="text-xs text-on-surface-variant">NextHire AI assistant</p>
                   </div>
                 </div>
 

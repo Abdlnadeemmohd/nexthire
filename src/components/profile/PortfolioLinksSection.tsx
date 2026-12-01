@@ -138,7 +138,7 @@ export function PortfolioLinksSection({ links, onChange }: PortfolioLinksSection
                   <h4 className="font-bold text-xs text-on-surface truncate group-hover:text-primary transition-colors">
                     {link.label || link.platform}
                   </h4>
-                  <p className="text-[11px] text-outline font-mono truncate">
+                  <p className="text-xs text-outline font-mono truncate">
                     {link.url.replace(/^https?:\/\//, "")}
                   </p>
                 </div>
@@ -173,7 +173,7 @@ export function PortfolioLinksSection({ links, onChange }: PortfolioLinksSection
         >
           <form onSubmit={handleSave} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Platform / Destination *
               </label>
               <select
@@ -198,7 +198,7 @@ export function PortfolioLinksSection({ links, onChange }: PortfolioLinksSection
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Display Label (Optional)
               </label>
               <input
@@ -211,7 +211,7 @@ export function PortfolioLinksSection({ links, onChange }: PortfolioLinksSection
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 URL *
               </label>
               <input
@@ -220,12 +220,12 @@ export function PortfolioLinksSection({ links, onChange }: PortfolioLinksSection
                 placeholder="https://..."
                 value={formData.url}
                 onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-[11px]"
+                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Short Note / Description (Optional)
               </label>
               <input

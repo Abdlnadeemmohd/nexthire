@@ -158,7 +158,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
                 </div>
 
                 {proj.startDate && (
-                  <p className="text-[11px] text-outline font-mono">
+                  <p className="text-xs text-outline font-mono">
                     {proj.startDate} {proj.endDate ? `– ${proj.endDate}` : ""}
                   </p>
                 )}
@@ -172,7 +172,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
                     {proj.techStack.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 bg-surface-container-high text-on-surface text-[10px] font-semibold rounded-md"
+                        className="px-2 py-0.5 bg-surface-container-high text-on-surface text-[11px] font-semibold rounded-md"
                       >
                         {tech}
                       </span>
@@ -230,7 +230,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
         >
           <form onSubmit={handleSave} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Project Title *
               </label>
               <input
@@ -245,7 +245,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Your Role
                 </label>
                 <input
@@ -258,7 +258,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Associated Organization / Company
                 </label>
                 <input
@@ -272,7 +272,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Project Description & Impact *
               </label>
               <textarea
@@ -286,7 +286,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Technologies & Tools Used (Comma-separated)
               </label>
               <input
@@ -300,7 +300,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Live Demo / App URL (Optional)
                 </label>
                 <input
@@ -313,7 +313,7 @@ export function ProjectsSection({ projects, onChange }: ProjectsSectionProps) {
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   GitHub Repository URL (Optional)
                 </label>
                 <input

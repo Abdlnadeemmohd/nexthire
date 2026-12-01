@@ -69,7 +69,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
           {/* Header */}
           <div className="flex items-center justify-between border-b border-outline-variant/20 pb-4">
             <div>
-              <span className="text-[10px] font-bold text-primary uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-primary uppercase tracking-wider block">
                 Enterprise Authentication
               </span>
               <h2 className="font-display text-xl font-bold text-on-surface">
@@ -129,7 +129,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
           {activeTab === "candidate_signin" && (
             <form onSubmit={handleCandidateLogin} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Email Address</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Email Address</label>
                 <input
                   type="email"
                   required
@@ -141,7 +141,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Password</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Password</label>
                 <input
                   type="password"
                   required
@@ -165,7 +165,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
           {activeTab === "candidate_signup" && (
             <form onSubmit={handleCandidateLogin} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Full Name</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Full Name</label>
                 <input
                   type="text"
                   required
@@ -177,7 +177,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Email Address (Personal or Professional)</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Email Address (Personal or Professional)</label>
                 <input
                   type="email"
                   required
@@ -189,7 +189,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Password</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Password</label>
                 <input
                   type="password"
                   required
@@ -213,7 +213,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
           {activeTab === "recruiter_signin" && (
             <form onSubmit={handleRecruiterLogin} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Official Corporate Email (@company.com)</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Official Corporate Email (@company.com)</label>
                 <input
                   type="email"
                   required
@@ -225,7 +225,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Password</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Password</label>
                 <input
                   type="password"
                   required
@@ -249,7 +249,7 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
           <div className="space-y-3 pt-2">
             <div className="relative flex py-1 items-center">
               <div className="flex-grow border-t border-outline-variant/20"></div>
-              <span className="flex-shrink mx-3 text-[10px] font-bold text-outline uppercase">Or Continue With</span>
+              <span className="flex-shrink mx-3 text-[11px] font-bold text-outline uppercase">Or Continue With</span>
               <div className="flex-grow border-t border-outline-variant/20"></div>
             </div>
 
@@ -271,8 +271,8 @@ export function AuthDrawer({ isOpen, onClose, targetJobId, targetJobTitle, onSuc
         </div>
 
         {/* Demo Quick Fill Shortcuts */}
-        <div className="pt-6 border-t border-outline-variant/20 space-y-2 text-[11px]">
-          <span className="font-bold text-outline uppercase text-[9px] block">Demo Environment Accounts</span>
+        <div className="pt-6 border-t border-outline-variant/20 space-y-2 text-xs">
+          <span className="font-bold text-outline uppercase text-[11px] block">Demo Environment Accounts</span>
           <div className="flex gap-2">
             <button
               onClick={() => handleQuickFill("seeker")}

@@ -117,7 +117,7 @@ export default function AdminSubscriptionsPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="admin" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 max-w-[1600px] w-full pb-20 sm:pb-24">
             <Breadcrumbs items={[{ label: "Admin Hub", href: "/admin" }, { label: "Subscriptions & Sourcing Quotas" }]} />
 
@@ -171,7 +171,7 @@ export default function AdminSubscriptionsPage() {
                   Monthly Recurring Revenue (MRR)
                 </span>
                 <div className="text-3xl font-bold text-on-surface font-mono">{metrics.mrr}</div>
-                <p className="text-[11px] text-outline">Real live revenue from active subscribers</p>
+                <p className="text-xs text-outline">Real live revenue from active subscribers</p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-6 space-y-2">
@@ -179,7 +179,7 @@ export default function AdminSubscriptionsPage() {
                   Active Paying Recruiters
                 </span>
                 <div className="text-3xl font-bold text-on-surface font-mono">{metrics.activeSubscribers}</div>
-                <p className="text-[11px] text-outline">Paid employers on Silver, Gold, Diamond, Platinum</p>
+                <p className="text-xs text-outline">Paid employers on Silver, Gold, Diamond, Platinum</p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-6 space-y-2">
@@ -187,7 +187,7 @@ export default function AdminSubscriptionsPage() {
                   Active Recruiter Trials
                 </span>
                 <div className="text-3xl font-bold text-emerald-700 font-mono">{metrics.activeTrials}</div>
-                <p className="text-[11px] text-outline">Verified recruiters evaluating sourcing</p>
+                <p className="text-xs text-outline">Verified recruiters evaluating sourcing</p>
               </div>
 
               <div className="glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-3xl p-6 space-y-2">
@@ -195,7 +195,7 @@ export default function AdminSubscriptionsPage() {
                   Completed / Exhausted Trials
                 </span>
                 <div className="text-3xl font-bold text-primary font-mono">{metrics.completedTrials}</div>
-                <p className="text-[11px] text-outline">5/5 searches completed (Ready for upgrade)</p>
+                <p className="text-xs text-outline">5/5 searches completed (Ready for upgrade)</p>
               </div>
             </div>
 
@@ -211,7 +211,7 @@ export default function AdminSubscriptionsPage() {
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
                           <h3 className="font-bold text-base text-on-surface">{plan.name}</h3>
-                          <span className="px-2 py-0.5 bg-surface-container-high text-on-surface font-mono text-[10px] font-bold rounded-md">
+                          <span className="px-2 py-0.5 bg-surface-container-high text-on-surface font-mono text-[11px] font-bold rounded-md">
                             {plan.tier}
                           </span>
                         </div>
@@ -272,9 +272,9 @@ export default function AdminSubscriptionsPage() {
                           <tr key={sub.id} className="hover:bg-surface-container/30">
                             <td className="py-3 px-4">
                               <div className="font-bold text-on-surface">{sub.user.name}</div>
-                              <div className="text-[11px] text-on-surface-variant font-mono">{sub.user.email}</div>
+                              <div className="text-xs text-on-surface-variant font-mono">{sub.user.email}</div>
                               {sub.company && (
-                                <div className="text-[11px] text-primary font-semibold">{sub.company.name}</div>
+                                <div className="text-xs text-primary font-semibold">{sub.company.name}</div>
                               )}
                             </td>
                             <td className="py-3 px-4 font-bold text-on-surface">{sub.plan?.name || "Paid Plan"}</td>
@@ -322,7 +322,7 @@ export default function AdminSubscriptionsPage() {
                           <tr key={tr.id} className="hover:bg-surface-container/30">
                             <td className="py-3 px-4">
                               <div className="font-bold text-on-surface">{tr.recruiter?.name || "Recruiter"}</div>
-                              <div className="text-[11px] text-on-surface-variant font-mono">{tr.recruiter?.email}</div>
+                              <div className="text-xs text-on-surface-variant font-mono">{tr.recruiter?.email}</div>
                             </td>
                             <td className="py-3 px-4 text-on-surface font-semibold">{tr.company?.name || "Company"}</td>
                             <td className="py-3 px-4 font-mono font-bold">

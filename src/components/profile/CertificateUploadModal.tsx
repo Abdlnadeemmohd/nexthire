@@ -92,12 +92,12 @@ export function CertificateUploadModal({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Upload Professional Certification">
       <form onSubmit={handleSubmit} className="space-y-4 text-xs font-body-md">
-        <p className="text-on-surface-variant text-[11px] leading-relaxed">
+        <p className="text-on-surface-variant text-xs leading-relaxed">
           Add verified credentials, degrees, or industry licenses to your profile. Verified certificates earn the <strong>Verified Credential</strong> badge.
         </p>
 
         <div>
-          <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+          <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
             Certificate Name *
           </label>
           <input
@@ -112,7 +112,7 @@ export function CertificateUploadModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Category *
             </label>
             <select
@@ -130,7 +130,7 @@ export function CertificateUploadModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Issuing Authority *
             </label>
             <input
@@ -146,7 +146,7 @@ export function CertificateUploadModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Credential ID (Optional)
             </label>
             <input
@@ -159,7 +159,7 @@ export function CertificateUploadModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Verification Badge URL (Optional)
             </label>
             <input
@@ -174,7 +174,7 @@ export function CertificateUploadModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Issue Date *
             </label>
             <input
@@ -187,7 +187,7 @@ export function CertificateUploadModal({
           </div>
 
           <div>
-            <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
               Expiry Date
             </label>
             <input
@@ -217,7 +217,7 @@ export function CertificateUploadModal({
 
         {/* File Upload Box */}
         <div>
-          <label className="block font-bold text-outline uppercase tracking-wider text-[10px] pb-1">
+          <label className="block font-bold text-outline uppercase tracking-wider text-[11px] pb-1">
             Attach Document File (PDF, JPG, PNG, WEBP) *
           </label>
           <div className="border-2 border-dashed border-outline-variant/40 hover:border-primary/50 bg-surface-container-low p-4 rounded-2xl text-center space-y-2 cursor-pointer transition-colors relative">
@@ -231,7 +231,7 @@ export function CertificateUploadModal({
             <p className="font-bold text-on-surface text-xs">
               {fileName ? `File selected: ${fileName}` : "Click or drag certificate PDF/Image here"}
             </p>
-            <span className="text-[10px] text-outline block">Max file size: 10MB</span>
+            <span className="text-[11px] text-outline block">Max file size: 10MB</span>
           </div>
 
           {isUploading && (

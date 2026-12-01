@@ -79,8 +79,8 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
 
         {/* Search Provider Diagnostics Header */}
         {providerStatuses.length > 0 && (
-          <div className="flex items-center gap-2 overflow-x-auto text-[10px] font-bold text-outline py-1 px-1 border-b border-outline-variant/15">
-            <span className="uppercase text-[9px] text-primary">Providers:</span>
+          <div className="flex items-center gap-2 overflow-x-auto text-[11px] font-bold text-outline py-1 px-1 border-b border-outline-variant/15">
+            <span className="uppercase text-[11px] text-primary">Providers:</span>
             {providerStatuses.map((ps, idx) => (
               <span
                 key={idx}
@@ -116,7 +116,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                       {res.title}
                     </h4>
                     <span
-                      className={`px-2 py-0.5 font-bold rounded-md text-[9px] uppercase flex-shrink-0 ${
+                      className={`px-2 py-0.5 font-bold rounded-md text-[11px] uppercase flex-shrink-0 ${
                         res.sourceType === "DIRECT"
                           ? "bg-primary/10 text-primary"
                           : "bg-surface-container-high text-outline"
@@ -125,17 +125,17 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                       {res.source}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-on-surface-variant truncate mt-0.5">
+                  <div className="flex items-center gap-2 text-xs text-on-surface-variant truncate mt-0.5">
                     <span className="font-medium">{res.company}</span>
                     <span>•</span>
                     <span>{res.location}</span>
                     {res.remote && (
-                      <span className="px-1.5 py-0.2 bg-emerald-500/10 text-emerald-600 font-semibold rounded text-[9px]">
+                      <span className="px-1.5 py-0.2 bg-emerald-500/10 text-emerald-600 font-semibold rounded text-[11px]">
                         Remote
                       </span>
                     )}
                     {res.duplicateCount && res.duplicateCount > 1 && (
-                      <span className="px-1.5 py-0.2 bg-blue-500/10 text-blue-600 font-semibold rounded text-[9px]">
+                      <span className="px-1.5 py-0.2 bg-blue-500/10 text-blue-600 font-semibold rounded text-[11px]">
                         Found on {res.duplicateCount} sources
                       </span>
                     )}
@@ -168,7 +168,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
         </div>
 
         {/* Footer Hint */}
-        <div className="pt-2 border-t border-outline-variant/20 flex items-center justify-between text-[11px] text-outline px-2">
+        <div className="pt-2 border-t border-outline-variant/20 flex items-center justify-between text-xs text-outline px-2">
           <span>Search across Google, Bing, Brave, Partner feeds & NextHire DB</span>
           <span>Press <strong>Esc</strong> to exit</span>
         </div>

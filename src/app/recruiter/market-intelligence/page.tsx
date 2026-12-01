@@ -91,7 +91,7 @@ export default function RecruiterMarketIntelligencePage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -147,8 +147,8 @@ export default function RecruiterMarketIntelligencePage() {
             </div>
 
             {/* Navigation Tabs - One line on desktop, controlled container scrolling on mobile */}
-            <div className="w-full border-b border-slate-200 dark:border-slate-800 overflow-x-auto lg:overflow-x-visible no-scrollbar pb-px">
-              <div className="flex items-center justify-between xl:justify-start gap-1 xl:gap-2 min-w-max lg:min-w-0">
+            <div className="w-full border-b border-slate-200 dark:border-slate-800 overflow-x-auto no-scrollbar pb-px">
+              <div className="flex items-center justify-between xl:justify-start gap-1 xl:gap-2 min-w-max">
                 {[
                   { id: "overview", label: "Overview & Strategy", icon: "dashboard" },
                   { id: "skills", label: "Skill Scarcity", icon: "psychology" },
@@ -434,7 +434,7 @@ export default function RecruiterMarketIntelligencePage() {
                                   {s.adjacentSkills.map((adj, i) => (
                                     <span
                                       key={i}
-                                      className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded text-[11px]"
+                                      className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded text-xs"
                                     >
                                       {adj}
                                     </span>

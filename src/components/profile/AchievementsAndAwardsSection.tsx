@@ -114,7 +114,7 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
                     </h4>
                   </div>
                   {ach.category && (
-                    <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-bold text-[10px] rounded-md">
+                    <span className="px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-bold text-[11px] rounded-md">
                       {ach.category}
                     </span>
                   )}
@@ -125,7 +125,7 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
                 )}
 
                 {ach.date && (
-                  <p className="text-[11px] text-outline font-mono">{ach.date}</p>
+                  <p className="text-xs text-outline font-mono">{ach.date}</p>
                 )}
 
                 {ach.description && (
@@ -178,7 +178,7 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
         >
           <form onSubmit={handleSave} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Title / Honor *
               </label>
               <input
@@ -193,7 +193,7 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Issuing Organization / Host
                 </label>
                 <input
@@ -206,7 +206,7 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Category
                 </label>
                 <select
@@ -226,7 +226,7 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Date
                 </label>
                 <input
@@ -238,7 +238,7 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   URL / Reference Link (Optional)
                 </label>
                 <input
@@ -246,13 +246,13 @@ export function AchievementsAndAwardsSection({ achievements, onChange }: Achieve
                   placeholder="https://..."
                   value={formData.url || ""}
                   onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                  className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-[11px]"
+                  className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Description (Optional)
               </label>
               <textarea

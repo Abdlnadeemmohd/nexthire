@@ -120,7 +120,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
                     {cert.name}
                   </h3>
                   <span
-                    className={`px-2 py-0.5 font-bold text-[10px] rounded-md flex-shrink-0 ${
+                    className={`px-2 py-0.5 font-bold text-[11px] rounded-md flex-shrink-0 ${
                       cert.status === "VERIFIED"
                         ? "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"
                         : cert.status === "PENDING"
@@ -134,12 +134,12 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
 
                 <p className="text-xs font-bold text-primary">{cert.issuer}</p>
 
-                <p className="text-[11px] text-outline font-mono">
+                <p className="text-xs text-outline font-mono">
                   Issued: {cert.issueDate} {cert.noExpiryDate ? "• No Expiration" : cert.expiryDate ? `• Expires: ${cert.expiryDate}` : ""}
                 </p>
 
                 {cert.credentialId && (
-                  <p className="text-[11px] text-on-surface-variant font-mono">
+                  <p className="text-xs text-on-surface-variant font-mono">
                     Credential ID: <span className="font-bold">{cert.credentialId}</span>
                   </p>
                 )}
@@ -163,7 +163,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
                     <span className="material-symbols-outlined text-sm">open_in_new</span>
                   </a>
                 ) : (
-                  <span className="text-[11px] text-outline">Self-Reported</span>
+                  <span className="text-xs text-outline">Self-Reported</span>
                 )}
 
                 <div className="flex items-center gap-1">
@@ -196,7 +196,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
         >
           <form onSubmit={handleSave} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Certification Name *
               </label>
               <input
@@ -211,7 +211,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Issuing Organization *
                 </label>
                 <input
@@ -225,7 +225,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Category
                 </label>
                 <select
@@ -245,7 +245,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Issue Date *
                 </label>
                 <input
@@ -258,7 +258,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Expiration Date
                 </label>
                 <input
@@ -288,7 +288,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Credential ID (Optional)
                 </label>
                 <input
@@ -301,7 +301,7 @@ export function CertificationsSection({ certifications, onChange }: Certificatio
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                   Credential Verification URL (Optional)
                 </label>
                 <input

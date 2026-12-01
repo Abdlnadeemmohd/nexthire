@@ -187,7 +187,7 @@ export function Footer() {
                 <strong className="font-bold text-on-surface">ANM</strong>
               )}
             </span>
-            <span className="text-[11px] font-semibold text-primary/80 bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+            <span className="text-xs font-semibold text-primary/80 bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
               Version 2.0.0
             </span>
           </div>

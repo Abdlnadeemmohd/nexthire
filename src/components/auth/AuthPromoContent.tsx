@@ -44,7 +44,7 @@ export function AuthPromoContent({
             </span>
           </div>
           <h4 className="font-bold text-xs text-on-surface">Skill-First Matching</h4>
-          <p className="text-[11px] text-on-surface-variant leading-snug">
+          <p className="text-xs text-on-surface-variant leading-snug">
             Curated roles tailored directly to verified candidate capabilities.
           </p>
         </div>
@@ -56,7 +56,7 @@ export function AuthPromoContent({
             </span>
           </div>
           <h4 className="font-bold text-xs text-on-surface">Direct Pipeline</h4>
-          <p className="text-[11px] text-on-surface-variant leading-snug">
+          <p className="text-xs text-on-surface-variant leading-snug">
             Structured candidate review, interview scheduling, and hiring stages.
           </p>
         </div>
@@ -68,7 +68,7 @@ export function AuthPromoContent({
             </span>
           </div>
           <h4 className="font-bold text-xs text-on-surface">Verified Profiles</h4>
-          <p className="text-[11px] text-on-surface-variant leading-snug">
+          <p className="text-xs text-on-surface-variant leading-snug">
             Authentic candidate credentials with enterprise security & privacy.
           </p>
         </div>
@@ -86,13 +86,13 @@ export function AuthPromoContent({
             <h4 className="font-bold text-xs sm:text-sm text-on-surface leading-snug">
               {headline}
             </h4>
-            <p className="text-[11px] sm:text-xs text-on-surface-variant font-body-sm leading-relaxed">
+            <p className="text-xs sm:text-xs text-on-surface-variant font-body-sm leading-relaxed">
               {body}
             </p>
           </div>
         </div>
 
-        <div className="pt-1.5 border-t border-outline-variant/20 flex items-center gap-1.5 text-[11px] font-bold text-primary">
+        <div className="pt-1.5 border-t border-outline-variant/20 flex items-center gap-1.5 text-xs font-bold text-primary">
           <span className="material-symbols-outlined text-sm text-primary" aria-hidden="true">
             check_circle
           </span>

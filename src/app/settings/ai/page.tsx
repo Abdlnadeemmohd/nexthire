@@ -175,7 +175,7 @@ export default function AiSettingsPage() {
                   <div key={p.id} className="border border-outline-variant/30 rounded-xl p-4 space-y-3" data-testid={`provider-${p.id}`}>
                     <div className="flex items-center justify-between">
                       <b className="text-on-surface">{p.name}</b>
-                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${!conn ? "bg-surface-container text-on-surface-variant" : conn.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}`}>
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${!conn ? "bg-surface-container text-on-surface-variant" : conn.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}`}>
                         {!conn ? "Not connected" : conn.status === "ACTIVE" ? "Connected" : "Key not working"}
                       </span>
                     </div>

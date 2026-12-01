@@ -217,7 +217,7 @@ export default function PublicCandidateResumePage({
                     <span className="text-xs font-bold uppercase tracking-wider text-outline">
                       NextHire Verified Resume
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
                       {data.employmentStatus}
                     </span>
@@ -252,7 +252,7 @@ export default function PublicCandidateResumePage({
                   template === "classic"
                     ? "font-serif"
                     : template === "minimal"
-                    ? "font-mono text-[11px]"
+                    ? "font-mono text-xs"
                     : "font-sans"
                 }`}
               >
@@ -314,7 +314,7 @@ export default function PublicCandidateResumePage({
                             ? "text-primary text-xs border-b border-slate-200 pb-1"
                             : template === "classic"
                             ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                            : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                            : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                         }`}
                       >
                         Professional Summary
@@ -332,7 +332,7 @@ export default function PublicCandidateResumePage({
                             ? "text-primary text-xs border-b border-slate-200 pb-1"
                             : template === "classic"
                             ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                            : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                            : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                         }`}
                       >
                         Experience
@@ -344,7 +344,7 @@ export default function PublicCandidateResumePage({
                               <span>
                                 {exp.role} — <span className="font-semibold text-slate-700">{exp.company}</span>
                               </span>
-                              <span className="text-[11px] text-slate-500 font-normal">
+                              <span className="text-xs text-slate-500 font-normal">
                                 {exp.startDate || "2023"} – {exp.isCurrent ? "Present" : exp.endDate || "2026"}
                               </span>
                             </div>
@@ -366,7 +366,7 @@ export default function PublicCandidateResumePage({
                             ? "text-primary text-xs border-b border-slate-200 pb-1"
                             : template === "classic"
                             ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                            : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                            : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                         }`}
                       >
                         Core Skills & Technologies
@@ -376,7 +376,7 @@ export default function PublicCandidateResumePage({
                           {data.skillsList.map((s, i) => (
                             <span
                               key={i}
-                              className="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-[11px] font-medium border border-slate-200"
+                              className="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-md text-xs font-medium border border-slate-200"
                             >
                               {s}
                             </span>
@@ -385,7 +385,7 @@ export default function PublicCandidateResumePage({
                       ) : template === "classic" ? (
                         <p className="text-slate-700 text-xs">{data.skillsList.join(" • ")}</p>
                       ) : (
-                        <p className="text-slate-700 text-[11px] font-mono">{data.skillsList.join(", ")}</p>
+                        <p className="text-slate-700 text-xs font-mono">{data.skillsList.join(", ")}</p>
                       )}
                     </div>
                   )}
@@ -399,7 +399,7 @@ export default function PublicCandidateResumePage({
                             ? "text-primary text-xs border-b border-slate-200 pb-1"
                             : template === "classic"
                             ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                            : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                            : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                         }`}
                       >
                         Education
@@ -410,7 +410,7 @@ export default function PublicCandidateResumePage({
                             <span className="font-semibold text-slate-800">
                               {edu.degree} in {edu.fieldOfStudy || "Engineering"} — {edu.institution}
                             </span>
-                            <span className="text-[11px] text-slate-500">{edu.graduationYear || "2021"}</span>
+                            <span className="text-xs text-slate-500">{edu.graduationYear || "2021"}</span>
                           </div>
                         ))}
                       </div>
@@ -426,7 +426,7 @@ export default function PublicCandidateResumePage({
                             ? "text-primary text-xs border-b border-slate-200 pb-1"
                             : template === "classic"
                             ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                            : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                            : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                         }`}
                       >
                         Key Projects
@@ -441,7 +441,7 @@ export default function PublicCandidateResumePage({
                                   href={proj.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-primary hover:underline text-[11px]"
+                                  className="text-primary hover:underline text-xs"
                                 >
                                   View Project ↗
                                 </a>
@@ -465,7 +465,7 @@ export default function PublicCandidateResumePage({
                             ? "text-primary text-xs border-b border-slate-200 pb-1"
                             : template === "classic"
                             ? "text-slate-900 text-xs border-b border-slate-300 pb-1"
-                            : "text-slate-700 text-[11px] border-b border-slate-200 pb-0.5"
+                            : "text-slate-700 text-xs border-b border-slate-200 pb-0.5"
                         }`}
                       >
                         Certifications
@@ -477,7 +477,7 @@ export default function PublicCandidateResumePage({
                               {cert.name} {cert.issuer ? `— ${cert.issuer}` : ""}
                             </span>
                             {cert.issueDate && (
-                              <span className="text-[11px] text-slate-500">{cert.issueDate}</span>
+                              <span className="text-xs text-slate-500">{cert.issueDate}</span>
                             )}
                           </div>
                         ))}

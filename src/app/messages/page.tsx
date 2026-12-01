@@ -169,7 +169,7 @@ function MessagingCentreContent() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal={portalType} />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col h-[calc(100vh-4rem)]">
           <div className="flex-1 flex overflow-hidden">
             {/* Contacts Sidebar */}
             <div
@@ -205,11 +205,11 @@ function MessagingCentreContent() {
                       <div className="flex-1 min-w-0">
                         <div className="flex justify-between items-center">
                           <h4 className="font-bold text-xs text-on-surface truncate">{contact.name}</h4>
-                          <span className="text-[10px] text-outline font-bold">
+                          <span className="text-[11px] text-outline font-bold">
                             {contact.role === "RECRUITER" ? "Recruiter" : "Candidate"}
                           </span>
                         </div>
-                        <p className="text-[11px] text-on-surface-variant truncate">
+                        <p className="text-xs text-on-surface-variant truncate">
                           {contact.lastMessage || "No messages yet"}
                         </p>
                       </div>
@@ -250,7 +250,7 @@ function MessagingCentreContent() {
                       />
                       <div>
                         <h3 className="font-bold text-sm text-on-surface">{activeContact.name}</h3>
-                        <span className="text-[10px] text-primary font-bold">
+                        <span className="text-[11px] text-primary font-bold">
                           {activeContact.role === "RECRUITER" ? "Verified Employer" : "NextHire Candidate"}
                         </span>
                       </div>
@@ -276,7 +276,7 @@ function MessagingCentreContent() {
                             >
                               {msg.content}
                             </div>
-                            <span className="text-[10px] text-outline font-medium pt-1 px-1">
+                            <span className="text-[11px] text-outline font-medium pt-1 px-1">
                               {new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                             </span>
                           </div>

@@ -35,9 +35,9 @@ export function CandidateTimelineModal({
         <div className="p-3 bg-surface-container-low rounded-2xl border border-outline-variant/30 flex items-center justify-between">
           <div>
             <span className="font-bold text-on-surface text-sm">{candidateName}</span>
-            <p className="text-on-surface-variant text-[11px]">{jobTitle}</p>
+            <p className="text-on-surface-variant text-xs">{jobTitle}</p>
           </div>
-          <span className="px-3 py-1 bg-primary/10 text-primary font-bold rounded-full uppercase text-[10px]">
+          <span className="px-3 py-1 bg-primary/10 text-primary font-bold rounded-full uppercase text-[11px]">
             {events.length} Recruitment Events Recorded
           </span>
         </div>
@@ -47,7 +47,7 @@ export function CandidateTimelineModal({
           {events.map((evt) => (
             <div key={evt.id} className="relative flex items-start gap-4">
               <div
-                className={`absolute -left-6 top-0 w-5 h-5 rounded-full border-2 border-white flex items-center justify-center text-[10px] shadow-xs ${
+                className={`absolute -left-6 top-0 w-5 h-5 rounded-full border-2 border-white flex items-center justify-center text-[11px] shadow-xs ${
                   evt.badgeType === "OFFER"
                     ? "bg-tertiary text-on-tertiary"
                     : evt.badgeType === "REJECTED"
@@ -72,17 +72,17 @@ export function CandidateTimelineModal({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-on-surface text-xs">{evt.stage}</span>
-                    <span className="text-[10px] text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full font-semibold">
+                    <span className="text-[11px] text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full font-semibold">
                       by {evt.actorName} ({evt.actorRole})
                     </span>
                   </div>
-                  <span className="text-[10px] text-outline font-mono">{evt.timestamp}</span>
+                  <span className="text-[11px] text-outline font-mono">{evt.timestamp}</span>
                 </div>
 
                 <p className="text-on-surface-variant text-xs">{evt.description}</p>
 
                 {evt.notes && (
-                  <div className="p-2.5 bg-surface-container-low rounded-xl border border-outline-variant/30 text-[11px] text-on-surface italic">
+                  <div className="p-2.5 bg-surface-container-low rounded-xl border border-outline-variant/30 text-xs text-on-surface italic">
                     "{evt.notes}"
                   </div>
                 )}

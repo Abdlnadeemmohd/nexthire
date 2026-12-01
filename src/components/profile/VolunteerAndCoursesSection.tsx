@@ -151,11 +151,11 @@ export function VolunteerAndCoursesSection({
             >
               <div className="space-y-0.5">
                 <h4 className="font-bold text-xs text-on-surface">{vol.role}</h4>
-                <p className="text-[11px] text-primary font-semibold">
+                <p className="text-xs text-primary font-semibold">
                   {vol.organization} {vol.cause ? `• ${vol.cause}` : ""}
                 </p>
                 {vol.startDate && (
-                  <p className="text-[10px] text-outline font-mono">
+                  <p className="text-[11px] text-outline font-mono">
                     {vol.startDate} – {vol.isCurrent ? "Present" : vol.endDate || "Present"}
                   </p>
                 )}
@@ -214,14 +214,14 @@ export function VolunteerAndCoursesSection({
             >
               <div className="space-y-0.5">
                 <h4 className="font-bold text-xs text-on-surface">{c.name}</h4>
-                {c.institution && <p className="text-[11px] text-primary font-semibold">{c.institution}</p>}
-                {c.completionDate && <p className="text-[10px] text-outline font-mono">{c.completionDate}</p>}
+                {c.institution && <p className="text-xs text-primary font-semibold">{c.institution}</p>}
+                {c.completionDate && <p className="text-[11px] text-outline font-mono">{c.completionDate}</p>}
                 {c.url && (
                   <a
                     href={c.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] text-primary hover:underline font-bold inline-flex items-center gap-0.5 pt-0.5"
+                    className="text-xs text-primary hover:underline font-bold inline-flex items-center gap-0.5 pt-0.5"
                   >
                     Course Credential
                     <span className="material-symbols-outlined text-xs">open_in_new</span>
@@ -246,7 +246,7 @@ export function VolunteerAndCoursesSection({
         <Modal isOpen={volModalOpen} onClose={() => setVolModalOpen(false)} title="Add Volunteer Experience">
           <form onSubmit={handleSaveVolunteer} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">Role / Position *</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">Role / Position *</label>
               <input
                 type="text"
                 required
@@ -259,7 +259,7 @@ export function VolunteerAndCoursesSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Organization *</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Organization *</label>
                 <input
                   type="text"
                   required
@@ -271,7 +271,7 @@ export function VolunteerAndCoursesSection({
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Cause / Focus Area</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Cause / Focus Area</label>
                 <input
                   type="text"
                   placeholder="e.g. STEM Education, Economic Empowerment"
@@ -284,7 +284,7 @@ export function VolunteerAndCoursesSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Start Date</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Start Date</label>
                 <input
                   type="text"
                   placeholder="e.g. 2022"
@@ -295,7 +295,7 @@ export function VolunteerAndCoursesSection({
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">End Date</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">End Date</label>
                 <input
                   type="text"
                   placeholder="e.g. Present"
@@ -307,7 +307,7 @@ export function VolunteerAndCoursesSection({
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">Description (Optional)</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">Description (Optional)</label>
               <textarea
                 rows={3}
                 placeholder="Details about your volunteer contributions..."
@@ -341,7 +341,7 @@ export function VolunteerAndCoursesSection({
         <Modal isOpen={courseModalOpen} onClose={() => setCourseModalOpen(false)} title="Add Course or Program">
           <form onSubmit={handleSaveCourse} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">Course Name *</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">Course Name *</label>
               <input
                 type="text"
                 required
@@ -354,7 +354,7 @@ export function VolunteerAndCoursesSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Institution / Platform</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Institution / Platform</label>
                 <input
                   type="text"
                   placeholder="e.g. MIT OpenCourseWare, Coursera, Stanford Online"
@@ -365,7 +365,7 @@ export function VolunteerAndCoursesSection({
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Completion Date</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Completion Date</label>
                 <input
                   type="date"
                   value={courseForm.completionDate || ""}
@@ -376,13 +376,13 @@ export function VolunteerAndCoursesSection({
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">Course / Certificate URL (Optional)</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">Course / Certificate URL (Optional)</label>
               <input
                 type="url"
                 placeholder="https://..."
                 value={courseForm.url || ""}
                 onChange={(e) => setCourseForm({ ...courseForm, url: e.target.value })}
-                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-[11px]"
+                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
               />
             </div>
 

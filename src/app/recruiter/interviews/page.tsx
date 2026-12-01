@@ -346,7 +346,7 @@ export default function RecruiterInterviewsPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="recruiter" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full pb-16">
             {/* Header Banner */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
@@ -504,23 +504,23 @@ export default function RecruiterInterviewsPage() {
                         className="rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer"
                         title="Select for candidate comparison"
                       />
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                         Round {i.round} • {i.type}
                       </span>
                     </div>
 
                     {i.isOverdue ? (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/10 text-red-600 border border-red-500/20 flex items-center gap-1">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-500/10 text-red-600 border border-red-500/20 flex items-center gap-1">
                         <span className="material-symbols-outlined text-[12px]">warning</span>
                         Overdue Feedback
                       </span>
                     ) : i.hasCompletedScorecard ? (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1">
                         <span className="material-symbols-outlined text-[12px]">check</span>
                         Scorecard Submitted
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-600 border border-slate-500/20">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-600 border border-slate-500/20">
                         {i.status}
                       </span>
                     )}
@@ -630,21 +630,21 @@ export default function RecruiterInterviewsPage() {
                   {/* Skill Status Breakdown */}
                   <div className="grid grid-cols-3 gap-3">
                     <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3">
-                      <span className="text-[11px] font-bold text-emerald-700 block mb-1">Verified Skills ({prepPlan.verifiedCompetencies?.length || 0})</span>
+                      <span className="text-xs font-bold text-emerald-700 block mb-1">Verified Skills ({prepPlan.verifiedCompetencies?.length || 0})</span>
                       <p className="text-xs text-emerald-800 font-medium truncate">
                         {prepPlan.verifiedCompetencies?.join(", ") || "None yet"}
                       </p>
                     </div>
 
                     <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
-                      <span className="text-[11px] font-bold text-amber-700 block mb-1">Partially Verified ({prepPlan.partiallyVerifiedCompetencies?.length || 0})</span>
+                      <span className="text-xs font-bold text-amber-700 block mb-1">Partially Verified ({prepPlan.partiallyVerifiedCompetencies?.length || 0})</span>
                       <p className="text-xs text-amber-800 font-medium truncate">
                         {prepPlan.partiallyVerifiedCompetencies?.join(", ") || "None"}
                       </p>
                     </div>
 
                     <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-3">
-                      <span className="text-[11px] font-bold text-red-700 block mb-1">Unverified Gaps ({prepPlan.unverifiedGaps?.length || 0})</span>
+                      <span className="text-xs font-bold text-red-700 block mb-1">Unverified Gaps ({prepPlan.unverifiedGaps?.length || 0})</span>
                       <p className="text-xs text-red-800 font-medium truncate">
                         {prepPlan.unverifiedGaps?.join(", ") || "None"}
                       </p>
@@ -673,10 +673,10 @@ export default function RecruiterInterviewsPage() {
                       {prepPlan.questions?.map((q: any, idx: number) => (
                         <div key={idx} className="bg-surface-container rounded-xl p-4 border border-outline-variant/10">
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                               {q.category} • {q.competency}
                             </span>
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                               q.verificationStatus === "VERIFIED"
                                 ? "bg-emerald-500/10 text-emerald-600"
                                 : q.verificationStatus === "PARTIALLY_VERIFIED"
@@ -690,7 +690,7 @@ export default function RecruiterInterviewsPage() {
                           <p className="text-xs font-bold text-on-surface mb-2">{q.question}</p>
                           <p className="text-xs text-primary font-medium mb-3"><strong>Follow-up Probe:</strong> {q.followUp}</p>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] bg-surface-container-low p-2.5 rounded-lg">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-surface-container-low p-2.5 rounded-lg">
                             <div>
                               <strong className="text-emerald-700 block mb-0.5">Evidence to look for:</strong>
                               <span className="text-on-surface-variant">{q.evidenceToLookFor}</span>
@@ -822,7 +822,7 @@ export default function RecruiterInterviewsPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="text-[11px] font-bold text-emerald-700 block mb-1">
+                        <label className="text-xs font-bold text-emerald-700 block mb-1">
                           Observed Evidence (Facts demonstrated):
                         </label>
                         <input
@@ -839,7 +839,7 @@ export default function RecruiterInterviewsPage() {
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] font-bold text-amber-700 block mb-1">
+                        <label className="text-xs font-bold text-amber-700 block mb-1">
                           Interviewer Opinion (Perception):
                         </label>
                         <input
@@ -1095,7 +1095,7 @@ export default function RecruiterInterviewsPage() {
                         {comparisonMatrix.candidates.map((c: any) => (
                           <th key={c.candidateId} className="p-3 font-bold text-on-surface">
                             <div className="flex items-center gap-2">
-                              <div className="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center text-[10px] font-bold uppercase">
+                              <div className="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center text-[11px] font-bold uppercase">
                                 {c.candidateName.charAt(0)}
                               </div>
                               <span>{c.candidateName}</span>

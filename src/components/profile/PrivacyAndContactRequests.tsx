@@ -187,7 +187,7 @@ export function PrivacyAndContactRequests() {
               onChange={(e) => setPhone(e.target.value)}
               className="w-full p-3 bg-surface border border-outline-variant/30 rounded-xl text-xs sm:text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
             />
-            <p className="text-[11px] text-on-surface-variant">
+            <p className="text-xs text-on-surface-variant">
               🔒 Your phone is strictly masked on NextHire and is never shared unless you explicitly approve a recruiter contact request.
             </p>
           </div>
@@ -243,7 +243,7 @@ export function PrivacyAndContactRequests() {
                     {req.message && (
                       <p className="text-xs text-on-surface-variant italic">"{req.message}"</p>
                     )}
-                    <span className="text-[10px] text-outline">
+                    <span className="text-[11px] text-outline">
                       Received {new Date(req.createdAt).toLocaleDateString()}
                     </span>
                   </div>

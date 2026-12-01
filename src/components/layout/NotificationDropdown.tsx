@@ -86,7 +86,7 @@ export function NotificationDropdown() {
       >
         <span className="material-symbols-outlined text-xl">notifications</span>
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-error text-on-error rounded-full text-[10px] font-bold flex items-center justify-center ring-2 ring-surface">
+          <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-error text-on-error rounded-full text-[11px] font-bold flex items-center justify-center ring-2 ring-surface">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -100,20 +100,20 @@ export function NotificationDropdown() {
                 Notifications
               </h4>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 bg-primary text-on-primary text-[10px] font-bold rounded-full">
+                <span className="px-2 py-0.5 bg-primary text-on-primary text-[11px] font-bold rounded-full">
                   {unreadCount} New
                 </span>
               )}
             </div>
             <button
               onClick={markAllRead}
-              className="text-[11px] font-label-md text-primary font-bold hover:underline"
+              className="text-xs font-label-md text-primary font-bold hover:underline"
             >
               Mark All Read
             </button>
           </div>
 
-          <div className="px-4 pt-1 flex gap-2 border-b border-outline-variant/10 text-[11px] font-label-md">
+          <div className="px-4 pt-1 flex gap-2 border-b border-outline-variant/10 text-xs font-label-md">
             <button
               onClick={() => setFilter("ALL")}
               className={`pb-2 border-b-2 font-bold ${
@@ -179,9 +179,9 @@ export function NotificationDropdown() {
                       <h5 className="font-headline-sm text-xs font-bold text-on-surface truncate">
                         {item.title}
                       </h5>
-                      <span className="text-[10px] text-outline">{item.time}</span>
+                      <span className="text-[11px] text-outline">{item.time}</span>
                     </div>
-                    <p className="text-[11px] text-on-surface-variant line-clamp-2 mt-0.5">
+                    <p className="text-xs text-on-surface-variant line-clamp-2 mt-0.5">
                       {item.body}
                     </p>
                   </div>

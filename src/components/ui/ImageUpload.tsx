@@ -124,7 +124,7 @@ export function ImageUpload({
 
   return (
     <div className="space-y-3">
-      {label && <label className="block font-bold text-outline uppercase text-[10px] pb-0.5">{label}</label>}
+      {label && <label className="block font-bold text-outline uppercase text-[11px] pb-0.5">{label}</label>}
 
       <div className="flex items-center gap-4 flex-wrap">
         {/* Visual Preview / Avatar Box */}
@@ -187,7 +187,7 @@ export function ImageUpload({
             )}
           </div>
 
-          <p className="text-[10px] text-outline font-medium">
+          <p className="text-[11px] text-outline font-medium">
             PNG, JPEG, or WEBP • Maximum 5MB
           </p>
         </div>

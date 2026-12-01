@@ -101,7 +101,7 @@ export function CareerPreferencesSection({
           {/* Status Highlight Banner */}
           <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">
                 Job Search Status
               </span>
               <span className={`inline-block px-3 py-1 font-bold text-xs rounded-full border ${statusBadge.color}`}>
@@ -123,38 +123,38 @@ export function CareerPreferencesSection({
           {/* Preferences Overview Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
             <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase">Work Model & Relocation</span>
+              <span className="text-[11px] font-bold text-outline uppercase">Work Model & Relocation</span>
               <p className="font-bold text-on-surface">
                 {preferences.remotePreference === "REMOTE" ? "100% Remote" : preferences.remotePreference === "HYBRID" ? "Hybrid / Remote" : "Onsite"}
               </p>
-              <p className="text-[11px] text-on-surface-variant">
+              <p className="text-xs text-on-surface-variant">
                 Relocation: <strong>{preferences.relocation === "YES" ? "Willing to relocate" : preferences.relocation === "OPEN" ? "Open to discussion" : "No relocation"}</strong>
               </p>
             </div>
 
             <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase">Notice Period / Availability</span>
+              <span className="text-[11px] font-bold text-outline uppercase">Notice Period / Availability</span>
               <p className="font-bold text-primary">
                 {preferences.noticePeriod === "IMMEDIATE" ? "Available Immediately" : preferences.noticePeriod === "1_WEEK" ? "1 Week" : preferences.noticePeriod === "2_WEEKS" ? "2 Weeks (Standard)" : preferences.noticePeriod === "1_MONTH" ? "1 Month" : "2+ Months"}
               </p>
-              <p className="text-[11px] text-on-surface-variant">Priority boosted in urgent hiring filters</p>
+              <p className="text-xs text-on-surface-variant">Priority boosted in urgent hiring filters</p>
             </div>
 
             <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase">Expected Compensation</span>
+              <span className="text-[11px] font-bold text-outline uppercase">Expected Compensation</span>
               <p className="font-bold text-emerald-700 font-mono">
                 {preferences.expectedSalaryMin
                   ? `${preferences.currency || "USD"} $${preferences.expectedSalaryMin.toLocaleString()} ${preferences.expectedSalaryMax ? `- $${preferences.expectedSalaryMax.toLocaleString()}` : "+"} / ${preferences.salaryPeriod === "MONTH" ? "mo" : "yr"}`
                   : "Open to market competitive offers"}
               </p>
-              <p className="text-[11px] text-on-surface-variant">Visible only to verified enterprise recruiters</p>
+              <p className="text-xs text-on-surface-variant">Visible only to verified enterprise recruiters</p>
             </div>
           </div>
 
           {/* Preferred Roles & Employment Types */}
           {preferences.preferredRoles && preferences.preferredRoles.length > 0 && (
             <div className="space-y-2">
-              <span className="text-[10px] font-bold text-outline uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">
                 Target Job Titles & Roles
               </span>
               <div className="flex flex-wrap gap-2">
@@ -175,7 +175,7 @@ export function CareerPreferencesSection({
         <form onSubmit={handleSave} className="space-y-6 text-xs font-body-md">
           {/* Status Selector */}
           <div>
-            <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase text-[11px] pb-1">
               Current Job Search Status *
             </label>
             <select
@@ -193,7 +193,7 @@ export function CareerPreferencesSection({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Remote Work Preference
               </label>
               <select
@@ -209,7 +209,7 @@ export function CareerPreferencesSection({
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Notice Period / Availability
               </label>
               <select
@@ -227,7 +227,7 @@ export function CareerPreferencesSection({
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">
                 Relocation Preference
               </label>
               <select
@@ -244,7 +244,7 @@ export function CareerPreferencesSection({
 
           {/* Target Roles */}
           <div>
-            <label className="block font-bold text-outline uppercase text-[10px] pb-1">
+            <label className="block font-bold text-outline uppercase text-[11px] pb-1">
               Preferred Target Roles (Comma-separated)
             </label>
             <input
@@ -258,13 +258,13 @@ export function CareerPreferencesSection({
 
           {/* Compensation Expectations */}
           <div className="p-4 bg-surface-container-low rounded-2xl space-y-3 border border-outline-variant/20">
-            <span className="text-[10px] font-bold text-outline uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">
               Target Compensation Range
             </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Currency</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Currency</label>
                 <select
                   value={formPrefs.currency || "USD"}
                   onChange={(e) => setFormPrefs({ ...formPrefs, currency: e.target.value })}
@@ -280,7 +280,7 @@ export function CareerPreferencesSection({
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Minimum Expected</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Minimum Expected</label>
                 <input
                   type="number"
                   placeholder="e.g. 120000"
@@ -291,7 +291,7 @@ export function CareerPreferencesSection({
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Maximum Expected</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Maximum Expected</label>
                 <input
                   type="number"
                   placeholder="e.g. 160000"
@@ -302,7 +302,7 @@ export function CareerPreferencesSection({
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Period</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Period</label>
                 <select
                   value={formPrefs.salaryPeriod || "YEAR"}
                   onChange={(e) => setFormPrefs({ ...formPrefs, salaryPeriod: e.target.value as any })}
@@ -317,7 +317,7 @@ export function CareerPreferencesSection({
 
           {/* Privacy & Discoverability Toggles */}
           <div className="p-4 bg-surface-container-low rounded-2xl space-y-3 border border-outline-variant/20">
-            <span className="text-[10px] font-bold text-outline uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">
               Search Discoverability & Privacy
             </span>
 
@@ -331,7 +331,7 @@ export function CareerPreferencesSection({
                 />
                 <div>
                   <span className="font-bold text-on-surface text-xs block">Allow verified recruiters to discover my profile</span>
-                  <span className="text-[11px] text-on-surface-variant">When disabled, your profile will not appear in recruiter AI sourcing search results.</span>
+                  <span className="text-xs text-on-surface-variant">When disabled, your profile will not appear in recruiter AI sourcing search results.</span>
                 </div>
               </label>
 
@@ -344,7 +344,7 @@ export function CareerPreferencesSection({
                 />
                 <div>
                   <span className="font-bold text-on-surface text-xs block">Share contact details directly with verified hiring partners</span>
-                  <span className="text-[11px] text-on-surface-variant">When unchecked, contact details remain masked until you explicitly approve contact requests.</span>
+                  <span className="text-xs text-on-surface-variant">When unchecked, contact details remain masked until you explicitly approve contact requests.</span>
                 </div>
               </label>
             </div>

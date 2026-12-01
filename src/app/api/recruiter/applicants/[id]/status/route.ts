@@ -225,7 +225,7 @@ export async function POST(
             title: `How was your interview experience?`,
             body: `Help us improve! Share your interview feedback for ${existingApp.job.company.name}.`,
             ctaText: "Give Feedback",
-            ctaUrl: `/applications/${id}`,
+            ctaUrl: `/applications/${id}/feedback`,
             metadata: { jobTitle: existingApp.job.title, companyName: existingApp.job.company.name },
           }).catch(() => {});
         }

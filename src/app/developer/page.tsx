@@ -75,22 +75,22 @@ export default function DeveloperPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-body-md">
             <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase">Primary Brand</span>
+              <span className="text-[11px] font-bold text-outline uppercase">Primary Brand</span>
               <div className="font-bold text-on-surface">NextHire Platform</div>
             </div>
 
             <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase">Developer / Author</span>
+              <span className="text-[11px] font-bold text-outline uppercase">Developer / Author</span>
               <div className="font-bold text-primary">Abdul Nadeem Mohd</div>
             </div>
 
             <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase">Application Version</span>
+              <span className="text-[11px] font-bold text-outline uppercase">Application Version</span>
               <div className="font-bold text-on-surface">v2.0.0 Production</div>
             </div>
 
             <div className="p-4 bg-surface-container-low rounded-2xl border border-outline-variant/20 space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase">Platform Domain</span>
+              <span className="text-[11px] font-bold text-outline uppercase">Platform Domain</span>
               <div className="font-bold text-on-surface">www.nexthire.cloud</div>
             </div>
           </div>

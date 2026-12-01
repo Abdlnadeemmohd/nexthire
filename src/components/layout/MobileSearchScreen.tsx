@@ -119,7 +119,7 @@ export function MobileSearchScreen({ isOpen, onClose }: MobileSearchScreenProps)
               <span className="p-2 bg-primary/10 text-primary rounded-xl material-symbols-outlined text-xl">work</span>
               <div>
                 <div className="font-bold text-xs text-on-surface">Browse Jobs</div>
-                <div className="text-[10px] text-outline">Explore open roles</div>
+                <div className="text-[11px] text-outline">Explore open roles</div>
               </div>
             </button>
 
@@ -130,7 +130,7 @@ export function MobileSearchScreen({ isOpen, onClose }: MobileSearchScreenProps)
               <span className="p-2 bg-tertiary/10 text-tertiary rounded-xl material-symbols-outlined text-xl">description</span>
               <div>
                 <div className="font-bold text-xs text-on-surface">Resume Studio</div>
-                <div className="text-[10px] text-outline">AI Resume Matcher</div>
+                <div className="text-[11px] text-outline">AI Resume Matcher</div>
               </div>
             </button>
 
@@ -141,7 +141,7 @@ export function MobileSearchScreen({ isOpen, onClose }: MobileSearchScreenProps)
               <span className="p-2 bg-secondary-container text-on-secondary-container rounded-xl material-symbols-outlined text-xl">domain</span>
               <div>
                 <div className="font-bold text-xs text-on-surface">Companies</div>
-                <div className="text-[10px] text-outline">Top Tech Employers</div>
+                <div className="text-[11px] text-outline">Top Tech Employers</div>
               </div>
             </button>
 
@@ -152,7 +152,7 @@ export function MobileSearchScreen({ isOpen, onClose }: MobileSearchScreenProps)
               <span className="p-2 bg-emerald-500/10 text-emerald-600 rounded-xl material-symbols-outlined text-xl">assignment_turned_in</span>
               <div>
                 <div className="font-bold text-xs text-on-surface">Applications</div>
-                <div className="text-[10px] text-outline">Track Submitted Roles</div>
+                <div className="text-[11px] text-outline">Track Submitted Roles</div>
               </div>
             </button>
           </div>

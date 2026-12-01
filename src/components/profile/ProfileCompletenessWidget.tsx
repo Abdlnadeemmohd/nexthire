@@ -114,7 +114,7 @@ export function ProfileCompletenessWidget({
       {/* Recommended Improvements - Clean Compact Chips */}
       {(missingSections.length > 0 || recommendations.length > 0) && (
         <div className="pt-3 border-t border-outline-variant/15 space-y-3">
-          <span className="text-[11px] font-bold text-outline uppercase tracking-wider block">
+          <span className="text-xs font-bold text-outline uppercase tracking-wider block">
             Recommended Improvements
           </span>
 

@@ -78,12 +78,16 @@ export default function ApplicationTrackerPage() {
     }
   };
 
-  const handleDownloadResume = (applicationId: string) => {
-    try {
-      window.open(`/api/documents/download?applicationId=${applicationId}`, "_blank");
-    } catch {
-      showToast("Unable to open resume. Please try again.", "error");
+  const handleDownloadResume = async (applicationId: string) => {
+    const url = `/api/documents/download?applicationId=${applicationId}`;
+    // Check first so a missing resume shows a message instead of a raw error page in a new tab.
+    const res = await fetch(url, { method: "GET", cache: "no-store" }).catch(() => null);
+    if (!res || !res.ok) {
+      const data = await res?.json().catch(() => null);
+      showToast(data?.error || "Unable to open resume. Please try again.", "error");
+      return;
     }
+    window.open(url, "_blank");
   };
 
   return (
@@ -93,7 +97,7 @@ export default function ApplicationTrackerPage() {
       <div className="flex bg-surface min-h-screen pt-16">
         <SidebarNav portal="seeker" />
 
-        <div className="flex-1 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 min-w-0 lg:pl-[270px] flex flex-col min-h-[calc(100vh-4rem)]">
           <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 max-w-[1600px] w-full pb-20 sm:pb-24">
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -141,7 +145,7 @@ export default function ApplicationTrackerPage() {
                   <span className="text-xs font-bold text-outline uppercase tracking-wider">
                     Applications ({filteredApps.length})
                   </span>
-                  <div className="flex items-center gap-1 bg-surface-container-high p-1 rounded-xl text-[11px] font-bold">
+                  <div className="flex items-center gap-1 bg-surface-container-high p-1 rounded-xl text-xs font-bold">
                     <button
                       onClick={() => {
                         setViewFilter("ACTIVE_15");
@@ -156,7 +160,7 @@ export default function ApplicationTrackerPage() {
                       }`}
                     >
                       <span>15-Day Pipeline</span>
-                      <span className={`px-1.5 py-0.5 rounded-full text-[10px] ${
+                      <span className={`px-1.5 py-0.5 rounded-full text-[11px] ${
                         viewFilter === "ACTIVE_15" ? "bg-on-primary/20 text-on-primary" : "bg-surface-container text-outline"
                       }`}>
                         {activeApps.length}
@@ -176,7 +180,7 @@ export default function ApplicationTrackerPage() {
                       }`}
                     >
                       <span>All History</span>
-                      <span className={`px-1.5 py-0.5 rounded-full text-[10px] ${
+                      <span className={`px-1.5 py-0.5 rounded-full text-[11px] ${
                         viewFilter === "ALL" ? "bg-on-primary/20 text-on-primary" : "bg-surface-container text-outline"
                       }`}>
                         {apps.length}
@@ -189,7 +193,7 @@ export default function ApplicationTrackerPage() {
                   <div className="p-6 bg-surface-container-low rounded-2xl border border-outline-variant/20 text-center space-y-3">
                     <span className="material-symbols-outlined text-3xl text-outline">inbox</span>
                     <p className="text-xs font-bold text-on-surface">No Active Applications</p>
-                    <p className="text-[11px] text-on-surface-variant">
+                    <p className="text-xs text-on-surface-variant">
                       You have no active applications in your 15-Day Pipeline.
                     </p>
                     <button
@@ -220,10 +224,10 @@ export default function ApplicationTrackerPage() {
                           />
                           <div className="min-w-0 flex-1">
                             <h4 className="font-bold text-xs text-on-surface truncate">{app.jobTitle}</h4>
-                            <p className="text-[11px] text-on-surface-variant truncate">{app.companyName}</p>
+                            <p className="text-xs text-on-surface-variant truncate">{app.companyName}</p>
                             <div className="flex items-center justify-between mt-2">
                               <StatusBadge status={app.status} size="sm" />
-                              <span className="text-[10px] text-outline">Applied {app.appliedAt}</span>
+                              <span className="text-[11px] text-outline">Applied {app.appliedAt}</span>
                             </div>
                           </div>
                         </div>
@@ -268,7 +272,7 @@ export default function ApplicationTrackerPage() {
                           </div>
 
                           <div>
-                            <span className="text-[11px] font-bold text-outline uppercase block">Rejection Reason:</span>
+                            <span className="text-xs font-bold text-outline uppercase block">Rejection Reason:</span>
                             <p className="text-sm font-bold text-on-surface pt-0.5">
                               {selectedApp.rejection?.reason
                                 ? selectedApp.rejection.reason.replace(/_/g, " ")
@@ -278,7 +282,7 @@ export default function ApplicationTrackerPage() {
 
                           {selectedApp.rejection?.closingMessage && (
                             <div>
-                              <span className="text-[11px] font-bold text-outline uppercase block">Recruiter Feedback:</span>
+                              <span className="text-xs font-bold text-outline uppercase block">Recruiter Feedback:</span>
                               <p className="text-xs text-on-surface leading-relaxed pt-1 bg-surface-container/60 p-3 rounded-xl">
                                 {selectedApp.rejection.closingMessage}
                               </p>
@@ -287,7 +291,7 @@ export default function ApplicationTrackerPage() {
 
                           {selectedApp.rejection?.suggestions && selectedApp.rejection.suggestions.length > 0 && (
                             <div>
-                              <span className="text-[11px] font-bold text-outline uppercase block">Recommendations:</span>
+                              <span className="text-xs font-bold text-outline uppercase block">Recommendations:</span>
                               <ul className="list-disc list-inside text-xs text-on-surface-variant pt-1 space-y-0.5">
                                 {selectedApp.rejection.suggestions.map((s: string, idx: number) => (
                                   <li key={idx}>{s}</li>
@@ -337,7 +341,7 @@ export default function ApplicationTrackerPage() {
                                   }`}
                                 />
                                 <span
-                                  className={`text-[10px] sm:text-xs font-bold block truncate ${
+                                  className={`text-[11px] sm:text-xs font-bold block truncate ${
                                     isCurrent ? "text-primary font-bold" : "text-outline"
                                   }`}
                                 >

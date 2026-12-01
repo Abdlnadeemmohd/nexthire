@@ -131,7 +131,7 @@ export function PublicationsAndLanguagesSection({
             >
               <div>
                 <span className="font-bold text-xs text-on-surface">{lang.language}</span>
-                <span className="text-[11px] text-outline block">{lang.proficiency} Proficiency</span>
+                <span className="text-xs text-outline block">{lang.proficiency} Proficiency</span>
               </div>
 
               <button
@@ -174,14 +174,14 @@ export function PublicationsAndLanguagesSection({
             >
               <div className="space-y-0.5">
                 <h4 className="font-bold text-xs text-on-surface">{pub.title}</h4>
-                {pub.publisher && <p className="text-[11px] text-primary font-semibold">{pub.publisher}</p>}
-                {pub.date && <p className="text-[10px] text-outline font-mono">{pub.date}</p>}
+                {pub.publisher && <p className="text-xs text-primary font-semibold">{pub.publisher}</p>}
+                {pub.date && <p className="text-[11px] text-outline font-mono">{pub.date}</p>}
                 {pub.url && (
                   <a
                     href={pub.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] text-primary hover:underline font-bold inline-flex items-center gap-0.5 pt-0.5"
+                    className="text-xs text-primary hover:underline font-bold inline-flex items-center gap-0.5 pt-0.5"
                   >
                     View Paper
                     <span className="material-symbols-outlined text-xs">open_in_new</span>
@@ -206,7 +206,7 @@ export function PublicationsAndLanguagesSection({
         <Modal isOpen={langModalOpen} onClose={() => setLangModalOpen(false)} title="Add Language">
           <form onSubmit={handleSaveLanguage} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">Language *</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">Language *</label>
               <input
                 type="text"
                 required
@@ -218,7 +218,7 @@ export function PublicationsAndLanguagesSection({
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">Proficiency Level</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">Proficiency Level</label>
               <select
                 value={langForm.proficiency}
                 onChange={(e) => setLangForm({ ...langForm, proficiency: e.target.value as any })}
@@ -256,7 +256,7 @@ export function PublicationsAndLanguagesSection({
         <Modal isOpen={pubModalOpen} onClose={() => setPubModalOpen(false)} title="Add Publication">
           <form onSubmit={handleSavePublication} className="space-y-4 text-xs font-body-md">
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">Title *</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">Title *</label>
               <input
                 type="text"
                 required
@@ -269,7 +269,7 @@ export function PublicationsAndLanguagesSection({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Publisher / Journal</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Publisher / Journal</label>
                 <input
                   type="text"
                   placeholder="e.g. IEEE, ACM, arXiv"
@@ -280,7 +280,7 @@ export function PublicationsAndLanguagesSection({
               </div>
 
               <div>
-                <label className="block font-bold text-outline uppercase text-[10px] pb-1">Date</label>
+                <label className="block font-bold text-outline uppercase text-[11px] pb-1">Date</label>
                 <input
                   type="date"
                   value={pubForm.date || ""}
@@ -291,13 +291,13 @@ export function PublicationsAndLanguagesSection({
             </div>
 
             <div>
-              <label className="block font-bold text-outline uppercase text-[10px] pb-1">URL (Optional)</label>
+              <label className="block font-bold text-outline uppercase text-[11px] pb-1">URL (Optional)</label>
               <input
                 type="url"
                 placeholder="https://..."
                 value={pubForm.url || ""}
                 onChange={(e) => setPubForm({ ...pubForm, url: e.target.value })}
-                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-[11px]"
+                className="w-full p-2.5 bg-surface border border-outline-variant/30 rounded-xl text-on-surface focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
               />
             </div>
 

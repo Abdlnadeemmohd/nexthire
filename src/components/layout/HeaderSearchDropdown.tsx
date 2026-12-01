@@ -171,7 +171,7 @@ export function HeaderSearchDropdown({ isOpen, onClose }: HeaderSearchDropdownPr
         {query.trim() ? (
           filteredItems.length > 0 ? (
             <div className="space-y-1">
-              <span className="text-[10px] font-bold text-outline uppercase tracking-wider block px-2">
+              <span className="text-[11px] font-bold text-outline uppercase tracking-wider block px-2">
                 Matching Results ({filteredItems.length})
               </span>
               {filteredItems.map((item) => (
@@ -186,9 +186,9 @@ export function HeaderSearchDropdown({ isOpen, onClose }: HeaderSearchDropdownPr
                   </div>
                   <div className="min-w-0 flex-1">
                     <h4 className="font-bold text-xs text-on-surface truncate">{item.title}</h4>
-                    <p className="text-[11px] text-on-surface-variant truncate">{item.subtitle}</p>
+                    <p className="text-xs text-on-surface-variant truncate">{item.subtitle}</p>
                   </div>
-                  <span className="text-[10px] font-bold text-outline uppercase px-2 py-0.5 rounded-md bg-surface-container">
+                  <span className="text-[11px] font-bold text-outline uppercase px-2 py-0.5 rounded-md bg-surface-container">
                     {item.category}
                   </span>
                 </Link>
@@ -204,7 +204,7 @@ export function HeaderSearchDropdown({ isOpen, onClose }: HeaderSearchDropdownPr
             {/* Recent Searches */}
             {recentSearches.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[10px] font-bold text-outline uppercase tracking-wider block px-1">
+                <span className="text-[11px] font-bold text-outline uppercase tracking-wider block px-1">
                   Suggested Searches
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -224,7 +224,7 @@ export function HeaderSearchDropdown({ isOpen, onClose }: HeaderSearchDropdownPr
 
             {/* Quick Actions List */}
             <div className="space-y-1 pt-2 border-t border-outline-variant/15">
-              <span className="text-[10px] font-bold text-outline uppercase tracking-wider block px-1 pb-1">
+              <span className="text-[11px] font-bold text-outline uppercase tracking-wider block px-1 pb-1">
                 Quick Portal Navigation
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

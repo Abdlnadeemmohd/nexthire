@@ -134,7 +134,7 @@ export default function CompaniesDirectoryPage() {
                           {comp.verified && <VerifiedBadge role="RECRUITER" size="sm" />}
                         </div>
                         <p className="text-xs text-primary font-bold">{comp.industry}</p>
-                        <p className="text-[11px] text-on-surface-variant">📍 {comp.location}</p>
+                        <p className="text-xs text-on-surface-variant">📍 {comp.location}</p>
                       </div>
                     </div>
 

@@ -119,7 +119,7 @@ export function StatusBadge({
   className = "",
 }: StatusBadgeProps) {
   const specs = getStatusSpecs(status);
-  const sizeClasses = size === "sm" ? "px-2 py-0.5 text-[10px] gap-1" : "px-2.5 py-1 text-xs gap-1.5";
+  const sizeClasses = size === "sm" ? "px-2 py-0.5 text-[11px] gap-1" : "px-2.5 py-1 text-xs gap-1.5";
   const iconSize = size === "sm" ? "text-xs" : "text-sm";
 
   return (
@@ -155,7 +155,7 @@ export function RoleBadge({ role }: { role: string }) {
     <span
       role="status"
       aria-label={`Role: ${role.replace("_", " ")}`}
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-label-md rounded-full font-bold uppercase tracking-wider border border-solid ${bg}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-label-md rounded-full font-bold uppercase tracking-wider border border-solid ${bg}`}
     >
       <span aria-hidden="true" className="material-symbols-outlined text-xs">
         {icon}
