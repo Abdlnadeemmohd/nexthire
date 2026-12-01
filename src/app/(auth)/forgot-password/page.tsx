@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AuthHeader } from "@/components/layout/AuthHeader";
-import { authService } from "@/services/authService";
 import { useToast } from "@/components/ui/Toast";
 
 export default function ForgotPasswordPage() {
@@ -15,10 +14,21 @@ export default function ForgotPasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await authService.sendPasswordReset(email);
-    setLoading(false);
-    setSubmitted(true);
-    showToast("Password reset link sent!", "success");
+    try {
+      const res = await fetch("/api/auth/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.error || "Could not send the reset link.");
+      setSubmitted(true);
+      showToast("If that email is registered, a reset link is on its way.", "success");
+    } catch (err: any) {
+      showToast(err.message || "Could not send the reset link. Please try again.", "error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -43,10 +53,10 @@ export default function ForgotPasswordPage() {
                   <span className="material-symbols-outlined text-3xl">send</span>
                 </div>
                 <h3 className="font-headline-sm text-lg font-bold text-on-surface">
-                  Reset Link Sent!
+                  Check your email
                 </h3>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
-                  We sent a password reset email to <span className="font-bold text-on-surface">{email}</span>. Click the link in the email to set your new password.
+                  If an account exists for <span className="font-bold text-on-surface">{email}</span>, we sent a link to set a new password. It expires in 1 hour.
                 </p>
                 <Link
                   href="/login"

@@ -9,7 +9,8 @@
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed.js",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "npx -y tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.19.0",

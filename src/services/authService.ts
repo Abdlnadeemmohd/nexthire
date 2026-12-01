@@ -1,6 +1,5 @@
 import { AuthUser, PRECONFIGURED_USERS, UserRole } from "@/lib/auth";
 import {
-  sendPasswordResetEmail,
   sendEmailVerification,
   reload,
   createUserWithEmailAndPassword,
@@ -340,26 +339,6 @@ class AuthService {
         sessionStorage.removeItem(this.STORAGE_KEY);
         sessionStorage.removeItem("nexthire_auth_user_session");
       } catch {}
-    }
-  }
-
-  /**
-   * Firebase Password Reset Dispatch
-   */
-  public async sendPasswordReset(email: string): Promise<{ success: boolean; error?: string }> {
-    try {
-      await sendPasswordResetEmail(auth, email, this.getActionCodeSettings("/login"));
-      return { success: true };
-    } catch (err: any) {
-      let errorMsg = "Failed to send password reset email.";
-      if (err?.code === "auth/user-not-found") {
-        return { success: true };
-      } else if (err?.code === "auth/invalid-email") {
-        errorMsg = "Please enter a valid email address.";
-      } else if (err?.code === "auth/too-many-requests") {
-        errorMsg = "Too many password reset attempts. Please wait a few minutes before retrying.";
-      }
-      return { success: false, error: errorMsg };
     }
   }
 
