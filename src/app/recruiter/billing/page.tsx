@@ -100,7 +100,7 @@ export default function RecruiterBillingPage() {
       const res = await fetch("/api/billing/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planId: plan.id, paymentMethod: "SIMULATION" }),
+        body: JSON.stringify({ planId: plan.id }),
       });
       const data = await res.json();
 
@@ -318,20 +318,10 @@ export default function RecruiterBillingPage() {
                               )}
                             </button>
                           ) : (
-                            <button
-                              onClick={() => handleSubscribe(plan)}
-                              disabled={subscribingPlanId === plan.id}
-                              className="w-full py-2.5 bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-primary-container transition-all shadow-md touch-target flex items-center justify-center gap-1.5"
-                            >
-                              {subscribingPlanId === plan.id ? (
-                                <>
-                                  <div className="w-3.5 h-3.5 border-2 border-on-primary border-t-transparent rounded-full animate-spin"></div>
-                                  Activating...
-                                </>
-                              ) : (
-                                `Switch to ${plan.name}`
-                              )}
-                            </button>
+                            // Paid plans stay unavailable until real checkout is connected (they used to activate without payment).
+                            <div className="w-full py-2.5 bg-surface-container text-on-surface-variant font-bold text-xs rounded-xl text-center border border-outline-variant/30">
+                              Coming soon
+                            </div>
                           )}
                         </div>
                       </div>

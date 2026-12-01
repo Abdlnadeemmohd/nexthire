@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   try {
     await syncSubscriptionPlans();
     const body = await request.json();
-    const { planId, paymentMethod = "SIMULATION" } = body;
+    const { planId } = body;
 
     const isFreeOrTrial = planId === "trial" || planId === "free";
     const plan = SUBSCRIPTION_PLANS.find((p) => p.id === planId);
@@ -105,70 +105,12 @@ export async function POST(request: Request) {
       });
     }
 
-    // 2. Paid Plan Activation (SILVER, GOLD, PLATINUM, DIAMOND)
-    const targetPlan = plan!;
-    const startDate = new Date();
-    const endDate = new Date(startDate.getTime() + targetPlan.durationDays * 24 * 60 * 60 * 1000);
-
-    // Deactivate previous active subscriptions
-    await prisma.subscription.updateMany({
-      where: { userId: authUser.id, status: "ACTIVE" },
-      data: { status: "EXPIRED" },
-    });
-
-    // For real users, mark trial as permanently COMPLETED
-    if (!authUser.isTester) {
-      await prisma.recruiterTrial.updateMany({
-        where: { recruiterId: authUser.id },
-        data: { status: "COMPLETED", completedAt: new Date() },
-      });
-    }
-
-    // Create new active subscription
-    const newSub = await prisma.subscription.create({
-      data: {
-        userId: authUser.id,
-        companyId: authUser.companyId,
-        planId: targetPlan.id,
-        status: "ACTIVE",
-        startDate,
-        endDate,
-        amountPaid: targetPlan.price,
-        currency: targetPlan.currency,
-        paymentId: `PAY-${Date.now()}-${Math.floor(Math.random() * 100000)}`,
-        autoRenew: false,
-      },
-    });
-
-    // Audit log
-    await logAuditEvent(
-      authUser.id,
-      "SUBSCRIPTION_ACTIVATED",
-      "Subscription",
-      newSub.id,
-      {
-        planId: targetPlan.id,
-        planName: targetPlan.name,
-        price: targetPlan.price,
-        currency: targetPlan.currency,
-        paymentMethod,
-      }
+    // 2. Paid plans are not purchasable until real gateway checkout exists.
+    //    (They used to activate immediately with a fabricated payment ID and no charge.)
+    return NextResponse.json(
+      { success: false, error: "Paid plans are not available yet." },
+      { status: 503 }
     );
-
-    const entitlements = await getRecruiterEntitlements(authUser.id);
-
-    return NextResponse.json({
-      success: true,
-      message: `Successfully switched to NextHire ${targetPlan.name}!`,
-      subscription: newSub,
-      entitlements,
-      subscriptionTier: targetPlan.tier,
-      data: {
-        subscription: newSub,
-        entitlements,
-        subscriptionTier: targetPlan.tier,
-      },
-    });
   } catch (err: any) {
     console.error("[Subscription Activation Error]:", err);
     return NextResponse.json(
