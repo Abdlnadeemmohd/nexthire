@@ -89,7 +89,7 @@ export function MobileDrawer({ isOpen, onClose, isAuthenticated, user }: MobileD
                 <span className="material-symbols-outlined text-primary text-lg">info</span>
                 About NextHire
               </Link>
-              <Link href="/recruiter/billing" onClick={onClose} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-on-surface hover:bg-surface-container">
+              <Link href="/pricing" onClick={onClose} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-on-surface hover:bg-surface-container">
                 <span className="material-symbols-outlined text-primary text-lg">payments</span>
                 Pricing & Plans
               </Link>
@@ -171,7 +171,15 @@ export function MobileDrawer({ isOpen, onClose, isAuthenticated, user }: MobileD
             <nav className="space-y-1">
               <Link href="/help" onClick={onClose} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-on-surface hover:bg-surface-container">
                 <span className="material-symbols-outlined text-outline text-lg">help</span>
-                Help Centre & FAQs
+                Help Center
+              </Link>
+              <Link href="/faq" onClick={onClose} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-on-surface hover:bg-surface-container">
+                <span className="material-symbols-outlined text-outline text-lg">quiz</span>
+                FAQs
+              </Link>
+              <Link href="/contact" onClick={onClose} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-on-surface hover:bg-surface-container">
+                <span className="material-symbols-outlined text-outline text-lg">support_agent</span>
+                Contact Support
               </Link>
               <Link href="/privacy" onClick={onClose} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-on-surface hover:bg-surface-container">
                 <span className="material-symbols-outlined text-outline text-lg">privacy_tip</span>

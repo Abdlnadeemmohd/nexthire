@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { getHomeRouteForRole } from "@/lib/auth";
@@ -17,42 +17,34 @@ interface FooterSection {
   links: FooterLink[];
 }
 
-/**
- * Anonymous / Public Visitor Navigation
- * Intentionally minimal: strictly Legal resources
- */
-const PUBLIC_FOOTER: FooterSection[] = [
+/** One footer for every visitor, so all key pages are always one click away. */
+const SITE_FOOTER: FooterSection[] = [
   {
-    id: "legal",
-    title: "Legal",
+    id: "company",
+    title: "Company",
     links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-    ],
-  },
-];
-
-/**
- * Authenticated Job Seeker Navigation
- * Role-tailored: Platform job exploration, support guides, and data privacy
- */
-const JOB_SEEKER_FOOTER: FooterSection[] = [
-  {
-    id: "platform",
-    title: "Platform",
-    links: [
-      { label: "Browse Live Jobs", href: "/jobs" },
       { label: "About NextHire", href: "/about" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "Help Center", href: "/help" },
       { label: "About the Developer", href: "/developer" },
     ],
   },
   {
-    id: "support",
-    title: "Support",
+    id: "resources",
+    title: "Resources",
     links: [
-      { label: "Help Centre", href: "/help" },
-      { label: "FAQs", href: "/help?section=faq" },
-      { label: "System Support", href: "/help?section=contact" },
+      { label: "FAQs", href: "/faq" },
+      { label: "Help Articles", href: "/help" },
+      { label: "Support", href: "/contact" },
+      { label: "Browse Jobs", href: "/jobs" },
+    ],
+  },
+  {
+    id: "pricing",
+    title: "Pricing",
+    links: [
+      { label: "Jobseeker Pricing", href: "/pricing#jobseekers" },
+      { label: "Recruiter Pricing", href: "/pricing#recruiters" },
     ],
   },
   {
@@ -62,48 +54,12 @@ const JOB_SEEKER_FOOTER: FooterSection[] = [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
       { label: "Cookie Policy", href: "/cookies" },
-      { label: "Data Privacy Settings", href: "/settings" },
-    ],
-  },
-];
-
-/**
- * Authenticated Recruiter / Employer Navigation
- * Role-tailored: Pricing & subscriptions, talent operations support, and legal settings
- */
-const RECRUITER_FOOTER: FooterSection[] = [
-  {
-    id: "platform",
-    title: "Platform",
-    links: [
-      { label: "About NextHire", href: "/about" },
-      { label: "About the Developer", href: "/developer" },
-      { label: "Pricing & Plans", href: "/recruiter/billing" },
-    ],
-  },
-  {
-    id: "support",
-    title: "Support",
-    links: [
-      { label: "Help Centre", href: "/help" },
-      { label: "FAQs", href: "/help?section=faq" },
-      { label: "System Support", href: "/help?section=contact" },
-    ],
-  },
-  {
-    id: "legal",
-    title: "Legal",
-    links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Policy", href: "/cookies" },
-      { label: "Data Privacy Settings", href: "/settings" },
     ],
   },
 ];
 
 export function Footer() {
-  const { user, isLoading, isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const [openSection, setOpenSection] = useState<string | null>(null);
   const developerUrl = process.env.NEXT_PUBLIC_DEVELOPER_URL;
 
@@ -113,16 +69,7 @@ export function Footer() {
 
   const homeHref = getHomeRouteForRole(isAuthenticated ? user?.role : null);
 
-  // Authoritatively derive navigation sections from session state
-  const sections = useMemo(() => {
-    if (isLoading || !user) {
-      return PUBLIC_FOOTER;
-    }
-    if (user.role === "RECRUITER" || user.role === "RECRUITER_MANAGER" || user.role === "COMPANY_ADMIN" || user.role === "PLATFORM_ADMIN") {
-      return RECRUITER_FOOTER;
-    }
-    return JOB_SEEKER_FOOTER;
-  }, [user, isLoading]);
+  const sections = SITE_FOOTER;
 
   const isSingleSection = sections.length === 1;
 
@@ -138,7 +85,7 @@ export function Footer() {
           className={
             isSingleSection
               ? "flex flex-col md:flex-row justify-between items-start gap-5 md:gap-8"
-              : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5 md:gap-6 lg:gap-8"
+              : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 md:gap-6 lg:gap-8"
           }
         >
           {/* Brand Column */}
@@ -157,7 +104,7 @@ export function Footer() {
             </Link>
 
             <p className="text-on-surface-variant text-xs leading-relaxed max-w-sm">
-              Connecting exceptional talent with world-class tech companies through intelligent AI skill-first matching and verified recruitment workflows.
+              Connecting job seekers and employers through skill-first matching, verified accounts and transparent hiring.
             </p>
           </div>
 

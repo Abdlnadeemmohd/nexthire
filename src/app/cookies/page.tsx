@@ -1,37 +1,45 @@
-"use client";
+import Link from "next/link";
+import { ContentPage } from "@/components/content/ContentPage";
+import { LegalDocument, LegalSection } from "@/components/content/LegalDocument";
 
-import React from "react";
-import { TopAppBar } from "@/components/layout/TopAppBar";
-import { Footer } from "@/components/layout/Footer";
+const sections: LegalSection[] = [
+  {
+    id: "what",
+    title: "What we use",
+    body: (
+      <>
+        <p>NextHire uses only what is needed to run the website. We do not use advertising cookies or third-party analytics.</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm min-w-[520px]">
+            <thead className="text-xs uppercase text-on-surface-variant">
+              <tr><th className="py-2 pr-4">Name / type</th><th className="py-2 pr-4">Purpose</th><th className="py-2">Duration</th></tr>
+            </thead>
+            <tbody className="[&_td]:py-2 [&_td]:pr-4 [&_tr]:border-t [&_tr]:border-outline-variant/20">
+              <tr><td><code>nexthire_auth_session</code> (cookie, HttpOnly)</td><td>Keeps you signed in securely</td><td>Up to 7 days, or until you sign out</td></tr>
+              <tr><td>Local storage: account summary</td><td>Remembers your name and account type between pages</td><td>Until you sign out</td></tr>
+              <tr><td>Google sign-in storage (Firebase)</td><td>Only if you sign in with Google</td><td>Set by Google</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </>
+    ),
+  },
+  {
+    id: "third-party",
+    title: "Third-party requests",
+    body: <p>Your browser loads fonts from Google Fonts, which receives your IP address. Company logos and images may be loaded from the image hosts those companies use.</p>,
+  },
+  {
+    id: "choices",
+    title: "Your choices",
+    body: <p>Because these items are essential to sign-in, there is no setting to turn them off. You can clear them at any time in your browser settings; you will then be signed out. Read more in our <Link href="/privacy">Privacy Policy</Link>.</p>,
+  },
+];
 
 export default function CookiesPage() {
   return (
-    <>
-      <TopAppBar />
-
-      <main className="min-h-screen bg-mesh pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto space-y-8 glass-card rounded-3xl p-8 sm:p-12 border border-white/60 shadow-xl">
-          <div className="space-y-2 text-center sm:text-left">
-            <span className="px-3 py-1 bg-primary-container text-on-primary-container font-label-sm font-bold text-xs rounded-full uppercase">
-              COOKIE DISCLOSURE
-            </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-on-surface">
-              Cookie Policy
-            </h1>
-            <p className="text-on-surface-variant text-xs sm:text-sm">
-              How We Use Essential & Analytics Cookies
-            </p>
-          </div>
-
-          <div className="space-y-6 text-xs sm:text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/20 pt-6">
-            <p>
-              NextHire uses essential cookies to manage authenticated sessions (`AuthContext`), preserve user portal preferences, and protect against CSRF attacks. Analytics cookies help us optimize platform responsiveness and search algorithms.
-            </p>
-          </div>
-        </div>
-      </main>
-
-      <Footer />
-    </>
+    <ContentPage eyebrow="Legal" title="Cookie Policy" intro="The cookies and browser storage NextHire uses, and why.">
+      <LegalDocument sections={sections} />
+    </ContentPage>
   );
 }

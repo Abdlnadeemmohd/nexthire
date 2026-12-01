@@ -367,11 +367,11 @@ export default function RegisterPage() {
             Help Centre
           </Link>
           <span className="text-outline-variant/60 select-none" aria-hidden="true">&bull;</span>
-          <Link href="/help?section=contact" className="hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary rounded px-1">
+          <Link href="/contact" className="hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary rounded px-1">
             Contact Support
           </Link>
           <span className="text-outline-variant/60 select-none" aria-hidden="true">&bull;</span>
-          <Link href="/help?section=faq" className="hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary rounded px-1">
+          <Link href="/faq" className="hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-primary rounded px-1">
             FAQs
           </Link>
         </nav>

@@ -138,6 +138,7 @@ export function DesktopHeader({ isAuthenticated, user, isMounted }: DesktopHeade
       return [
         { label: "Find Jobs", href: "/jobs" },
         { label: "Companies", href: "/companies" },
+        { label: "Pricing", href: "/pricing" },
         { label: "About NextHire", href: "/about" },
         { label: "Help & Support", href: "/help" },
       ];

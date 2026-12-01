@@ -1,147 +1,108 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
-import { TopAppBar } from "@/components/layout/TopAppBar";
-import { Footer } from "@/components/layout/Footer";
+import { ContentPage } from "@/components/content/ContentPage";
+
+const card = "glass-card rounded-3xl p-6 sm:p-8 border border-outline-variant/20 space-y-3";
+const h2 = "font-display text-xl font-bold text-on-surface";
+const body = "text-sm text-on-surface-variant leading-relaxed";
 
 export default function AboutPage() {
   return (
-    <>
-      <TopAppBar />
+    <ContentPage
+      eyebrow="About NextHire"
+      title="Hiring built on real skills and honest processes"
+      intro="NextHire is a recruitment platform that helps job seekers show what they can actually do, and helps employers find, review and respond to candidates in a clear, accountable way."
+      width="max-w-5xl"
+    >
+      <section className={card}>
+        <h2 className={h2}>Why NextHire exists</h2>
+        <p className={body}>
+          Job searching often means sending applications into silence, while recruiters sort through keyword-matched resumes
+          that say little about real ability. NextHire was built to make both sides of that process clearer: skills are
+          front and centre, every application has a visible status, and recruiters have tools to give candidates structured
+          feedback instead of no answer at all.
+        </p>
+      </section>
 
-      <main className="min-h-screen bg-mesh pt-24 pb-20 px-4 sm:px-6 lg:px-8 space-y-16 max-w-[1600px] mx-auto">
-        {/* Hero Section */}
-        <section className="text-center max-w-4xl mx-auto space-y-6">
-          <span className="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm uppercase tracking-wider text-xs font-bold shadow-xs">
-            ABOUT NEXTHIRE
-          </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-on-surface tracking-tight">
-            Re-engineering Global Recruitment Through <span className="text-primary">AI Innovation</span>
-          </h1>
-          <p className="font-body-fluid-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-            NextHire was created to replace slow, keyword-stuffed job boards with intelligent, verified skill-first matching that connects top talent with high-growth companies.
+      <div className="grid md:grid-cols-2 gap-6">
+        <section className={card}>
+          <h2 className={h2}>Our mission</h2>
+          <p className={body}>To make hiring fairer and faster by connecting people with roles based on what they can do, and by keeping both candidates and employers informed at every step.</p>
+        </section>
+        <section className={card}>
+          <h2 className={h2}>Our vision</h2>
+          <p className={body}>A hiring experience where every candidate knows where they stand and every employer can trust the listings and profiles they see.</p>
+        </section>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <section className={card}>
+          <h2 className={h2}>For job seekers</h2>
+          <ul className={`${body} list-disc pl-5 space-y-1.5`}>
+            <li>Build a skills-focused profile and upload your resume.</li>
+            <li>Search jobs with salary ranges and clear requirements.</li>
+            <li>See how your skills match a role when you apply.</li>
+            <li>Track every application and read feedback when recruiters share it.</li>
+            <li>Control whether recruiters can find your profile.</li>
+          </ul>
+          <Link href="/register" className="inline-block text-sm font-bold text-primary hover:underline">Create a jobseeker account →</Link>
+        </section>
+        <section className={card}>
+          <h2 className={h2}>For recruiters</h2>
+          <ul className={`${body} list-disc pl-5 space-y-1.5`}>
+            <li>Present your company with a complete profile.</li>
+            <li>Post jobs and manage them from one dashboard.</li>
+            <li>Move applicants through a structured hiring pipeline.</li>
+            <li>Schedule interviews and send structured feedback.</li>
+            <li>Search candidates who have chosen to be discoverable.</li>
+          </ul>
+          <Link href="/register" className="inline-block text-sm font-bold text-primary hover:underline">Create a recruiter account →</Link>
+        </section>
+      </div>
+
+      <section className={card}>
+        <h2 className={h2}>How we keep recruitment simple</h2>
+        <p className={body}>
+          Accounts are reviewed before candidates can apply or employers can post jobs, which helps keep fake listings off the
+          platform. Applications follow a defined pipeline, so status changes are consistent and visible. And we only build
+          what we can stand behind — if a feature isn&apos;t ready, we say so in our <Link href="/help" className="text-primary font-semibold hover:underline">Help Center</Link>.
+        </p>
+      </section>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <section className={card}>
+          <h2 className={h2}>Transparent fees</h2>
+          <p className={body}>
+            NextHire plans a single, one-time platform fee in your local currency — 1 unit for job seekers and 2 units for
+            recruiters — with no subscriptions and no repeat charges. You always see the exact amount before paying. Details are
+            on our <Link href="/pricing" className="text-primary font-semibold hover:underline">Pricing</Link> page.
           </p>
-          <div className="pt-2 text-xs font-semibold text-primary/80 uppercase tracking-widest">
-            Built & Developed by ANM
-          </div>
         </section>
-
-        {/* Mission & Vision Cards */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="glass-card rounded-3xl p-8 border border-outline-variant/20 space-y-4">
-            <div className="w-12 h-12 bg-primary/10 text-primary rounded-2xl flex items-center justify-center font-bold text-2xl">
-              <span className="material-symbols-outlined text-3xl">flag</span>
-            </div>
-            <h2 className="font-headline-sm text-2xl font-bold text-on-surface">Our Mission</h2>
-            <p className="text-on-surface-variant text-sm font-body-md leading-relaxed">
-              To eliminate bias, reduce hiring cycles from 42 days to under 14 days, and empower every professional to discover career breakthroughs matched to their true skills.
-            </p>
-          </div>
-
-          <div className="glass-card rounded-3xl p-8 border border-outline-variant/20 space-y-4">
-            <div className="w-12 h-12 bg-tertiary/10 text-tertiary rounded-2xl flex items-center justify-center font-bold text-2xl">
-              <span className="material-symbols-outlined text-3xl">visibility</span>
-            </div>
-            <h2 className="font-headline-sm text-2xl font-bold text-on-surface">Our Vision</h2>
-            <p className="text-on-surface-variant text-sm font-body-md leading-relaxed">
-              To build the world's most trusted global recruitment ecosystem where employer identity is verified, candidate potential is transparently measured, and hiring happens effortlessly.
-            </p>
-          </div>
+        <section className={card}>
+          <h2 className={h2}>Privacy and security</h2>
+          <p className={body}>
+            Your information is shared with an employer when you apply to them, and you decide whether recruiters can discover
+            your profile. We use encrypted connections, hashed passwords and strict access controls. Read our{" "}
+            <Link href="/privacy" className="text-primary font-semibold hover:underline">Privacy Policy</Link>.
+          </p>
         </section>
+      </div>
 
-        {/* Benefits Grid */}
-        <section className="space-y-8">
-          <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <h2 className="font-headline-fluid-lg font-bold text-on-surface">
-              Why NextHire Outperforms Legacy Platforms
-            </h2>
-            <p className="text-on-surface-variant text-sm">
-              Designed specifically for modern tech professionals and fast-moving talent acquisition teams.
-            </p>
-          </div>
+      <section className={card}>
+        <h2 className={h2}>Where we&apos;re heading</h2>
+        <p className={body}>
+          Our long-term goal is to become a trusted place to hire and get hired across many countries: more supported
+          currencies, better tools for candidates to demonstrate their skills, and deeper insight for employers into how their
+          hiring is going — while keeping the platform simple and honest.
+        </p>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Seeker Benefits */}
-            <div className="glass-card rounded-3xl p-8 border border-primary/20 space-y-4 bg-primary-container/10">
-              <h3 className="font-headline-sm text-xl font-bold text-primary flex items-center gap-2">
-                <span className="material-symbols-outlined">person</span> For Job Seekers
-              </h3>
-              <ul className="space-y-3 text-xs sm:text-sm text-on-surface-variant">
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-tertiary text-base">check_circle</span>
-                  <span><strong>AI Match Radar</strong>: Real-time candidate match scoring tailored to your exact skills.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-tertiary text-base">check_circle</span>
-                  <span><strong>1-Click Applications</strong>: Apply instantly using your saved profile and resume.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-tertiary text-base">check_circle</span>
-                  <span><strong>Direct Recruiter Messaging</strong>: Communicate directly with hiring managers without recruiter gatekeeping.</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Recruiter Benefits */}
-            <div className="glass-card rounded-3xl p-8 border border-tertiary/20 space-y-4 bg-tertiary-container/10">
-              <h3 className="font-headline-sm text-xl font-bold text-tertiary flex items-center gap-2">
-                <span className="material-symbols-outlined">business</span> For Employers & Recruiters
-              </h3>
-              <ul className="space-y-3 text-xs sm:text-sm text-on-surface-variant">
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-tertiary text-base">check_circle</span>
-                  <span><strong>Kanban Applicant Pipeline</strong>: Manage candidates through visual stage columns (Applied → Hired).</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-tertiary text-base">check_circle</span>
-                  <span><strong>Verified Employer Badge</strong>: Gain candidate trust through verified Tax ID and document audits.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="material-symbols-outlined text-tertiary text-base">check_circle</span>
-                  <span><strong>Automated Scheduling</strong>: Schedule interviews directly with calendar integration.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Roadmap Section */}
-        <section className="glass-card rounded-3xl p-8 sm:p-12 border border-outline-variant/20 space-y-8">
-          <div className="text-center space-y-2">
-            <span className="text-xs font-label-sm font-bold text-primary uppercase tracking-wider">LOOKING AHEAD</span>
-            <h2 className="font-headline-fluid-lg font-bold text-on-surface">Product Expansion Roadmap</h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-            <div className="p-6 bg-surface rounded-2xl border border-outline-variant/20 space-y-2">
-              <span className="px-2.5 py-0.5 bg-primary text-on-primary font-bold rounded-full text-[10px]">PHASE 1 - LIVE</span>
-              <h4 className="font-bold text-sm text-on-surface">Skill Matching & SaaS Portals</h4>
-              <p className="text-on-surface-variant">Next.js 14, RBAC guards, user management, and subscription billing engine.</p>
-            </div>
-
-            <div className="p-6 bg-surface rounded-2xl border border-outline-variant/20 space-y-2">
-              <span className="px-2.5 py-0.5 bg-tertiary-container text-on-tertiary-container font-bold rounded-full text-[10px]">PHASE 2</span>
-              <h4 className="font-bold text-sm text-on-surface">Firebase Auth & Cloud Storage</h4>
-              <p className="text-on-surface-variant">Plug-and-play production Firebase Auth SDK and Cloudinary image optimization.</p>
-            </div>
-
-            <div className="p-6 bg-surface rounded-2xl border border-outline-variant/20 space-y-2">
-              <span className="px-2.5 py-0.5 bg-surface-container-high text-on-surface-variant font-bold rounded-full text-[10px]">PHASE 3</span>
-              <h4 className="font-bold text-sm text-on-surface">AI Video Interview Assistant</h4>
-              <p className="text-on-surface-variant">Automated candidate screening interviews with transcript sentiment analysis.</p>
-            </div>
-
-            <div className="p-6 bg-surface rounded-2xl border border-outline-variant/20 space-y-2">
-              <span className="px-2.5 py-0.5 bg-surface-container-high text-on-surface-variant font-bold rounded-full text-[10px]">PHASE 4</span>
-              <h4 className="font-bold text-sm text-on-surface">Native Mobile Apps</h4>
-              <p className="text-on-surface-variant">iOS and Android native candidate apps with push notifications.</p>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+      <section className="text-center space-y-3">
+        <p className="text-sm text-on-surface-variant">Questions about NextHire?</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/faq" className="px-5 py-2.5 rounded-full border border-outline-variant/40 text-sm font-bold text-on-surface hover:border-primary">Read the FAQ</Link>
+          <Link href="/contact" className="px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-bold hover:bg-primary-container">Contact us</Link>
+        </div>
+      </section>
+    </ContentPage>
   );
 }
