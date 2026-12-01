@@ -1,0 +1,257 @@
+{
+ "overflow": [],
+ "screenshots": [
+  {
+   "page": "/",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/home-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:21"
+  },
+  {
+   "page": "/about",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/about-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:22"
+  },
+  {
+   "page": "/pricing",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/pricing-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:24"
+  },
+  {
+   "page": "/help",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/help-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:25"
+  },
+  {
+   "page": "/faq",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/faq-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:26"
+  },
+  {
+   "page": "/contact",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/contact-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:28"
+  },
+  {
+   "page": "/privacy",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/privacy-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:29"
+  },
+  {
+   "page": "/terms",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/terms-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:31"
+  },
+  {
+   "page": "/cookies",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/cookies-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:32"
+  },
+  {
+   "page": "/login",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/login-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:34"
+  },
+  {
+   "page": "/forgot-password",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/forgot-password-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:35"
+  },
+  {
+   "page": "/reset-password?token=example",
+   "viewport": "375x900",
+   "file": "screenshots/mobile/reset-password-375.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:55:36"
+  },
+  {
+   "page": "/",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/home-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:12"
+  },
+  {
+   "page": "/about",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/about-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:13"
+  },
+  {
+   "page": "/pricing",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/pricing-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:15"
+  },
+  {
+   "page": "/help",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/help-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:16"
+  },
+  {
+   "page": "/faq",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/faq-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:18"
+  },
+  {
+   "page": "/contact",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/contact-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:19"
+  },
+  {
+   "page": "/privacy",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/privacy-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:21"
+  },
+  {
+   "page": "/terms",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/terms-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:22"
+  },
+  {
+   "page": "/cookies",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/cookies-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:24"
+  },
+  {
+   "page": "/login",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/login-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:25"
+  },
+  {
+   "page": "/forgot-password",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/forgot-password-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:27"
+  },
+  {
+   "page": "/reset-password?token=example",
+   "viewport": "768x900",
+   "file": "screenshots/tablet/reset-password-768.png",
+   "fullPage": false,
+   "time": "2026-12-01T08:56:28"
+  },
+  {
+   "page": "/",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/home-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:05"
+  },
+  {
+   "page": "/about",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/about-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:06"
+  },
+  {
+   "page": "/pricing",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/pricing-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:08"
+  },
+  {
+   "page": "/help",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/help-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:10"
+  },
+  {
+   "page": "/faq",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/faq-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:12"
+  },
+  {
+   "page": "/contact",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/contact-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:13"
+  },
+  {
+   "page": "/privacy",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/privacy-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:15"
+  },
+  {
+   "page": "/terms",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/terms-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:17"
+  },
+  {
+   "page": "/cookies",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/cookies-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:19"
+  },
+  {
+   "page": "/login",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/login-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:21"
+  },
+  {
+   "page": "/forgot-password",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/forgot-password-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:23"
+  },
+  {
+   "page": "/reset-password?token=example",
+   "viewport": "1440x900",
+   "file": "screenshots/desktop/reset-password-1440.png",
+   "fullPage": true,
+   "time": "2026-12-01T08:57:24"
+  }
+ ]
+}

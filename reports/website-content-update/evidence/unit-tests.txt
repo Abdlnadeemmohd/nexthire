@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a fresh link is valid for its user
+ok 1 - a fresh link is valid for its user
+  ---
+  duration_ms: 1.828469
+  type: 'test'
+  ...
+# Subtest: link expires after one hour
+ok 2 - link expires after one hour
+  ---
+  duration_ms: 0.315189
+  type: 'test'
+  ...
+# Subtest: link stops working once the password has changed (single use)
+ok 3 - link stops working once the password has changed (single use)
+  ---
+  duration_ms: 0.283513
+  type: 'test'
+  ...
+# Subtest: link for one user cannot reset another user
+ok 4 - link for one user cannot reset another user
+  ---
+  duration_ms: 0.193064
+  type: 'test'
+  ...
+# Subtest: tampered or missing tokens are rejected
+ok 5 - tampered or missing tokens are rejected
+  ---
+  duration_ms: 0.552776
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 171.730532

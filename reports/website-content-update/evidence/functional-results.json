@@ -1,0 +1,419 @@
+{
+ "time": "2026-12-01T08:54:26",
+ "results": [
+  {
+   "area": "Page load",
+   "check": "/ returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/ has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='NextHire | AI-Powered Premium Global Job Portal' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/ has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/about returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/about has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='About NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/about has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/pricing returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/pricing has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Pricing & Plans | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/pricing has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/help returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/help has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Help Center | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/help has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/faq returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/faq has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Frequently Asked Questions | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/faq has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/contact returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/contact has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Contact Support | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/contact has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/privacy returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/privacy has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Privacy Policy | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/privacy has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/terms returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/terms has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Terms of Service | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/terms has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/cookies returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/cookies has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Cookie Policy | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/cookies has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/login returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/login has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Sign In | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/login has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/register returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/register has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Create an Account | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/register has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/forgot-password returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/forgot-password has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Reset Password | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/forgot-password has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/reset-password returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/reset-password has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Set a New Password | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/reset-password has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/jobs returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/jobs has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Browse Tech Jobs | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/jobs has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Page load",
+   "check": "/companies returns 200",
+   "status": "PASS",
+   "detail": "HTTP 200"
+  },
+  {
+   "area": "SEO",
+   "check": "/companies has title, description, og:title, one h1",
+   "status": "PASS",
+   "detail": "title='Hiring Companies | NextHire' h1=1"
+  },
+  {
+   "area": "Images",
+   "check": "/companies has no broken local images",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Links",
+   "check": "All 22 internal links on public pages resolve (no 4xx/5xx)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Footer",
+   "check": "Footer has Company, Resources, Pricing and Legal links",
+   "status": "PASS",
+   "detail": "['/', '/about', '/contact', '/help', '/developer', '/faq', '/help', '/contact', '/jobs', '/pricing#jobseekers', '/pricing#recruiters', '/privacy', '/terms', '/cookies']"
+  },
+  {
+   "area": "Header",
+   "check": "Header links to Pricing",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "FAQ",
+   "check": "Search 'refund' narrows the list",
+   "status": "PASS",
+   "detail": "28 -> 1"
+  },
+  {
+   "area": "FAQ",
+   "check": "Accordion opens an answer",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "FAQ",
+   "check": "No-results state links to support",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "FAQ",
+   "check": "Category filter shows only Platform Fees",
+   "status": "PASS",
+   "detail": "['Platform Fees']"
+  },
+  {
+   "area": "SEO",
+   "check": "FAQ page has FAQPage structured data",
+   "status": "PASS",
+   "detail": "FAQPage"
+  },
+  {
+   "area": "Help Center",
+   "check": "Deep link /help#reset-password opens that article",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Help Center",
+   "check": "Related article link opens the related article",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Help Center",
+   "check": "Search 'resume' finds articles",
+   "status": "PASS",
+   "detail": "2 results"
+  },
+  {
+   "area": "Pricing",
+   "check": "Jobseeker fees 1 unit, recruiter 2 units for all 7 countries",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Pricing",
+   "check": "States registration is currently free (fees not live on this branch)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Pricing",
+   "check": "Anchors #jobseekers and #recruiters exist",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Legal",
+   "check": "/privacy renders all sections with contents and review notice",
+   "status": "PASS",
+   "detail": "13 sections"
+  },
+  {
+   "area": "Legal",
+   "check": "/terms renders all sections with contents and review notice",
+   "status": "PASS",
+   "detail": "17 sections"
+  },
+  {
+   "area": "Legal",
+   "check": "/cookies renders all sections with contents and review notice",
+   "status": "PASS",
+   "detail": "3 sections"
+  },
+  {
+   "area": "Legal",
+   "check": "Privacy policy makes no GDPR/CCPA compliance claim",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Legal",
+   "check": "Privacy policy explains candidate sharing with recruiters",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Contact",
+   "check": "?category=PAYMENT preselects Payment problems",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "area": "Contact",
+   "check": "Empty submit shows field validation errors",
+   "status": "PASS",
+   "detail": "5 field errors"
+  },
+  {
+   "area": "Contact",
+   "check": "Without a configured support inbox, the form shows an error (no fake success)",
+   "status": "PASS",
+   "detail": "HTTP 503: The support form is temporarily unavailable. Please try again later."
+  },
+  {
+   "area": "Console",
+   "check": "No unexpected console errors on tested pages",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "area": "Console",
+   "check": "76 expected sandbox errors ignored (database-backed APIs 401/500, Google Fonts blocked)",
+   "status": "INFO",
+   "detail": ""
+  }
+ ]
+}

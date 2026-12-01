@@ -1,0 +1,11 @@
+Old takeover request: email + new password, no token | HTTP 400 | {"success":false,"error":"This reset link is invalid or has expired. Please request a new one."}
+Reset with forged token | HTTP 500 | {"success":false,"error":"Failed to reset account password."}
+Reset with short password | HTTP 400 | {"success":false,"error":"Use at least 8 characters for your new password."}
+Change password while signed out | HTTP 401 | {"success":false,"error":"Please sign in again."}
+Register as PLATFORM_ADMIN | HTTP 400 | {"success":false,"error":"Invalid account type","category":"INVALID_REQUEST"}
+Support: honeypot filled (bot) | HTTP 400 | {"success":false,"error":"Your request could not be sent. Please try again."}
+Support: submitted instantly (bot) | HTTP 400 | {"success":false,"error":"Your request could not be sent. Please try again."}
+Support: invalid category | HTTP 400 | {"success":false,"error":"Please choose an issue category."}
+Support: valid request, inbox not configured | HTTP 503 | {"success":false,"error":"The support form is temporarily unavailable. Please try again later."}
+Support: inbox set but email provider not configured | HTTP 502 | {"success":false,"error":"We couldn't send your request right now. Please try again in a few minutes."}
+Forgot password (unknown email) returns generic message | HTTP 500 | {"success":false,"error":"Failed to process password reset request"}
