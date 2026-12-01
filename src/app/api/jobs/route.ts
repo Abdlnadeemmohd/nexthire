@@ -13,10 +13,12 @@ export async function GET(request: Request) {
   const category = searchParams.get("category") || "";
 
   try {
+    // Demo accounts see the demo jobs (so they can try applying); everyone else sees only real jobs.
+    const viewer = await getAuthenticatedUser(request).catch(() => null);
     const dbJobs = await prisma.job.findMany({
       where: {
         status: "ACTIVE",
-        recruiter: { isTester: false }, // demo/QA jobs stay out of public listings
+        recruiter: { isTester: !!viewer?.isTester },
         AND: [
           q
             ? {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getAuthenticatedUser } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
@@ -8,10 +9,11 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const q = (searchParams.get("q") || "").trim();
 
+    // Demo/QA companies stay out of the public directory; demo accounts see the demo company instead.
+    const viewer = await getAuthenticatedUser(request).catch(() => null);
     const companies = await prisma.company.findMany({
       where: {
-        // Demo/QA companies stay out of the public directory.
-        users: { some: { isTester: false } },
+        users: { some: { isTester: !!viewer?.isTester } },
         ...(q
           ? {
               OR: [
