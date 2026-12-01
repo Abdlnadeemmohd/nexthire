@@ -5,6 +5,7 @@ export type EmailPayload = {
   subject: string;
   html: string;
   from?: string;
+  replyTo?: string;
 };
 
 export type EmailDispatchResult = {
@@ -19,7 +20,7 @@ export type EmailDispatchResult = {
  * Never throws an unhandled exception to ensure business transactions remain safe.
  */
 export async function sendEmail(payload: EmailPayload): Promise<EmailDispatchResult> {
-  const { to, subject, html, from = process.env.FROM_EMAIL || "notifications@nexthire.cloud" } = payload;
+  const { to, subject, html, replyTo, from = process.env.FROM_EMAIL || "notifications@nexthire.cloud" } = payload;
   const apiKey = process.env.RESEND_API_KEY;
 
   if (apiKey && !apiKey.startsWith("re_placeholder") && apiKey.trim() !== "") {
@@ -35,6 +36,7 @@ export async function sendEmail(payload: EmailPayload): Promise<EmailDispatchRes
           to: [to],
           subject,
           html,
+          ...(replyTo ? { reply_to: replyTo } : {}),
         }),
       });
 

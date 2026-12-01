@@ -1,91 +1,100 @@
 import { NextResponse } from "next/server";
+import { randomBytes } from "crypto";
 import { sendEmail, generateEmailTemplate } from "@/lib/email";
+import { SUPPORT_CATEGORIES, ACCOUNT_TYPES } from "@/lib/support/categories";
 
 export const dynamic = "force-dynamic";
 
+// Basic abuse protection: at most 5 requests per IP per hour (per server instance).
+const LIMIT = 5;
+const WINDOW_MS = 60 * 60 * 1000;
+const recent = new Map<string, { count: number; resetAt: number }>();
+// Forms submitted faster than this are almost certainly bots.
+const MIN_FILL_MS = 3000;
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+}
+
+function fail(error: string, status = 400) {
+  return NextResponse.json({ success: false, error }, { status });
+}
+
 export async function POST(request: Request) {
-  try {
-    let body: any;
-    try {
-      body = await request.json();
-    } catch {
-      return NextResponse.json(
-        { success: false, error: "Invalid request payload format." },
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") return fail("Invalid request.");
 
-    const { name, email, userType = "CANDIDATE", subject, category = "GENERAL", message } = body || {};
+  const name = String(body.name || "").trim();
+  const email = String(body.email || "").trim();
+  const subject = String(body.subject || "").trim();
+  const message = String(body.message || "").trim();
+  const category = SUPPORT_CATEGORIES.find((c) => c.value === body.category);
+  const accountType = ACCOUNT_TYPES.find((a) => a.value === body.accountType);
 
-    // 1. Validation
-    if (!name || typeof name !== "string" || name.trim().length < 2) {
-      return NextResponse.json(
-        { success: false, error: "Please enter your full name (at least 2 characters)." },
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || typeof email !== "string" || !emailRegex.test(email.trim())) {
-      return NextResponse.json(
-        { success: false, error: "Please enter a valid email address." },
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    if (!subject || typeof subject !== "string" || subject.trim().length < 3) {
-      return NextResponse.json(
-        { success: false, error: "Please enter a subject (at least 3 characters)." },
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    if (!message || typeof message !== "string" || message.trim().length < 10) {
-      return NextResponse.json(
-        { success: false, error: "Please provide a detailed explanation (at least 10 characters)." },
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    // 2. Generate unique ticket reference
-    const ticketId = `TICK-${Date.now().toString().slice(-6)}`;
-
-    // 3. Dispatch confirmation email (non-blocking)
-    try {
-      const emailHtml = generateEmailTemplate(
-        `Support Request Received: ${subject.trim()}`,
-        `Hello ${name.trim()},<br/><br/>
-        We have received your support inquiry (Ticket ID: <strong>${ticketId}</strong>).<br/><br/>
-        <strong>Category:</strong> ${category}<br/>
-        <strong>User Type:</strong> ${userType}<br/>
-        <strong>Message:</strong><br/>${message.trim()}<br/><br/>
-        Our support operations team will review your inquiry and follow up at ${email.trim()} within our standard response window.`,
-        "View Help Centre",
-        "https://www.nexthire.cloud/help"
-      );
-
-      sendEmail({
-        to: email.trim(),
-        subject: `[NextHire Support #${ticketId}] Request Received: ${subject.trim()}`,
-        html: emailHtml,
-      }).catch((err) => console.warn("[Support Contact] Email dispatch note:", err));
-    } catch (emailErr) {
-      console.warn("[Support Contact] Email notification note:", emailErr);
-    }
-
-    return NextResponse.json(
-      {
-        success: true,
-        ticketId,
-        message: `Support ticket ${ticketId} created successfully! Our team will respond shortly.`,
-      },
-      { status: 200, headers: { "Content-Type": "application/json" } }
-    );
-  } catch (err: any) {
-    console.error("[Support Contact Error]:", err);
-    return NextResponse.json(
-      { success: false, error: "Unable to process support request. Please try again." },
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+  // Spam checks: hidden honeypot field must stay empty and the form must not be submitted instantly.
+  const startedAt = Number(body.startedAt);
+  if (body.website || !Number.isFinite(startedAt) || Date.now() - startedAt < MIN_FILL_MS) {
+    return fail("Your request could not be sent. Please try again.");
   }
+
+  if (name.length < 2 || name.length > 100) return fail("Please enter your full name.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return fail("Please enter a valid email address.");
+  if (!accountType) return fail("Please choose your account type.");
+  if (!category) return fail("Please choose an issue category.");
+  if (subject.length < 3 || subject.length > 150) return fail("Please enter a subject (3–150 characters).");
+  if (message.length < 20 || message.length > 5000) return fail("Please describe the issue in 20–5000 characters.");
+
+  const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const entry = recent.get(ip);
+  if (entry && now < entry.resetAt && entry.count >= LIMIT) {
+    return fail("Too many requests from your connection. Please try again in an hour.", 429);
+  }
+
+  const inbox = process.env.SUPPORT_INBOX_EMAIL;
+  if (!inbox) {
+    console.error("[Support] SUPPORT_INBOX_EMAIL is not configured; request not delivered.");
+    return fail("The support form is temporarily unavailable. Please try again later.", 503);
+  }
+
+  const reference = `NH-${randomBytes(3).toString("hex").toUpperCase()}`;
+  const rows: [string, string][] = [
+    ["Reference", reference],
+    ["Name", name],
+    ["Email", email],
+    ["Account type", accountType.label],
+    ["Category", category.label],
+    ["Subject", subject],
+  ];
+  const html = generateEmailTemplate(
+    `Support request ${reference}: ${escapeHtml(subject)}`,
+    `${rows.map(([k, v]) => `<strong>${k}:</strong> ${escapeHtml(v)}`).join("<br/>")}<br/><br/>${escapeHtml(message).replace(/\n/g, "<br/>")}`
+  );
+
+  const delivered = await sendEmail({
+    to: inbox,
+    replyTo: email,
+    subject: `[NextHire Support ${reference}] ${category.label}: ${subject}`,
+    html,
+  });
+  if (!delivered.success) {
+    console.error("[Support] Delivery failed:", delivered.error);
+    return fail("We couldn't send your request right now. Please try again in a few minutes.", 502);
+  }
+
+  recent.set(ip, entry && now < entry.resetAt ? { count: entry.count + 1, resetAt: entry.resetAt } : { count: 1, resetAt: now + WINDOW_MS });
+
+  // Courtesy copy to the requester; the request is already delivered even if this fails.
+  sendEmail({
+    to: email,
+    subject: `We received your NextHire support request (${reference})`,
+    html: generateEmailTemplate(
+      "We received your request",
+      `Hi ${escapeHtml(name)},<br/><br/>Thanks for contacting NextHire support. Your reference is <strong>${reference}</strong>. Reply to this email if you need to add anything.`,
+      "Visit the Help Center",
+      "https://www.nexthire.cloud/help"
+    ),
+  }).catch(() => {});
+
+  return NextResponse.json({ success: true, reference });
 }
