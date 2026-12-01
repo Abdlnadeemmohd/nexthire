@@ -2,19 +2,13 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { useToast } from "@/components/ui/Toast";
-
-interface ChatMessage {
-  id: string;
-  sender: "COPILOT" | "USER";
-  text: string;
-  timestamp: string;
-}
+import { useAuth } from "@/context/AuthContext";
+import { CopilotChat, COPILOT_INFO, copilotKind } from "@/components/ai/CopilotChat";
 
 export function AICopilotDrawer() {
   const pathname = usePathname();
   const isMessagesPage = pathname?.startsWith("/messages");
-  const { showToast } = useToast();
+  const { user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isFabVisible, setIsFabVisible] = useState(true);
@@ -87,50 +81,9 @@ export function AICopilotDrawer() {
     };
   }, [isOpen, pathname]);
 
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "msg-1",
-      sender: "COPILOT",
-      text: "Hello! I am your NextHire Recruitment Copilot. Ask me to source candidate profiles, draft job descriptions, calculate SLA response risks, or analyze resume matches.",
-      timestamp: "Just now",
-    },
-  ]);
-
-  const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
-
-    const userMsg: ChatMessage = {
-      id: `msg-${Date.now()}`,
-      sender: "USER",
-      text: input,
-      timestamp: "Just now",
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    const currentInput = input;
-    setInput("");
-
-    // Simulate AI Copilot response
-    setTimeout(() => {
-      let aiResponseText = "I can assist you in evaluating candidate qualifications, drafting job requirements, or reviewing active application pipelines.";
-      if (currentInput.toLowerCase().includes("job") || currentInput.toLowerCase().includes("description")) {
-        aiResponseText = "Here is a suggested job description outline: 'We are seeking an experienced engineer to build and scale secure cloud services, collaborate with product stakeholders, and maintain code quality.'";
-      } else if (currentInput.toLowerCase().includes("sla") || currentInput.toLowerCase().includes("alert")) {
-        aiResponseText = "SLA Monitoring: Review candidate applications within the target 7-day review window to maintain a positive employer response rating.";
-      } else if (currentInput.toLowerCase().includes("candidate") || currentInput.toLowerCase().includes("talent")) {
-        aiResponseText = "No matching live candidate recommendations are currently generated. Please use the Candidate Search page to explore registered talent directly.";
-      }
-
-      const aiMsg: ChatMessage = {
-        id: `msg-${Date.now() + 1}`,
-        sender: "COPILOT",
-        text: aiResponseText,
-        timestamp: "Just now",
-      };
-      setMessages((prev) => [...prev, aiMsg]);
-    }, 600);
-  };
+  const kind = copilotKind(user?.role);
+  if (!user || !kind || pathname?.startsWith("/copilot") || pathname === "/mfa" || user.mfaPending) return null;
+  const info = COPILOT_INFO[kind];
 
   return (
     <>
@@ -178,8 +131,8 @@ export function AICopilotDrawer() {
                     <span className="material-symbols-outlined text-xl" aria-hidden="true">auto_awesome</span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-base text-on-surface">NextHire AI Copilot</h3>
-                    <p className="text-[11px] text-on-surface-variant font-mono">Talent Sourcing &amp; ATS Assistant</p>
+                    <h3 className="font-bold text-base text-on-surface">{info.title}</h3>
+                    <p className="text-[11px] text-on-surface-variant">NextHire AI assistant</p>
                   </div>
                 </div>
 
@@ -193,78 +146,9 @@ export function AICopilotDrawer() {
                 </button>
               </div>
 
-              {/* Quick AI Prompt Shortcuts */}
-              <div className="p-3 bg-surface-container-low border-b border-outline-variant/20 flex items-center gap-2 overflow-x-auto text-[11px] scrollbar-none">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInput("Draft Job Description for Staff Engineer");
-                  }}
-                  className="px-2.5 py-1 bg-surface border border-outline-variant/30 rounded-full font-bold text-on-surface hover:border-primary/50 flex-shrink-0 focus:outline-none focus:ring-1 focus:ring-primary"
-                >
-                  + Draft Job Post
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInput("Analyze candidate SLA risks");
-                  }}
-                  className="px-2.5 py-1 bg-surface border border-outline-variant/30 rounded-full font-bold text-on-surface hover:border-primary/50 flex-shrink-0 focus:outline-none focus:ring-1 focus:ring-primary"
-                >
-                  ⚡ Check SLA Alerts
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInput("Find top AI match candidates");
-                  }}
-                  className="px-2.5 py-1 bg-surface border border-outline-variant/30 rounded-full font-bold text-on-surface hover:border-primary/50 flex-shrink-0 focus:outline-none focus:ring-1 focus:ring-primary"
-                >
-                  🎯 Top Candidates
-                </button>
+              <div className="flex-1 min-h-0">
+                <CopilotChat variant="drawer" />
               </div>
-
-              {/* Chat Message List */}
-              <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs">
-                {messages.map((m) => (
-                  <div
-                    key={m.id}
-                    className={`flex flex-col ${m.sender === "USER" ? "items-end" : "items-start"}`}
-                  >
-                    <div
-                      className={`max-w-[85%] p-3.5 rounded-2xl space-y-1 ${
-                        m.sender === "USER"
-                          ? "bg-primary text-on-primary rounded-br-none"
-                          : "bg-surface-container-low border border-outline-variant/20 text-on-surface rounded-bl-none shadow-xs"
-                      }`}
-                    >
-                      <p className="leading-relaxed font-body-md">{m.text}</p>
-                      <span className="text-[10px] opacity-70 block text-right font-mono">{m.timestamp}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Chat Input Form */}
-              <form onSubmit={handleSendMessage} className="p-4 border-t border-outline-variant/20 bg-surface">
-                <div className="relative flex items-center">
-                  <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask Copilot to source candidates or draft emails..."
-                    aria-label="Ask AI Copilot"
-                    className="w-full pl-4 pr-12 py-3 bg-surface-container-low border border-outline-variant/30 rounded-2xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Send message to AI Copilot"
-                    className="absolute right-2 p-2 bg-primary text-on-primary rounded-xl hover:bg-primary-container transition-colors shadow-xs focus:outline-none focus:ring-1 focus:ring-primary"
-                  >
-                    <span className="material-symbols-outlined text-base" aria-hidden="true">send</span>
-                  </button>
-                </div>
-              </form>
             </div>
           </div>
         </div>

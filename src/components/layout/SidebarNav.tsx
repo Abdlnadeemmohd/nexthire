@@ -41,6 +41,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
           title: "Navigation",
           items: [
             { label: "Home", href: "/dashboard", icon: "home" },
+            { label: "Career Copilot", href: "/copilot", icon: "auto_awesome" },
             { label: "Search Jobs", href: "/jobs", icon: "search" },
             { label: "Application Tracker", href: "/applications", icon: "assignment" },
             { label: "Skills Assessments", href: "/candidate/assessments", icon: "psychology" },
@@ -63,6 +64,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
           title: "Account",
           items: [
             { label: "Settings", href: "/settings", icon: "settings" },
+            { label: "AI Settings", href: "/settings/ai", icon: "tune" },
             { label: "Help Centre", href: "/help", icon: "help" },
           ],
         },
@@ -74,7 +76,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
       const navItems = [
 
         { label: "Home", href: "/recruiter", icon: "home" },
-        { label: "Recruiter Copilot", href: "/recruiter/copilot", icon: "smart_toy" },
+        { label: "Recruiter Copilot", href: "/copilot", icon: "smart_toy" },
         { label: "Funnel Intelligence", href: "/recruiter/intelligence", icon: "insights" },
         { label: "Market Intelligence", href: "/recruiter/market-intelligence", icon: "travel_explore" },
       ];
@@ -116,6 +118,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
           title: "Account",
           items: [
             { label: "Settings", href: "/settings", icon: "settings" },
+            { label: "AI Settings", href: "/settings/ai", icon: "tune" },
             { label: "Help Centre", href: "/help", icon: "help" },
           ],
         },
@@ -128,6 +131,8 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
         title: "Navigation",
         items: [
           { label: "Home", href: "/admin", icon: "home" },
+          { label: "Owner Copilot", href: "/copilot", icon: "auto_awesome" },
+          { label: "AI Administration", href: "/admin/ai", icon: "smart_toy" },
           { label: "User Directory", href: "/admin/users", icon: "group" },
           { label: "Company Moderation", href: "/admin/companies", icon: "verified_user" },
         ],
@@ -142,6 +147,7 @@ const isItemActive = (currentPath: string, targetHref: string): boolean => {
         title: "Account",
         items: [
           { label: "Settings", href: "/settings", icon: "settings" },
+          { label: "AI Settings", href: "/settings/ai", icon: "tune" },
           { label: "Support Operations", href: "/help", icon: "headset_mic" },
         ],
       },
