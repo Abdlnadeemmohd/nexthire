@@ -141,7 +141,7 @@ export async function POST(request: Request) {
       }
 
       const response = NextResponse.json(
-        { success: true, user: authUser },
+        { success: true, user: authUser.role === "PLATFORM_ADMIN" ? { ...authUser, mfaPending: true } : authUser },
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
       response.cookies.set(SESSION_COOKIE_NAME, cookieValue, {

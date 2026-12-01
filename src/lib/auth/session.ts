@@ -50,7 +50,10 @@ export function formatSessionCookie(payload: SessionPayload): string {
 /**
  * Parses and validates an authenticated user session.
  */
-export async function getAuthenticatedUser(requestOrToken?: string | Request): Promise<AuthUser | null> {
+export async function getAuthenticatedUser(
+  requestOrToken?: string | Request,
+  options: { allowMfaPending?: boolean } = {}
+): Promise<AuthUser | null> {
   let cookieVal: string | undefined;
 
   if (typeof requestOrToken === "string") {
@@ -110,6 +113,14 @@ export async function getAuthenticatedUser(requestOrToken?: string | Request): P
       return null;
     }
 
+    // Owner/admin accounts must pass TOTP for this session before any protected API works (fail closed).
+    let mfaPending = false;
+    if (dbSession.user.role === "PLATFORM_ADMIN") {
+      const verified = await prisma.mfaVerifiedSession.findUnique({ where: { tokenHash }, select: { userId: true } });
+      mfaPending = !verified || verified.userId !== dbSession.user.id;
+      if (mfaPending && !options.allowMfaPending) return null;
+    }
+
     // Update lastUsedAt asynchronously
     prisma.session
       .update({
@@ -156,6 +167,7 @@ export async function getAuthenticatedUser(requestOrToken?: string | Request): P
       headline: u.headline || undefined,
       country: u.location || undefined,
       bio: u.bio || undefined,
+      ...(mfaPending ? { mfaPending: true } : {}),
     };
   } catch (err) {
     console.error("[Session Auth Error]:", err);

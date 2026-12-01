@@ -304,6 +304,8 @@ export interface AuthUser {
   status: "VERIFIED" | "PENDING" | "BLOCKED";
   isVerified?: boolean;
   isTester?: boolean;
+  /** Admin session that has not yet passed TOTP verification. */
+  mfaPending?: boolean;
   accountType?: "NORMAL" | "QA_TESTER";
   subscriptionTier?: string;
   verificationStatus?: "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED";

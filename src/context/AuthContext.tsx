@@ -27,6 +27,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const isLoggingOutRef = useRef(false);
 
+  // Owner/admin sessions must pass two-step verification before using the app.
+  useEffect(() => {
+    if (user?.mfaPending && typeof window !== "undefined" && window.location.pathname !== "/mfa") {
+      window.location.href = "/mfa";
+    }
+  }, [user]);
+
   useEffect(() => {
     // 1. Synchronize initial state from storage
     const sessionUser = authService.getCurrentSessionUser();
