@@ -6,6 +6,28 @@ import { PRECONFIGURED_USERS, UserRole } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
+// Basic brute-force protection: at most 5 failed attempts per email per 15 minutes.
+// In-memory, so it is per server instance; a shared store (e.g. Redis) would make it global.
+const FAILED_LOGIN_LIMIT = 5;
+const FAILED_LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const failedLogins = new Map<string, { count: number; resetAt: number }>();
+
+function isLoginLocked(email: string): boolean {
+  const record = failedLogins.get(email);
+  if (!record || Date.now() > record.resetAt) return false;
+  return record.count >= FAILED_LOGIN_LIMIT;
+}
+
+function recordFailedLogin(email: string): void {
+  const now = Date.now();
+  const record = failedLogins.get(email);
+  if (!record || now > record.resetAt) {
+    failedLogins.set(email, { count: 1, resetAt: now + FAILED_LOGIN_WINDOW_MS });
+  } else {
+    record.count += 1;
+  }
+}
+
 export async function POST(request: Request) {
   try {
     let body: any;
@@ -29,6 +51,13 @@ export async function POST(request: Request) {
 
     const normalizedEmail = email.toLowerCase().trim();
 
+    if (isLoginLocked(normalizedEmail)) {
+      return NextResponse.json(
+        { success: false, error: "Too many failed sign-in attempts. Please wait 15 minutes and try again." },
+        { status: 429, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
     // 1. Database User Authentication
     let user = null;
     try {
@@ -43,6 +72,7 @@ export async function POST(request: Request) {
     if (user && user.passwordHash) {
       const isValid = verifyPassword(password, user.passwordHash);
       if (!isValid) {
+        recordFailedLogin(normalizedEmail);
         return NextResponse.json(
           { success: false, error: "Invalid email or password" },
           { status: 401, headers: { "Content-Type": "application/json" } }
@@ -217,6 +247,7 @@ export async function POST(request: Request) {
     }
 
     // In production or when credentials do not match database record, reject
+    recordFailedLogin(normalizedEmail);
     return NextResponse.json(
       { success: false, error: "Invalid email or password", category: "INVALID_CREDENTIALS" },
       { status: 401, headers: { "Content-Type": "application/json" } }
