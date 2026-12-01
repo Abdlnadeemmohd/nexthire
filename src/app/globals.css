@@ -149,13 +149,16 @@ input.bg-transparent:focus-visible {
   scrollbar-width: none;
 }
 
-/* Touch Target Safety (Minimum 44px x 44px) */
-.touch-target {
-  min-height: 44px;
-  min-width: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Touch Target Safety (Minimum 44px x 44px).
+   In the components layer so utilities like `hidden sm:inline-flex` can still override display. */
+@layer components {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* Centralized Responsive Container System */

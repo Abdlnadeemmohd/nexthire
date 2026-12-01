@@ -73,15 +73,13 @@ export async function GET(request: Request) {
         companyName: j.company?.name || "Verified Organization",
         companyId: j.companyId || j.company?.id || null,
         companyLogo:
-          j.company?.logo ||
-          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=80",
+          j.company?.logo || null,
         isCompanyVerified: j.company?.isVerified ?? true,
         company: {
           id: j.company?.id || "unknown",
           name: j.company?.name || "Verified Organization",
           logo:
-            j.company?.logo ||
-            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=80",
+            j.company?.logo || null,
           industry: j.company?.industry || "Technology",
           location: j.company?.location || "Remote",
           isVerified: j.company?.isVerified ?? true,

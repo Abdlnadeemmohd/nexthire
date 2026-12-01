@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { CompanyLogo } from "@/components/ui/CompanyLogo";
 import Link from "next/link";
 import { SearchResult } from "@/lib/search/types";
 
@@ -108,14 +109,7 @@ export function GlobalSearchModal({ isOpen, onClose }: GlobalSearchModalProps) {
                 key={res.id}
                 className="flex items-center gap-3.5 p-3 hover:bg-surface-container-low/80 rounded-2xl transition-colors group"
               >
-                <img
-                  src={res.logo}
-                  alt={res.company}
-                  className="w-10 h-10 rounded-xl object-contain bg-surface-container p-1 border border-outline-variant/30 flex-shrink-0"
-                  onError={(e) => {
-                    (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&auto=format&fit=crop&q=60");
-                  }}
-                />
+                <CompanyLogo src={res.logo} name={res.company} size="md" rounded="xl" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="font-bold text-xs text-on-surface group-hover:text-primary transition-colors truncate">

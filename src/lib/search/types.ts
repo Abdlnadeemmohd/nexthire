@@ -12,7 +12,7 @@ export interface SearchResult {
   employmentType: string;
   source: string;
   sourceUrl: string;
-  logo: string;
+  logo: string | null;
   skills: string[];
   postedDate: string;
   remote: boolean;

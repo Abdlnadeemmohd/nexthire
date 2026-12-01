@@ -61,8 +61,7 @@ export async function GET(
         jobTitle: app.job.title,
         companyName: app.job.company.name,
         companyLogo:
-          app.job.company.logo ||
-          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&auto=format&fit=crop&q=60",
+          app.job.company.logo || null,
         candidateName: app.applicant.name,
         candidateEmail: app.applicant.email,
         candidateAvatar: app.applicant.avatar,

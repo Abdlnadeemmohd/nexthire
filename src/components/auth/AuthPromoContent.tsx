@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { AuthPromoVideo } from "./AuthPromoVideo";
 
 interface AuthPromoContentProps {
   headline?: string;
@@ -34,11 +33,6 @@ export function AuthPromoContent({
           NextHire connects ambitious job seekers and forward-thinking employers through a modern,
           skill-first recruitment platform built for speed, transparency, and collaboration.
         </p>
-      </div>
-
-      {/* 2. Promotional Media Showcase Area */}
-      <div className="w-full">
-        <AuthPromoVideo />
       </div>
 
       {/* 3. Core Platform Highlights (3 Benefit Cards) */}

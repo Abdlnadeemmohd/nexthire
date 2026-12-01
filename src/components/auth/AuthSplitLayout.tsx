@@ -22,12 +22,13 @@ export function AuthSplitLayout({
       <main className="flex-1 flex items-center justify-center py-6 sm:py-8 lg:py-12 px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-start">
           {/* Left Column: Persistent Promotional & Video Experience */}
-          <div className="lg:col-span-6 xl:col-span-6 w-full flex flex-col justify-center">
+          {/* On phones the form comes first; the promo panel moves below it */}
+          <div className="order-2 lg:order-1 lg:col-span-6 xl:col-span-6 w-full flex flex-col justify-center">
             <AuthPromoContent />
           </div>
 
           {/* Right Column: Authentication Panel (Sign In, Sign Up, etc.) */}
-          <div className="lg:col-span-6 xl:col-span-6 w-full flex justify-center lg:justify-end">
+          <div className="order-1 lg:order-2 lg:col-span-6 xl:col-span-6 w-full flex justify-center lg:justify-end">
             <div className="w-full max-w-lg">
               {children}
             </div>

@@ -73,8 +73,7 @@ export class NextHireProvider implements SearchProvider {
           source: "NextHire Platform",
           sourceUrl: `/jobs/${j.id}`,
           logo:
-            j.company?.logo ||
-            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&auto=format&fit=crop&q=60",
+            j.company?.logo || null,
           skills: j.skills ? j.skills.split(",").map((s) => s.trim()).filter(Boolean) : [],
           postedDate: j.createdAt.toISOString().split("T")[0],
           remote: j.isRemote,

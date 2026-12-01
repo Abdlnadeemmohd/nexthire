@@ -52,8 +52,7 @@ export async function GET(
         title: dbJob.title,
         companyName: dbJob.company?.name || "NextHire Partner",
         companyLogo:
-          dbJob.company?.logo ||
-          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&auto=format&fit=crop&q=60",
+          dbJob.company?.logo || null,
         location: dbJob.location,
         country: dbJob.country,
         salaryMin: dbJob.salaryMin,
