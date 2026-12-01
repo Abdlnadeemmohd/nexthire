@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "NextHire Cloud",
     images: [
       {
-        url: "/nexthire_primary_logo.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "NextHire AI Portal",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NextHire | AI-Powered Premium Global Job Portal",
     description: "Find your next career breakthrough with AI-verified skill matching.",
-    images: ["/nexthire_primary_logo.png"],
+    images: ["/og-image.png"],
   },
 };
 
